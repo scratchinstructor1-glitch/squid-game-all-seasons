@@ -1,12 +1,12 @@
 # Squid Game: All Seasons
 
-A fan-made mini-game collection by Jamil, inspired by all three seasons of Squid Game. Play through 8 games — Red Light Green Light, Dalgona, tug of war, marbles, glass bridge, and more — earn prize money, and survive to the final game. Eliminations are playful, never graphic.
+A fan-made Roblox-style 3D game by Jamil, inspired by all three seasons of Squid Game. Play as a blocky player in a green tracksuit, run around the arenas in third person, and survive 8 games — Red Light Green Light, Dalgona, Six-Legged Pentathlon, Mingle, Glass Bridge, Hide & Seek, Jump Rope, and the Sky Squid Game final. Earn prize money, keep your 3 lives, and win the campaign. Eliminations are playful, never graphic.
 
 **Play it live:** https://scratchinstructor1-glitch.github.io/squid-game-all-seasons/
 
 ## How to play
 
-- Works on phone and desktop — tap, click, or use the keyboard as each game prompts you.
+- Works on phone and desktop — move with the on-screen joystick or WASD/arrow keys, jump with the button or Space, drag to look around.
 - Follow each game's on-screen instructions and beat the timer.
 - Your prize money across games is your score.
 
