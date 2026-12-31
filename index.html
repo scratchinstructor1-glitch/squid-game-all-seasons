@@ -16,7 +16,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--ink:#17324f;--mut:#5b7186;--pink:#ff2e7e;--pink2:#d6006d;--teal:#00b8a9;--teal2:#009e8c;--gold:#ffb703;--red:#ff4757;--green:#12c76a;--line:#e3eef7;--glass:rgba(255,255,255,.94)}
 html,body{margin:0;height:100%;overflow:hidden;background:#87dcff;color:var(--ink);font-family:Nunito,system-ui,sans-serif}
-button{font-family:inherit;cursor:pointer;border:0;min-height:44px}
+button{font-family:inherit;cursor:pointer;border:0;min-height:44px;touch-action:manipulation;-webkit-user-select:none;user-select:none}
 #gl{position:fixed;inset:0;touch-action:none}
 #gl canvas{display:block}
 #vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 72%,rgba(255,255,255,.18) 100%);z-index:2}
@@ -138,7 +138,7 @@ text-shadow:0 2px 0 #17324f,2px 0 0 #17324f,-2px 0 0 #17324f,0 -2px 0 #17324f,2p
 .room.wrongpick{border-color:var(--red);background:#ffe0e4}
 /* touch controls */
 #touchUI{position:absolute;left:0;right:0;bottom:0;padding:0 18px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none}
-#joyBase{width:128px;height:128px;border-radius:50%;background:rgba(255,255,255,.4);border:4px solid rgba(255,255,255,.95);position:relative;pointer-events:auto;touch-action:none;box-shadow:0 8px 22px rgba(23,50,79,.25),inset 0 0 0 6px rgba(255,255,255,.25);visibility:hidden}
+#joyBase{width:132px;height:132px;-webkit-user-select:none;user-select:none;border-radius:50%;background:rgba(255,255,255,.4);border:4px solid rgba(255,255,255,.95);position:relative;pointer-events:auto;touch-action:none;box-shadow:0 8px 22px rgba(23,50,79,.25),inset 0 0 0 6px rgba(255,255,255,.25);visibility:hidden}
 #joyBase::before,#joyBase::after{content:"";position:absolute;background:rgba(255,255,255,.65);border-radius:99px}
 #joyBase::before{left:50%;top:12px;bottom:12px;width:5px;transform:translateX(-50%)}
 #joyBase::after{top:50%;left:12px;right:12px;height:5px;transform:translateY(-50%)}
@@ -188,7 +188,37 @@ text-shadow:0 2px 0 #17324f,2px 0 0 #17324f,-2px 0 0 #17324f,0 -2px 0 #17324f,2p
 .skin-btn.on{background:var(--green);color:#fff;box-shadow:0 4px 0 #0a7a42}
 .skin-btn.cant{background:#eef3f8;color:var(--mut);box-shadow:0 4px 0 rgba(23,50,79,.18)}
 .coin-earn{display:inline-block;background:#fff6d9;border:3px solid #ffe08a;color:#8a5d00;border-radius:999px;padding:6px 18px;font-family:Fredoka,sans-serif;font-weight:700;font-size:19px;margin:6px 0}
-@media(max-width:560px){#hudCoinsChip{display:none}.skins{grid-template-columns:repeat(auto-fill,minmax(138px,1fr))}}
+/* ---------- achievements / badges ---------- */
+#achievements,#shop,#gamesSection,#leaderboardPanel{scroll-margin-top:16px}
+.btn.teal{background:#00b8a9;color:#fff;box-shadow:0 6px 0 #00796b,0 12px 22px rgba(0,184,169,.35)}
+.btn.teal:hover{box-shadow:0 8px 0 #00796b,0 14px 24px rgba(0,184,169,.35)}
+.btn.teal:active{box-shadow:0 2px 0 #00796b}
+.btn.purple{background:#7b5cff;color:#fff;box-shadow:0 6px 0 #4a2fb8,0 12px 22px rgba(123,92,255,.35)}
+.btn.purple:hover{box-shadow:0 8px 0 #4a2fb8,0 14px 24px rgba(123,92,255,.35)}
+.btn.purple:active{box-shadow:0 2px 0 #4a2fb8}
+.mini-row{display:flex;gap:10px;margin-top:12px}
+.mini-row button{flex:1;font-family:Fredoka,sans-serif;font-weight:700;font-size:15px;padding:12px 8px;border-radius:999px;background:#fff3d6;color:#8a5d00;border:3px solid #ffe08a;box-shadow:0 4px 0 rgba(23,50,79,.16)}
+.mini-row button:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(23,50,79,.16)}
+.ach-bar{height:18px;background:rgba(255,255,255,.85);border:3px solid #fff;border-radius:99px;overflow:hidden;box-shadow:0 4px 0 rgba(23,50,79,.16);margin:4px 0 16px}
+.ach-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffb703,#ff2e7e,#7b5cff);border-radius:99px;transition:width .6s ease}
+.ach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(164px,1fr));gap:14px}
+.ach-card{background:#fff;border:3px solid #fff;border-radius:22px;padding:16px 14px;text-align:center;box-shadow:0 7px 0 rgba(23,50,79,.16),0 16px 28px rgba(23,50,79,.12)}
+.ach-card .ach-ic{width:72px;height:72px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;font-size:38px;background:radial-gradient(circle at 35% 30%,#ffe9a8,#ffb703 68%,#f59e0b);border:4px solid #fff;box-shadow:0 5px 0 rgba(23,50,79,.2)}
+.ach-card h3{font-family:Fredoka,sans-serif;margin:0 0 4px;font-size:16.5px;line-height:1.2}
+.ach-card p{margin:0 0 10px;color:var(--mut);font-size:12.5px;font-weight:700;line-height:1.45;min-height:36px}
+.ach-reward{display:inline-block;background:#fff6d9;border:2px solid #ffe08a;color:#8a5d00;border-radius:999px;padding:4px 12px;font-family:Fredoka,sans-serif;font-weight:700;font-size:13.5px}
+.ach-status{display:block;margin-top:8px;font-size:12px;font-weight:900;color:var(--teal2)}
+.ach-card.locked{background:#f2f7fc}
+.ach-card.locked .ach-ic{background:radial-gradient(circle at 35% 30%,#f1f5f9,#cbd5e1 70%,#94a3b8);filter:grayscale(1)}
+.ach-card.locked .ach-status{color:var(--mut)}
+.ach-card.unlocked{outline:4px solid var(--gold);outline-offset:-4px;background:#fffdf4}
+#achToast{position:fixed;top:calc(72px + env(safe-area-inset-top,0px));left:50%;transform:translate(-50%,-18px) scale(.92);z-index:80;pointer-events:none;opacity:0;transition:opacity .3s ease,transform .3s cubic-bezier(.2,1.6,.4,1);width:max-content;max-width:93vw;background:#fff;border:4px solid var(--gold);border-radius:24px;padding:14px 22px 14px 16px;display:flex;align-items:center;gap:14px;box-shadow:0 8px 0 rgba(23,50,79,.22),0 24px 44px rgba(23,50,79,.3);text-align:left}
+#achToast.show{opacity:1;transform:translate(-50%,0) scale(1)}
+#achToast .t-ic{width:58px;height:58px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:32px;background:radial-gradient(circle at 35% 30%,#ffe9a8,#ffb703 68%,#f59e0b);border:3px solid #fff;box-shadow:0 4px 0 rgba(23,50,79,.2)}
+#achToast .t-k{font-family:Fredoka,sans-serif;font-weight:700;letter-spacing:.1em;font-size:11.5px;color:var(--pink2);text-transform:uppercase}
+#achToast .t-n{font-family:Fredoka,sans-serif;font-weight:700;font-size:20px;line-height:1.15}
+#achToast .t-r{font-weight:900;color:#b97e02;font-size:14px}
+@media(max-width:560px){#hudCoinsChip,#hudAchChip{display:none}.ach-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}.skins{grid-template-columns:repeat(auto-fill,minmax(138px,1fr))}}
 @media(max-width:860px){.hud .chip{font-size:12px;padding:5px 10px}.iconbtn{padding:6px 12px;font-size:13px}#message{top:calc(100px + env(safe-area-inset-top,0px))}#submsg{top:calc(142px + env(safe-area-inset-top,0px));font-size:13px}#lightBadge{top:calc(188px + env(safe-area-inset-top,0px))}
 #menu{padding-top:14px}.shape{width:18px;height:18px;border-width:4px}.shape.t{border-left-width:11px;border-right-width:11px;border-bottom-width:19px}
 .kicker{font-size:11px;letter-spacing:.05em;padding:6px 11px}
@@ -198,7 +228,7 @@ h1{font-size:clamp(40px,12.5vw,56px);margin:8px 0 274px}
 .btn{font-size:16px;padding:13px 20px}
 .hero{grid-template-columns:1fr;margin-bottom:0}.hero>aside{grid-column:auto}
 .hero>div{margin-bottom:34px}
-.bigbtn{font-size:17px;padding:17px 24px;min-height:66px}#joyBase{width:116px;height:116px}}
+.bigbtn{font-size:17px;padding:17px 24px;min-height:70px}#joyBase{width:134px;height:134px}}
 @media(prefers-reduced-motion:reduce){.confetti i{animation:none}}
 </style>
 </head>
@@ -215,7 +245,7 @@ h1{font-size:clamp(40px,12.5vw,56px);margin:8px 0 274px}
         <div class="shapes" aria-hidden="true"><span class="shape c"></span><span class="shape t"></span><span class="shape s"></span></div>
         <p class="kicker" style="margin-top:14px">Player 456 · All three seasons · 8 games</p>
         <h1>Squid <span class="pink">Game</span><span class="badge3d">3D</span><br><span class="teal">All Seasons</span></h1>
-        <p class="sub">Eight bright blocky 3D games from Seasons 1, 2 and 3 — run past the giant doll, hop the glass bridge, ride the carousel. Eliminations are just a friendly <em>poof!</em> Clear games to earn <b>coins</b> and buy skins in the shop!</p>
+        <p class="sub">Eight bright blocky 3D games from Seasons 1, 2 and 3 — run past the giant doll, hop the glass bridge, ride the carousel. Eliminations are just a friendly <em>poof!</em> Clear games to earn <b>coins</b>, unlock <b>achievement badges</b> and buy skins in the shop!</p>
         <div id="glFallback">⚠️ The 3D engine couldn't load on this device or connection, so the arenas can't open right now. Your sign-in and the leaderboard still work — try reloading to play.</div>
         <div class="prize">
           <div class="box"><b>₩45.6B</b><span>Prize pool</span></div>
@@ -224,14 +254,19 @@ h1{font-size:clamp(40px,12.5vw,56px);margin:8px 0 274px}
         </div>
         <div class="row">
           <button class="btn" id="startBtn">▶&nbsp; Play!</button>
-          <button class="btn ghost" id="howBtn">How to play</button>
-          <button class="btn gold" id="shopBtn">🪙 Skin Shop · <span id="coinBalBtn">0</span></button>
+          <button class="btn purple" id="achBtn" data-go="achievements">🏅 Achievements · <span id="achCountBtn">0/16</span></button>
+          <button class="btn gold" id="shopBtn" data-go="shop">🪙 Skin Shop · <span id="coinBalBtn">0</span></button>
+          <button class="btn teal" id="lbBtn" data-go="leaderboardPanel">🏆 Leaderboard</button>
+          <button class="btn ghost" id="practiceBtn" data-go="gamesSection">🎮 Practice</button>
+          <button class="btn ghost" id="howBtn">❓ How to play</button>
           <button class="btn ghost" id="soundBtn">🔊 Sound on</button>
         </div>
         <div class="how" id="howBox" style="display:none">
           <div class="panel"><h2>🏆 Campaign</h2><p>Play all 8 games in order with 3 lives. Every win earns prize points plus a time bonus. Your total goes on the global leaderboard.</p></div>
-          <div class="panel"><h2>🕹️ Controls</h2><p>Touch joystick + big action button on phones. On keyboard: <b>WASD / arrows</b> to move, <b>Space</b> to act. Drag on the scene to look around.</p></div>
+          <div class="panel"><h2>🕹️ Controls</h2><p>Touch joystick + big action button on phones. On keyboard: <b>WASD / arrows</b> to move, <b>Space</b> to act. Drag on the scene to look around. Controls are <b>smooth and forgiving</b> — gentle joystick dead-zone, eased movement and camera, and extra reaction time.</p></div>
           <div class="panel"><h2>🎮 Practice</h2><p>Tap any game card below to practice it on its own — no lives lost, no leaderboard pressure.</p></div>
+          <div class="panel"><h2>🏅 Achievements</h2><p>Unlock <b>16 badges</b> — clear games, survive the Glass Bridge, earn coins, buy skins, win the campaign. Every badge pays bonus coins! Tap <b>Achievements</b> to see them all.</p></div>
+          <div class="panel"><h2>🎢 Screen tilt</h2><p>The camera <b>leans and tilts</b> as Player 456 runs, turns and jumps, like a real action game. The <b>joystick still steers</b> — you don't need to tilt your phone!</p></div>
           <div class="panel"><h2>🪙 Coins &amp; skins</h2><p>Every game you clear turns prize points into coins — <b>10 points = 1 coin</b> in the campaign (practice pays half). The further you get, the more coins you earn. Spend them in the Skin Shop on tracksuits and hats for Player 456. No real money, ever.</p></div>
         </div>
       </div>
@@ -248,9 +283,13 @@ h1{font-size:clamp(40px,12.5vw,56px);margin:8px 0 274px}
           <button class="gbtn" id="signInBtn"><span class="g">G</span> Sign in with Google</button>
           <button class="signout" id="signOutBtn" style="display:none">Sign out</button>
           <div class="coinline">🪙 <b id="coinBalCard">0</b> coins <span>· earn more by clearing games</span></div>
+          <div class="mini-row">
+            <button data-go="achievements">🏅 Badges · <span id="achCountCard">0/16</span></button>
+            <button data-go="shop">🪙 Skin Shop</button>
+          </div>
           <div class="offline" id="authOffline">⚠️ Sign-in couldn't load — you can still play the full game as a guest.</div>
         </div>
-        <div class="panel" style="margin-top:14px">
+        <div class="panel" style="margin-top:14px" id="leaderboardPanel">
           <h2>🏆 Global Top 10</h2>
           <p class="hint">Best campaign totals from players everywhere.</p>
           <ol class="lb" id="leaderboard"><li class="empty">Loading leaderboard…</li></ol>
@@ -258,9 +297,18 @@ h1{font-size:clamp(40px,12.5vw,56px);margin:8px 0 274px}
         </div>
       </aside>
     </div>
-    <h2 class="section">The Games</h2>
+    <h2 class="section" id="gamesSection">The Games</h2>
     <p class="section-sub">Campaign order — or tap a card to practice that game in 3D.</p>
     <div class="stages" id="stageGrid"></div>
+
+    <h2 class="section" id="achievements">🏅 Achievements</h2>
+    <div class="shop-head">
+      <p class="section-sub" style="margin:0">Clear games, earn coins and buy skins to unlock badges — every badge pays bonus coins!</p>
+      <span class="shop-bal">🏅 <span id="achProgress">0/16</span> unlocked</span>
+    </div>
+    <div class="ach-bar" aria-hidden="true"><i id="achBarFill"></i></div>
+    <div class="ach-grid" id="achGrid"></div>
+    <p class="section-sub" style="margin-top:18px">Locked badges are grey with a 🔒 — unlock them by playing. Your badges are saved on this device.</p>
 
     <h2 class="section" id="shop">🪙 Skin Shop</h2>
     <div class="shop-head">
@@ -284,6 +332,7 @@ h1{font-size:clamp(40px,12.5vw,56px);margin:8px 0 274px}
     <span class="chip">💰 <b id="hudScore">0</b></span>
     <span class="chip" id="hudLives">❤️❤️❤️</span>
     <span class="chip" id="hudCoinsChip">🪙 <b id="hudCoins">0</b></span>
+    <span class="chip" id="hudAchChip">🏅 <b id="hudAch">0/16</b></span>
     <span class="spacer"></span>
     <span class="chip">⏱ <b id="hudTimer">--</b></span>
   </div>
@@ -301,6 +350,7 @@ h1{font-size:clamp(40px,12.5vw,56px);margin:8px 0 274px}
   </div>
 </main>
 
+<div id="achToast" aria-live="polite"></div>
 <div id="overlay"><div class="sheet" id="sheet"></div></div>
 
 <script>
@@ -387,6 +437,7 @@ function awardCoins(pts){
   // 10 prize points = 1 coin in campaign; practice pays half. Higher score, more coins.
   var c=Math.max(10,Math.round(pts/(G.mode==="practice"?20:10)));
   WALLET.coins+=c;G.coinsRun=(G.coinsRun||0)+c;
+  if(typeof ACH!=="undefined"){ACH.stats.coinsEarned+=c;saveAch()}
   saveWallet();updateCoinUI();sndCoin();
   return c;
 }
@@ -432,7 +483,7 @@ function shopAction(id){
     beep(760,.1);
   }
   if(it.kind==="outfit")WALLET.outfit=id;else WALLET.hat=id;
-  saveWallet();renderShop();
+  saveWallet();renderShop();checkAchievements();
   if(typeof GL!=="undefined"&&GL.ok&&$("menu").style.display!=="none")buildMenuScene();
 }
 function toShop(){
@@ -442,18 +493,132 @@ function toShop(){
   },60);
 }
 
+/* ---------- achievements / badges ---------- */
+var ACHIEVEMENTS=[
+ {id:"first_clear",icon:"🚦",name:"First Clear",desc:"Clear your very first game.",reward:25,test:function(s){return s.clears>=1}},
+ {id:"season1",icon:"🦑",name:"Season 1 Star",desc:"Clear a Season 1 game.",reward:40,test:function(s){return !!s.seasons[1]}},
+ {id:"season2",icon:"🎠",name:"Season 2 Star",desc:"Clear a Season 2 game.",reward:40,test:function(s){return !!s.seasons[2]}},
+ {id:"season3",icon:"🔺",name:"Season 3 Star",desc:"Clear a Season 3 game.",reward:60,test:function(s){return !!s.seasons[3]}},
+ {id:"glass",icon:"🌉",name:"Glass Bridge Survivor",desc:"Cross the Glass Bridge without falling.",reward:75,test:function(s){return !!s.stages[4]}},
+ {id:"sky_final",icon:"⚔️",name:"Sky Duel Winner",desc:"Beat Player 333 in the Sky Squid Game.",reward:100,test:function(s){return !!s.stages[7]}},
+ {id:"champion",icon:"👑",name:"₩45.6 Billion Champion",desc:"Win the full 8-game campaign.",reward:250,test:function(s){return s.campaignWins>=1}},
+ {id:"coins500",icon:"🪙",name:"Coin Collector",desc:"Earn 500 coins in total from playing.",reward:50,test:function(s){return s.coinsEarned>=500||WALLET.coins>=500}},
+ {id:"coins2000",icon:"💰",name:"Coin Tycoon",desc:"Earn 2,000 coins in total from playing.",reward:150,test:function(s){return s.coinsEarned>=2000}},
+ {id:"buy_outfit",icon:"👕",name:"Fresh Fit",desc:"Buy a new tracksuit in the Skin Shop.",reward:40,test:function(){return OUTFITS.some(function(o){return o.price>0&&WALLET.owned.indexOf(o.id)>=0})}},
+ {id:"buy_hat",icon:"🎩",name:"Hat Trick",desc:"Buy a hat or extra in the Skin Shop.",reward:40,test:function(){return HATS.some(function(o){return o.price>0&&WALLET.owned.indexOf(o.id)>=0})}},
+ {id:"golden",icon:"✨",name:"Golden Touch",desc:"Own the Winner's Crown or the Golden Champion tracksuit.",reward:100,test:function(){return WALLET.owned.indexOf("crown")>=0||WALLET.owned.indexOf("golden")>=0}},
+ {id:"practice",icon:"🎮",name:"Practice Master",desc:"Clear 5 practice games.",reward:75,test:function(s){return s.practiceClears>=5}},
+ {id:"collector",icon:"🛍️",name:"Skin Collector",desc:"Own 5 tracksuits, hats and extras.",reward:75,test:function(){return WALLET.owned.length>=5}},
+ {id:"speed",icon:"⚡",name:"Speed Runner",desc:"Clear a game with 20+ seconds left on the clock.",reward:60,test:function(s){return s.speedClears>=1}},
+ {id:"survivor",icon:"🏅",name:"Seasoned Survivor",desc:"Clear 10 games in total.",reward:100,test:function(s){return s.clears>=10}}
+];
+var ACH={unlocked:{},stats:{clears:0,practiceClears:0,campaignWins:0,coinsEarned:0,speedClears:0,stages:{},seasons:{}}};
+function loadAch(){
+  try{var raw=localStorage.getItem("squidAchV1");
+    if(!raw)ACH.stats.coinsEarned=WALLET.coins; // credit coins earned before badges existed
+    if(raw){var a=JSON.parse(raw);
+      if(a&&typeof a==="object"){
+        if(a.unlocked&&typeof a.unlocked==="object")ACH.unlocked=a.unlocked;
+        if(a.stats&&typeof a.stats==="object"){
+          ["clears","practiceClears","campaignWins","coinsEarned","speedClears"].forEach(function(k){
+            ACH.stats[k]=Math.max(0,Math.floor(+a.stats[k]||0))});
+          if(a.stats.stages&&typeof a.stats.stages==="object")ACH.stats.stages=a.stats.stages;
+          if(a.stats.seasons&&typeof a.stats.seasons==="object")ACH.stats.seasons=a.stats.seasons;
+        }}}}catch(e){}
+}
+function saveAch(){try{localStorage.setItem("squidAchV1",JSON.stringify(ACH))}catch(e){}}
+loadAch();
+function achCount(){return ACHIEVEMENTS.filter(function(a){return ACH.unlocked[a.id]}).length}
+function updateAchUI(){
+  var n=achCount(),total=ACHIEVEMENTS.length;
+  ["achCountBtn","achCountCard","achProgress","hudAch"].forEach(function(id){
+    var el=$(id);if(el)el.textContent=n+"/"+total;});
+  var bar=$("achBarFill");if(bar)bar.style.width=Math.round(n/total*100)+"%";
+}
+function renderAchievements(){
+  var grid=$("achGrid");if(!grid)return;
+  grid.innerHTML=ACHIEVEMENTS.map(function(a){
+    var un=ACH.unlocked[a.id];
+    var when=un?new Date(un).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}):"";
+    return '<div class="ach-card '+(un?"unlocked":"locked")+'">'+
+      '<div class="ach-ic" aria-hidden="true">'+(un?a.icon:"🔒")+"</div>"+
+      "<h3>"+a.icon+" "+esc(a.name)+"</h3><p>"+esc(a.desc)+"</p>"+
+      '<span class="ach-reward">🪙 +'+fmt(a.reward)+" bonus</span>"+
+      '<span class="ach-status">'+(un?"✅ Unlocked"+(when?" · "+when:""):"🔒 Locked — keep playing!")+"</span></div>";
+  }).join("");
+  updateAchUI();
+}
+var achToastQueue=[],achToastBusy=false;
+function queueAchToast(a){
+  achToastQueue.push(a);
+  if(!achToastBusy)showNextAchToast();
+}
+function showNextAchToast(){
+  var a=achToastQueue.shift();
+  var el=$("achToast");
+  if(!a||!el){achToastBusy=false;if(el)el.className="";return}
+  achToastBusy=true;
+  el.innerHTML='<div class="t-ic" aria-hidden="true">'+a.icon+'</div><div>'+
+    '<div class="t-k">🏅 Achievement unlocked!</div>'+
+    '<div class="t-n">'+esc(a.name)+'</div>'+
+    '<div class="t-r">🪙 +'+fmt(a.reward)+' bonus coins</div></div>';
+  el.className="show";
+  [784,988,1175,1568].forEach(function(f,i){setTimeout(function(){beep(f,.16,"triangle",.07)},i*105)});
+  setTimeout(function(){
+    el.className="";
+    setTimeout(showNextAchToast,360);
+  },3400);
+}
+function checkAchievements(){
+  var changed=true,guard=0;
+  while(changed&&guard++<ACHIEVEMENTS.length+2){
+    changed=false;
+    ACHIEVEMENTS.forEach(function(a){
+      if(ACH.unlocked[a.id])return;
+      var ok=false;try{ok=!!a.test(ACH.stats)}catch(e){}
+      if(!ok)return;
+      ACH.unlocked[a.id]=Date.now();
+      WALLET.coins+=a.reward;
+      changed=true;
+      queueAchToast(a);
+    });
+  }
+  saveAch();saveWallet();updateCoinUI();renderAchievements();
+}
+function recordStageClear(){
+  var s=ACH.stats;
+  s.clears++;
+  if(G.mode==="practice")s.practiceClears++;
+  s.stages[G.stage]=true;
+  s.seasons[[1,1,2,2,1,3,3,3][G.stage]]=true;
+  if(G.timeLeft>=20)s.speedClears++;
+  if(G.mode==="campaign"&&G.stage===STAGES.length-1)s.campaignWins++;
+  saveAch();
+}
+function toAchievements(){
+  toMenu();
+  setTimeout(function(){
+    var el=$("achievements");
+    if(el)el.scrollIntoView({behavior:reducedMotion?"auto":"smooth",block:"start"});
+  },60);
+}
+function scrollMenuTo(id){
+  var el=$(id);if(!el)return;
+  el.scrollIntoView({behavior:reducedMotion?"auto":"smooth",block:"start"});
+}
+
 /* ---------- game state ---------- */
 var G={mode:"campaign",stage:0,score:0,lives:3,playing:false,stageBonus:0,timeLeft:0,timeTotal:0,pendingScore:0,coinsRun:0};
 var currentCleanup=null;
 var STAGES=[
- {title:"Red Light, Green Light",season:"Season 1",cls:"",icon:"🚦",time:40,base:1000,desc:"You're on the field with the other players. Run while the giant doll sings — freeze when she turns!",setup:gameRLGL},
- {title:"Dalgona Candy",season:"Season 1",cls:"",icon:"🍯",time:55,base:1200,desc:"Trace the shape pressed into the honeycomb with the needle. Stray too far and it cracks!",setup:gameDalgona},
- {title:"Six-Legged Pentathlon",season:"Season 2",cls:"s2",icon:"🦵",time:100,base:1600,desc:"Five mini-games on the rainbow track with your team: Ddakji, Flying Stone, Gong-gi, Spinning Top and Jegi.",setup:gamePentathlon},
- {title:"Mingle",season:"Season 2",cls:"s2",icon:"🎠",time:50,base:1400,desc:"Ride the carousel… when the music stops, a number is called. Run to the room that makes exactly that many — including you!",setup:gameMingle},
- {title:"Glass Bridge",season:"Season 1",cls:"",icon:"🌉",time:65,base:1800,desc:"Memorise the tempered-glass path while it glows, then hop across high above the ground. One wrong step — poof!",setup:gameGlass},
- {title:"Hide & Seek",season:"Season 3",cls:"s3",icon:"🗝️",time:85,base:1800,desc:"Sneak through the pastel maze, grab the key and reach the exit. Don't bump into the patrolling guard!",setup:gameHideSeek},
- {title:"Jump Rope",season:"Season 3",cls:"s3",icon:"🪢",time:55,base:2000,desc:"Cross the bridge between the giant dolls while the rope swings. Jump as it sweeps your feet — 10 clean jumps!",setup:gameJumpRope},
- {title:"Sky Squid Game",season:"Season 3 · Final",cls:"s3",icon:"🔺",time:100,base:3000,desc:"The final duel on the sky platform. Dodge Player 333, then shove them to the edge — 5 pushes wins ₩45.6 billion!",setup:gameSky}
+ {title:"Red Light, Green Light",season:"Season 1",cls:"",icon:"🚦",time:50,base:1000,desc:"You're on the field with the other players. Run while the giant doll sings — freeze when she turns!",setup:gameRLGL},
+ {title:"Dalgona Candy",season:"Season 1",cls:"",icon:"🍯",time:65,base:1200,desc:"Trace the shape pressed into the honeycomb with the needle. Stray too far and it cracks!",setup:gameDalgona},
+ {title:"Six-Legged Pentathlon",season:"Season 2",cls:"s2",icon:"🦵",time:110,base:1600,desc:"Five mini-games on the rainbow track with your team: Ddakji, Flying Stone, Gong-gi, Spinning Top and Jegi.",setup:gamePentathlon},
+ {title:"Mingle",season:"Season 2",cls:"s2",icon:"🎠",time:60,base:1400,desc:"Ride the carousel… when the music stops, a number is called. Run to the room that makes exactly that many — including you!",setup:gameMingle},
+ {title:"Glass Bridge",season:"Season 1",cls:"",icon:"🌉",time:75,base:1800,desc:"Memorise the tempered-glass path while it glows, then hop across high above the ground. One wrong step — poof!",setup:gameGlass},
+ {title:"Hide & Seek",season:"Season 3",cls:"s3",icon:"🗝️",time:95,base:1800,desc:"Sneak through the pastel maze, grab the key and reach the exit. Don't bump into the patrolling guard!",setup:gameHideSeek},
+ {title:"Jump Rope",season:"Season 3",cls:"s3",icon:"🪢",time:65,base:2000,desc:"Cross the bridge between the giant dolls while the rope swings. Jump as it sweeps your feet — 10 clean jumps!",setup:gameJumpRope},
+ {title:"Sky Squid Game",season:"Season 3 · Final",cls:"s3",icon:"🔺",time:110,base:3000,desc:"The final duel on the sky platform. Dodge Player 333, then shove them to the edge — 5 pushes wins ₩45.6 billion!",setup:gameSky}
 ];
 function msg(t,sub){$("message").textContent=t||"";$("submsg").textContent=sub||""}
 function updateHUD(){
@@ -496,7 +661,7 @@ function resetStageUI(){
   $("midPanel").style.display="none";$("midPanel").innerHTML="";
   $("actionBtns").innerHTML="";
   $("joyBase").style.visibility="hidden";
-  joy.x=0;joy.y=0;moveJoyKnob();
+  joy.x=0;joy.y=0;if(typeof smoothInput!=="undefined"){smoothInput.x=0;smoothInput.y=0}moveJoyKnob();
   msg("","");
 }
 function endStageCleanup(){G.playing=false;clearTimers();if(currentCleanup){currentCleanup();currentCleanup=null}}
@@ -506,13 +671,16 @@ function completeStage(note){
   var timeBonus=Math.max(0,Math.round(G.timeLeft))*10;
   var pts=st.base+timeBonus+G.stageBonus;
   if(G.mode==="campaign")G.score+=pts;
+  recordStageClear();
   var earned=awardCoins(pts);
+  checkAchievements();
   updateHUD();
   var last=G.stage===STAGES.length-1;
   if(G.mode==="practice"){
     later(650,function(){showSheet({title:"✅ Cleared!",body:(note||"")+"<br>You scored <b>"+fmt(pts)+" points</b> — practice pays half coins."+coinLine(earned),
       buttons:[{label:"↻ Play again",fn:function(){beginStage(G.stage)}},
                {label:"🪙 Skin Shop",cls:"gold",fn:toShop},
+               {label:"🏅 Achievements",cls:"purple",fn:toAchievements},
                {label:"← Back to menu",cls:"ghost",fn:toMenu}]})});
     return;
   }
@@ -543,14 +711,14 @@ function victory(lastPts,earned){
   showSheet({title:"👑 YOU WIN ₩45.6 BILLION!",confetti:true,
     body:"Player 456, you survived every game from all three seasons!<br>Final stage: <b>+"+fmt(lastPts)+" points</b>"+coinLine(earned||0)+"<br>Total coins earned this run: <b>🪙 "+fmt(G.coinsRun||0)+"</b>",
     score:G.score,leaderboard:true,
-    buttons:[{label:"▶ Play again",fn:startCampaign},{label:"🪙 Skin Shop",cls:"gold",fn:toShop},{label:"← Menu",cls:"ghost",fn:toMenu}]});
+    buttons:[{label:"▶ Play again",fn:startCampaign},{label:"🏅 Achievements",cls:"purple",fn:toAchievements},{label:"🪙 Skin Shop",cls:"gold",fn:toShop},{label:"← Menu",cls:"ghost",fn:toMenu}]});
 }
 function finishRun(won,reason){
   endStageCleanup();
   if(G.score>0)saveScore(G.score);
   showSheet({title:"💨 Game over",body:(reason?esc(reason)+"<br>":"")+"You reached <b>"+STAGES[G.stage].title+"</b> ("+STAGES[G.stage].season+").<br><span class=\"coin-earn\">🪙 +"+fmt(G.coinsRun||0)+" coins this run</span><br>Coin balance: <b>🪙 "+fmt(WALLET.coins)+"</b> — your coins stay yours!",
     score:G.score,leaderboard:true,
-    buttons:[{label:"▶ Play again",fn:startCampaign},{label:"🪙 Skin Shop",cls:"gold",fn:toShop},{label:"← Menu",cls:"ghost",fn:toMenu}]});
+    buttons:[{label:"▶ Play again",fn:startCampaign},{label:"🏅 Achievements",cls:"purple",fn:toAchievements},{label:"🪙 Skin Shop",cls:"gold",fn:toShop},{label:"← Menu",cls:"ghost",fn:toMenu}]});
 }
 function startCampaign(){G.mode="campaign";G.score=0;G.lives=3;G.coinsRun=0;beginStage(0)}
 function toMenu(){
@@ -583,15 +751,26 @@ function flashRed(){var f=$("flash");f.style.opacity="1";setTimeout(function(){f
 
 /* ================= 3D ENGINE ================= */
 var GL={ok:false,renderer:null,scene:null,camera:null,tickers:[],shakeAmt:0,
-        camPos:null,camLook:null,lookYaw:0,lookPitch:0,clock:0};
+        camPos:null,camLook:null,lookYaw:0,lookPitch:0,lookYawT:0,lookPitchT:0,clock:0,roll:0,rollKick:0,tiltDir:1,
+        pixelRatio:1,maxPixelRatio:1,frameMs:16,frameCount:0};
 function shake(a){if(!reducedMotion)GL.shakeAmt=Math.max(GL.shakeAmt,a)}
+/* Screen tilt: the camera leans/rolls as Player 456 runs, turns and jumps.
+   This is only a visual lean — the joystick/keys still do all the steering,
+   and the phone itself never needs to be tilted. */
+function tiltKick(dir,amt){
+  if(reducedMotion)return;
+  GL.rollKick=clamp(GL.rollKick+(dir||1)*(amt||0.034),-0.06,0.06);
+}
 function initGL(){
   if(typeof THREE==="undefined"){$("glFallback").style.display="block";return}
   try{
     GL.renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:"high-performance"});
   }catch(e){$("glFallback").style.display="block";return}
   GL.ok=true;
-  GL.renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.8));
+  // Cap resolution on phones for a stable frame rate; adapt down further if needed.
+  GL.maxPixelRatio=Math.min(window.devicePixelRatio||1,window.innerWidth<860?1.5:1.75);
+  GL.pixelRatio=GL.maxPixelRatio;
+  GL.renderer.setPixelRatio(GL.pixelRatio);
   GL.renderer.setSize(window.innerWidth,window.innerHeight);
   GL.renderer.shadowMap.enabled=true;
   GL.renderer.shadowMap.type=THREE.PCFSoftShadowMap;
@@ -601,34 +780,81 @@ function initGL(){
   $("gl").appendChild(GL.renderer.domElement);
   GL.camera=new THREE.PerspectiveCamera(55,window.innerWidth/window.innerHeight,0.1,400);
   GL.camPos=new THREE.Vector3(0,4,14);GL.camLook=new THREE.Vector3(0,1.5,0);
+  GL._off=new THREE.Vector3();GL._desired=new THREE.Vector3();GL._look=new THREE.Vector3();
+  var resizeTimer=null;
   window.addEventListener("resize",function(){
-    GL.camera.aspect=window.innerWidth/window.innerHeight;
-    GL.camera.updateProjectionMatrix();
-    GL.renderer.setSize(window.innerWidth,window.innerHeight);
+    if(resizeTimer)clearTimeout(resizeTimer);
+    resizeTimer=setTimeout(function(){
+      GL.camera.aspect=window.innerWidth/window.innerHeight;
+      GL.camera.updateProjectionMatrix();
+      GL.renderer.setSize(window.innerWidth,window.innerHeight);
+    },90);
   });
   var last=performance.now();
   function frame(now){
     requestAnimationFrame(frame);
-    var dt=Math.min(0.05,(now-last)/1000);last=now;GL.clock+=dt;
+    var rawMs=now-last;last=now;
+    var dt=clamp(rawMs/1000,0.001,0.05);
+    // adaptive resolution: keep the frame rate stable on phones
+    if(rawMs>0&&rawMs<250)GL.frameMs=GL.frameMs*0.94+rawMs*0.06;
+    if(++GL.frameCount>=240){
+      GL.frameCount=0;
+      var target=GL.pixelRatio;
+      if(GL.frameMs>21&&GL.pixelRatio>1)target=Math.max(1,GL.pixelRatio-0.25);
+      else if(GL.frameMs<11&&GL.pixelRatio<GL.maxPixelRatio)target=Math.min(GL.maxPixelRatio,GL.pixelRatio+0.25);
+      if(target!==GL.pixelRatio){
+        GL.pixelRatio=target;
+        GL.renderer.setPixelRatio(target);
+        GL.renderer.setSize(window.innerWidth,window.innerHeight);
+      }
+      GL.frameMs=16;
+    }
     try{
-      for(var i=GL.tickers.length-1;i>=0;i--)GL.tickers[i](dt,GL.clock);
-      updateParticles(dt);
-      // camera follow + look offset + shake
+      if(typeof updateSmoothInput==="function")updateSmoothInput(dt);
+      // eased drag-look (no sudden camera jumps)
+      var lookEase=1-Math.pow(0.000001,dt);
+      GL.lookYaw+=(GL.lookYawT-GL.lookYaw)*lookEase;
+      GL.lookPitch+=(GL.lookPitchT-GL.lookPitch)*lookEase;
+      // substep long frames so movement/collisions stay smooth and don't tunnel
+      var steps=dt>0.026?2:1,sdt=dt/steps;
+      for(var s=0;s<steps;s++){
+        GL.clock+=sdt;
+        for(var i=GL.tickers.length-1;i>=0;i--)GL.tickers[i](sdt,GL.clock);
+        updateParticles(sdt);
+      }
+      // camera follow + look offset + shake (reused temp vectors, no per-frame allocs)
       var yaw=GL.lookYaw,pitch=GL.lookPitch;
-      var off=GL.camPos.clone().sub(GL.camLook);
+      var off=GL._off.copy(GL.camPos).sub(GL.camLook);
       var baseYaw=Math.atan2(off.x,off.z),dist=Math.sqrt(off.x*off.x+off.z*off.z);
       var ty=baseYaw+yaw;
-      var desired=new THREE.Vector3(
+      var desired=GL._desired.set(
         GL.camLook.x+Math.sin(ty)*dist,
         GL.camPos.y+pitch*4,
         GL.camLook.z+Math.cos(ty)*dist);
       GL.camera.position.lerp(desired,1-Math.pow(0.0018,dt));
-      var look=GL.camLook.clone();
+      var look=GL._look.copy(GL.camLook);
       if(GL.shakeAmt>0.002){
-        look.x+=rand(-1,1)*GL.shakeAmt*0.35;look.y+=rand(-1,1)*GL.shakeAmt*0.3;
+        look.x+=Math.sin(GL.clock*43)*GL.shakeAmt*0.22;
+        look.y+=Math.cos(GL.clock*37)*GL.shakeAmt*0.18;
         GL.shakeAmt*=Math.pow(0.02,dt);
       }
       GL.camera.lookAt(look);
+      // --- dynamic screen tilt (camera roll, visual only — never steers) ---
+      var targetRoll=0;
+      if(!reducedMotion){
+        if(G.playing){
+          var iv=(typeof inputVec==="function")?inputVec():{x:0,y:0,mag:0};
+          targetRoll=-iv.x*0.06                 // lean into left/right turns
+                    +Math.sin(GL.clock*7)*0.014*iv.mag  // gentle run sway
+                    +iv.y*0.008                  // slight lean running forward/back
+                    -GL.lookYaw*0.02;            // lean while looking around
+        }else{
+          targetRoll=Math.sin(GL.clock*0.45)*0.01; // calm menu sway
+        }
+      }
+      GL.rollKick*=Math.pow(0.02,dt);
+      GL.roll+=(targetRoll+GL.rollKick-GL.roll)*(1-Math.pow(0.0005,dt));
+      GL.camera.rotateZ(GL.roll);
       if(GL.scene)GL.renderer.render(GL.scene,GL.camera);
     }catch(e){/* keep loop alive */}
   }
@@ -639,7 +865,7 @@ function newScene(bg,fogColor,fogNear,fogFar){
   s.background=new THREE.Color(bg);
   if(fogColor)s.fog=new THREE.Fog(fogColor,fogNear||30,fogFar||140);
   GL.scene=s;GL.tickers=[];particles.length=0;
-  GL.lookYaw=0;GL.lookPitch=0;
+  GL.lookYaw=0;GL.lookPitch=0;GL.lookYawT=0;GL.lookPitchT=0;GL.rollKick=0;
   return s;
 }
 function onTick(fn){GL.tickers.push(fn);return fn}
@@ -649,7 +875,8 @@ function lights(scene,opts){
   var sun=new THREE.DirectionalLight(opts.sun||0xfff6e0,opts.sunI!=null?opts.sunI:2.35);
   sun.position.set(opts.sx||18,opts.sy||30,opts.sz||12);
   sun.castShadow=true;
-  sun.shadow.mapSize.set(1024,1024);
+  var shadowSize=window.innerWidth<700?768:1024;
+  sun.shadow.mapSize.set(shadowSize,shadowSize);
   var ext=opts.shadowExt||34;
   sun.shadow.camera.left=-ext;sun.shadow.camera.right=ext;
   sun.shadow.camera.top=ext;sun.shadow.camera.bottom=-ext;
@@ -1020,14 +1247,14 @@ var keys={};
 var tapHandlers=[];
 function moveJoyKnob(){
   var k=$("joyKnob");
-  k.style.transform="translate(calc(-50% + "+(joy.x*36)+"px), calc(-50% + "+(joy.y*36)+"px))";
+  k.style.transform="translate(calc(-50% + "+(joy.x*38)+"px), calc(-50% + "+(joy.y*38)+"px))";
 }
 function initInput(){
   var base=$("joyBase");
   function joyMove(e){
     var r=base.getBoundingClientRect();
-    var dx=(e.clientX-(r.left+r.width/2))/(r.width/2);
-    var dy=(e.clientY-(r.top+r.height/2))/(r.height/2);
+    var dx=(e.clientX-(r.left+r.width/2))/(r.width*0.46);
+    var dy=(e.clientY-(r.top+r.height/2))/(r.height*0.46);
     var len=Math.hypot(dx,dy);
     if(len>1){dx/=len;dy/=len}
     joy.x=dx;joy.y=dy;moveJoyKnob();
@@ -1050,8 +1277,8 @@ function initInput(){
     var dx=e.clientX-drag.x,dy=e.clientY-drag.y;
     drag.moved+=Math.abs(dx)+Math.abs(dy);
     if(G.playing&&drag.moved>14){
-      GL.lookYaw=clamp(GL.lookYaw-dx*0.0035,-1.15,1.15);
-      GL.lookPitch=clamp(GL.lookPitch+dy*0.0022,-0.5,0.7);
+      GL.lookYawT=clamp(GL.lookYawT-dx*0.003,-1.15,1.15);
+      GL.lookPitchT=clamp(GL.lookPitchT+dy*0.0019,-0.5,0.7);
     }
     drag.x=e.clientX;drag.y=e.clientY;
   });
@@ -1095,7 +1322,13 @@ function fireTap(e){
     if(hits.length){tapHandlers[i].fn(hits[0]);return}
   }
 }
-function inputVec(){
+/* Smooth, forgiving controls:
+   - raw joystick/keys feed a smoothed vector (fast attack, faster release so
+     stopping feels instant, e.g. freezing on red light)
+   - a 14% dead-zone ignores thumb wobble, rescaled so full tilt = full speed
+   - a gentle response curve makes small tilts slow and precise */
+var smoothInput={x:0,y:0};
+function rawInputVec(){
   var x=joy.x,y=-joy.y;
   if(keys.KeyA||keys.ArrowLeft)x-=1;
   if(keys.KeyD||keys.ArrowRight)x+=1;
@@ -1103,13 +1336,37 @@ function inputVec(){
   if(keys.KeyS||keys.ArrowDown)y-=1;
   var len=Math.hypot(x,y);
   if(len>1){x/=len;y/=len}
-  return {x:x,y:y,mag:Math.min(1,len)};
+  return {x:x,y:y};
+}
+function updateSmoothInput(dt){
+  var target=rawInputVec();
+  var curMag=Math.hypot(smoothInput.x,smoothInput.y);
+  var tgtMag=Math.hypot(target.x,target.y);
+  // ease in when pushing further, snap back faster when letting go / reversing
+  var reversing=(target.x*smoothInput.x+target.y*smoothInput.y)<0;
+  var ease=(tgtMag<curMag||reversing)?(1-Math.pow(0.000000001,dt)):(1-Math.pow(0.0000004,dt));
+  smoothInput.x+=(target.x-smoothInput.x)*ease;
+  smoothInput.y+=(target.y-smoothInput.y)*ease;
+  if(tgtMag===0&&Math.hypot(smoothInput.x,smoothInput.y)<0.02){smoothInput.x=0;smoothInput.y=0}
+}
+function inputVec(){
+  var x=smoothInput.x,y=smoothInput.y;
+  var len=Math.hypot(x,y),DEAD=0.14;
+  if(len<=DEAD)return {x:0,y:0,mag:0};
+  var mag=Math.min(1,(len-DEAD)/(1-DEAD));
+  mag=Math.pow(mag,1.18); // precise at small tilts, full speed at full tilt
+  var scale=mag/len;
+  return {x:x*scale,y:y*scale,mag:mag};
 }
 function actionButton(label,cls,onDown,onUp,primary){
   var b=document.createElement("button");
   b.className="bigbtn "+(cls||"")+(primary?" primary-action":"");
   b.innerHTML=label;
-  b.addEventListener("pointerdown",function(e){e.preventDefault();if(onDown)onDown()});
+  b.addEventListener("pointerdown",function(e){e.preventDefault();
+    if(label.indexOf("LEFT")>=0||label.indexOf("◀")>=0)tiltKick(1,0.045);
+    else if(label.indexOf("RIGHT")>=0||label.indexOf("▶")>=0)tiltKick(-1,0.045);
+    else{GL.tiltDir*=-1;tiltKick(GL.tiltDir,0.032)}
+    if(onDown)onDown()});
   if(onUp){
     b.addEventListener("pointerup",function(){onUp()});
     b.addEventListener("pointercancel",function(){onUp()});
@@ -1382,16 +1639,17 @@ function gameRLGL(){
     crowd.push({p:cp,speed:rand(2.2,4.3),done:false,dead:false,wobble:Math.random()});
   }
   showJoystick();
-  var holding=false,state="green",redSince=0,caught=false,finished=false;
+  var holding=false,state="green",redSince=0,caught=false,finished=false,runVel=0,jumpBufferUntil=0;
   var badge=$("lightBadge");badge.style.display="block";
   var runBtn=actionButton("🏃 HOLD TO RUN","teal",
     function(){holding=true;runBtn.innerHTML="🏃 RUNNING…"},
     function(){holding=false;runBtn.innerHTML="🏃 HOLD TO RUN"},true);
   var jumpY=0,jumpV=0,airborne=false;
   function doJump(){
-    if(airborne||caught||finished||!G.playing)return;
+    if(caught||finished||!G.playing)return;
+    if(airborne){jumpBufferUntil=performance.now()+180;return} // jump buffering
     airborne=true;jumpV=6.8;beep(560,.1,"triangle",.06);
-    if(state==="red"&&performance.now()-redSince>240){
+    if(state==="red"&&performance.now()-redSince>420){
       caught=true;
       poofAt(player.group.position.clone().add(new THREE.Vector3(0,1.2,0)),0xff9db4);
       scene.remove(player.group);
@@ -1409,12 +1667,12 @@ function gameRLGL(){
     setBadge("","🟢 GREEN LIGHT");
     msg("🟢 Green light!","Hold RUN / joystick up — cross the pink line!");
     sing();
-    later(rand(2600,4200),function(){
+    later(rand(3000,4600),function(){
       if(!G.playing||caught||finished)return;
       state="warn";setBadge("warn","🟡 GET READY…");
       msg("🟡 She's turning…","Let go! Freeze!");
       beep(740,.12,"square",.05);
-      later(700,function(){
+      later(850,function(){
         if(!G.playing||caught||finished)return;
         state="red";redSince=performance.now();dollTargetRot=Math.PI;
         setBadge("red","🔴 RED LIGHT");
@@ -1448,10 +1706,15 @@ function gameRLGL(){
     var runInput=(holding?1:0)+Math.max(0,iv.y);
     var moving=0;
     if(G.playing&&!caught&&!finished){
-      var speed=clamp(runInput,0,1)*6.2;
+      var targetSpeed=clamp(runInput,0,1)*6.6;
+      // eased acceleration, quicker stop (freezing on red light stays fair)
+      var runEase=targetSpeed>runVel?(1-Math.pow(0.0000004,dt)):(1-Math.pow(0.000000001,dt));
+      runVel+=(targetSpeed-runVel)*runEase;
+      if(targetSpeed===0&&runVel<0.05)runVel=0;
+      var speed=runVel;
       var lateral=iv.x*4.2;
-      if(speed>0.15||Math.abs(lateral)>0.6){
-        if(state==="red"&&performance.now()-redSince>240){
+      if(speed>0.35||Math.abs(lateral)>0.9){
+        if(state==="red"&&performance.now()-redSince>420){
           caught=true;moving=0;
           poofAt(player.group.position.clone().add(new THREE.Vector3(0,1.1,0)),0xff9db4);
           scene.remove(player.group);
@@ -1461,7 +1724,7 @@ function gameRLGL(){
           player.group.position.z-=speed*dt;
           player.group.position.x=clamp(player.group.position.x+lateral*dt,-16,16);
           player.group.rotation.y=Math.PI-iv.x*0.35;
-          moving=clamp(runInput,0,1);
+          moving=clamp(speed/6.6,0,1);
           if(player.group.position.z<=-16){
             finished=true;
             msg("🏁 You crossed the line!","Safe! The doll can't get you now.");
@@ -1473,8 +1736,9 @@ function gameRLGL(){
     }
     if(keys.ShiftLeft||keys.KeyF)doJump();
     if(airborne){
-      jumpV-=18*dt;jumpY+=jumpV*dt;
-      if(jumpY<=0){jumpY=0;airborne=false;thud()}
+      jumpV-=17*dt;jumpY+=jumpV*dt; // slightly floatier jump
+      if(jumpY<=0){jumpY=0;airborne=false;thud();
+        if(performance.now()<jumpBufferUntil){jumpBufferUntil=0;doJump()}}
     }
     player.group.position.y=jumpY;
     if(!caught){
@@ -1596,15 +1860,24 @@ function gameDalgona(){
     var advanced=false;
     while(idx<pts.length){
       var d=Math.hypot(p.x-pts[idx].x,p.y-pts[idx].y);
-      if(d<0.24){markers[idx].visible=true;idx++;advanced=true}else break;
+      if(d<0.30){markers[idx].visible=true;idx++;advanced=true;continue}
+      // forgiving lookahead: a fast drag that lands near a point just ahead counts
+      var skipped=false;
+      for(var k=1;k<=6&&idx+k<pts.length;k++){
+        if(Math.hypot(p.x-pts[idx+k].x,p.y-pts[idx+k].y)<0.30){
+          for(var j=0;j<=k;j++)markers[idx+j].visible=true;
+          idx+=k+1;advanced=true;skipped=true;break;
+        }
+      }
+      if(!skipped)break;
     }
     if(advanced){
       if(performance.now()-lastAdvance>90){beep(500+idx*4,.05,"triangle",.03);lastAdvance=performance.now()}
       startGlow.visible=false;
     }else if(idx>0&&idx<pts.length){
       var d2=Math.hypot(p.x-pts[idx].x,p.y-pts[idx].y);
-      if(d2>0.42){
-        crack+=0.55;
+      if(d2>0.52){
+        crack+=0.38;
         var cf=$("crackFill");if(cf)cf.style.width=Math.min(100,crack)+"%";
         discG.position.x=rand(-0.012,0.012)*(crack/40);
         if(crack>=100){
@@ -1644,17 +1917,26 @@ function gameDalgona(){
 
 /* ================= GAME 3: PENTATHLON 3D ================= */
 function runTiming(opts){
-  var zoneStart=rand(8,92-opts.zoneW),pos=0,dir=1,active=true;
+  // Easier + smoother: wider green zone, slower needle, small grace at the edges,
+  // and the needle moves by real elapsed time (no setInterval jitter).
+  var zoneW=Math.min(34,opts.zoneW+5);
+  var zoneStart=rand(8,92-zoneW),pos=0,dir=1,active=true;
+  var speedPerSec=opts.speed*62.5*0.8;
   $("timingWrap").style.display="block";
   var zone=$("tzone"),needle=$("tneedle");
-  zone.style.left=zoneStart+"%";zone.style.width=opts.zoneW+"%";
-  var id=every(16,function(){
+  zone.style.left=zoneStart+"%";zone.style.width=zoneW+"%";
+  var lastT=performance.now();
+  function step(now){
     if(!active)return;
-    pos+=dir*opts.speed;if(pos>=100){pos=100;dir=-1}if(pos<=0){pos=0;dir=1}
+    var dt=Math.min(0.05,(now-lastT)/1000);lastT=now;
+    pos+=dir*speedPerSec*dt;
+    if(pos>=100){pos=100;dir=-1}if(pos<=0){pos=0;dir=1}
     needle.style.left="calc("+pos+"% - 3px)";
-  });
-  return {stop:function(){active=false;clearInterval(id);$("timingWrap").style.display="none"},
-          judge:function(){return pos>=zoneStart&&pos<=zoneStart+opts.zoneW}};
+    requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+  return {stop:function(){active=false;$("timingWrap").style.display="none"},
+          judge:function(){return pos>=zoneStart-2.5&&pos<=zoneStart+zoneW+2.5}};
 }
 function gamePentathlon(){
   var scene=newScene(0x87dcff,0xcdf3ff,48,135);
@@ -1815,7 +2097,7 @@ function gamePentathlon(){
       }else{
         sndBad();shake(0.15);
         msg("😬 Missed!","The needle must stop in the green — go again!");
-        G.timeLeft=Math.max(1,G.timeLeft-3);
+        G.timeLeft=Math.max(1,G.timeLeft-2);
       }
     },null,true);
   }
@@ -1831,14 +2113,15 @@ function gamePentathlon(){
           if(expect>5){msg("✅ Gong-gi master!","");legDone(250)}
         }else{
           b.classList.add("wrong");sndBad();
-          msg("😬 Wrong stone!","Start the order again: 1 → 5");
-          later(550,function(){if(G.playing&&leg===2)nextLeg()});
+          msg("😬 Wrong stone!","You keep your progress — next is "+expect+"!");
+          G.timeLeft=Math.max(1,G.timeLeft-2);
+          later(550,function(){b.classList.remove("wrong")});
         }
       });
     });
   }
   function topLeg(){
-    var taps=0,need=20;
+    var taps=0,need=16;
     $("meters").style.display="block";
     $("meters").innerHTML='<div class="meter teal"><i id="spinFill"></i></div><div class="meter-label" id="spinLabel">Spin power 0%</div>';
     var btn=actionButton("🌀 SPIN! SPIN! SPIN!","gold",function(){
@@ -1852,7 +2135,7 @@ function gamePentathlon(){
         msg("✅ It's spinning like crazy!","");legDone(250);
       }
     },null,true);
-    every(400,function(){
+    every(650,function(){
       if(taps>0&&taps<need){
         taps=Math.max(0,taps-1);prop.userData.spinSpeed=0.6+taps*0.55;
         var f=$("spinFill");if(f)f.style.width=(taps/need*100)+"%";
@@ -1876,7 +2159,7 @@ function gamePentathlon(){
           else{msg("🏸 Kick "+kicks+"!","Again — don't drop it!");later(500,round)}
         }else{
           sndBad();msg("😬 It wobbled!","Kick when the needle is in the green!");
-          G.timeLeft=Math.max(1,G.timeLeft-3);
+          G.timeLeft=Math.max(1,G.timeLeft-2);
         }
       },null,true);
     }
@@ -2017,7 +2300,7 @@ function gameMingle(){
       picking=true;showJoystick();
       setDoorCounts(counts);
       msg("📣 Groups of "+called+"!","Tap a door (or button) so the total — including YOU — is exactly "+called+"!");
-      var secs=9;
+      var secs=12;
       $("midPanel").style.display="block";
       $("midPanel").innerHTML='<div style="font-weight:900;color:#d6006d;font-size:20px;background:rgba(255,255,255,.94);display:inline-block;padding:5px 20px;border-radius:999px;box-shadow:0 4px 0 rgba(23,50,79,.18)" id="mingleClock">⏱ '+secs+'</div><div class="rooms" style="margin-top:8px">'+
         counts.map(function(c,i){return '<button class="room" data-i="'+i+'"><div class="ppl">'+("🧍".repeat(c)||"·")+'</div>Room '+(i+1)+"<small>"+c+" player"+(c===1?"":"s")+" inside</small></button>"}).join("")+"</div>";
@@ -2070,15 +2353,18 @@ function gameMingle(){
     var running=0;
     if(picking&&pickFn&&G.playing){
       var iv=inputVec();
-      if(iv.mag>0.12){
+      if(iv.mag>0.05){
         var pp2=player.group.position;
-        pp2.x=clamp(pp2.x+iv.x*6.2*dt,-19,19);
-        pp2.z=clamp(pp2.z-iv.y*6.2*dt,-19,19);
-        player.group.rotation.y=Math.atan2(iv.x,-iv.y);
+        pp2.x=clamp(pp2.x+iv.x*6.6*dt,-19,19);
+        pp2.z=clamp(pp2.z-iv.y*6.6*dt,-19,19);
+        var targetRot=Math.atan2(iv.x,-iv.y);
+        var curRot=player.group.rotation.y;
+        var rotDiff=((targetRot-curRot+Math.PI*3)%(Math.PI*2))-Math.PI;
+        player.group.rotation.y=curRot+rotDiff*Math.min(1,dt*11); // smooth turning
         running=iv.mag;
       }
       for(var di2=0;di2<doors.length;di2++){
-        if(Math.hypot(player.group.position.x-doors[di2].x,player.group.position.z-doors[di2].z)<3.0){
+        if(Math.hypot(player.group.position.x-doors[di2].x,player.group.position.z-doors[di2].z)<3.6){
           pickFn(di2,null);break;
         }
       }
@@ -2122,7 +2408,7 @@ function gameGlass(){
   var city=new THREE.Points(cityGeo,new THREE.PointsMaterial({color:0xffffff,size:0.7,map:getPuffTex(),transparent:true,opacity:0.85,depthWrite:false}));
   scene.add(city);
   groundPlane(scene,180,180,0xbdefff,0,-10).position.y=-27;
-  var steps=6,safe=[],step=0,hintUsed=false,locked=true,hopping=null,over=false;
+  var steps=6,safe=[],step=0,hintsLeft=2,locked=true,hopping=null,over=false;
   for(var i=0;i<steps;i++)safe.push(irand(0,1));
   function tilePos(r,c){return {x:c===0?-1.35:1.35,z:6-r*3.4}}
   // start + end platforms
@@ -2181,17 +2467,20 @@ function gameGlass(){
     if(locked||hopping||over||!G.playing)return;
     var tp=tilePos(step,c);
     hopping={from:player.group.position.clone(),to:new THREE.Vector3(tp.x,0,tp.z),t:0,c:c};
+    tiltKick(c===0?1:-1,0.05);
     beep(520,.1,"triangle",.06);
   }
-  later(3000,function(){
+  later(4200,function(){
     if(!G.playing)return;
     locked=false;setReveal(false);
     msg("🌉 Cross the bridge!","Tap a glass tile, or use ◀ ▶ — don't look down!");
     leftBtn=actionButton("◀ LEFT","teal",function(){choose(0)},null,false);
     rightBtn=actionButton("RIGHT ▶","teal",function(){choose(1)},null,true);
-    hintBtn=actionButton("🔮 Hint","gold small",function(){
-      if(hintUsed||locked||hopping)return;
-      hintUsed=true;G.stageBonus-=200;hintBtn.disabled=true;hintBtn.innerHTML="🔮 Used";
+    hintBtn=actionButton("🔮 Hint ×2","gold small",function(){
+      if(hintsLeft<=0||locked||hopping)return;
+      hintsLeft--;G.stageBonus-=100;
+      hintBtn.innerHTML=hintsLeft>0?"🔮 Hint ×"+hintsLeft:"🔮 Used";
+      if(hintsLeft<=0)hintBtn.disabled=true;
       var m=tiles[step][safe[step]].material;
       m.emissive.setHex(0x1db954);m.opacity=0.8;m.color.setHex(0x7dffb0);
       msg("🔮 The marble bounced — that tile is tempered!","");
@@ -2209,12 +2498,12 @@ function gameGlass(){
     arch.rotation.y=Math.sin(t*0.8)*0.25;
     keyCool-=dt;
     if(!locked&&!hopping&&keyCool<=0){
-      if(keys.KeyA||keys.ArrowLeft){choose(0);keyCool=0.4}
-      else if(keys.KeyD||keys.ArrowRight){choose(1);keyCool=0.4}
+      if(keys.KeyA||keys.ArrowLeft){choose(0);keyCool=0.3}
+      else if(keys.KeyD||keys.ArrowRight){choose(1);keyCool=0.3}
     }
     var moving=0;
     if(hopping){
-      hopping.t+=dt*1.9;
+      hopping.t+=dt*1.65;
       var k=Math.min(1,hopping.t);
       player.group.position.lerpVectors(hopping.from,hopping.to,k);
       player.group.position.y=Math.sin(k*Math.PI)*1.15;
@@ -2341,7 +2630,7 @@ function gameHideSeek(){
   currentCleanup=function(){};
   function collides(px,pz){
     for(var i=0;i<wallCells.length;i++){
-      var w=wallCells[i],hw=(w.w||CS)/2+0.42,hd=(w.d||CS)/2+0.42;
+      var w=wallCells[i],hw=(w.w||CS)/2+0.33,hd=(w.d||CS)/2+0.33;
       if(Math.abs(px-w.x)<hw&&Math.abs(pz-w.z)<hd)return true;
     }
     return false;
@@ -2353,8 +2642,8 @@ function gameHideSeek(){
     var moving=0;
     if(G.playing&&!over){
       var iv=inputVec();
-      if(iv.mag>0.12){
-        var speed=5.6*iv.mag;
+      if(iv.mag>0.05){
+        var speed=6.0*iv.mag;
         var nx=player.group.position.x+iv.x*speed*dt;
         var nz=player.group.position.z-iv.y*speed*dt;
         if(!collides(nx,player.group.position.z))player.group.position.x=nx;
@@ -2366,27 +2655,27 @@ function gameHideSeek(){
         moving=iv.mag;
       }
       // guard patrol
-      guard.group.position.x+=guardDir*2.5*dt;
+      guard.group.position.x+=guardDir*2.25*dt;
       var minX=cellCenter(0,2).x,maxX=cellCenter(6,2).x;
       if(guard.group.position.x>maxX){guard.group.position.x=maxX;guardDir=-1}
       if(guard.group.position.x<minX){guard.group.position.x=minX;guardDir=1}
       guard.group.rotation.y=guardDir>0?Math.PI/2:-Math.PI/2;
       var pd=Math.hypot(player.group.position.x-guard.group.position.x,
                         player.group.position.z-guard.group.position.z);
-      if(pd<1.15){
+      if(pd<0.92){
         over=true;
         poofAt(player.group.position.clone().add(new THREE.Vector3(0,1,0)),0xff9db4);
         scene.remove(player.group);
         msg("🩷 The guard found you!","Poof!");
         later(850,function(){failStage("The seeker guard caught you in Hide & Seek!")});
       }
-      if(!hasKey&&Math.hypot(player.group.position.x-keyC.x,player.group.position.z-keyC.z)<1.5){
+      if(!hasKey&&Math.hypot(player.group.position.x-keyC.x,player.group.position.z-keyC.z)<1.8){
         hasKey=true;sndGood();confettiBurst();
         scene.remove(keyG);scene.remove(keyLight);
         exitG.remove(lockSprite);
         msg("🗝️ You got the key!","Now run to the green EXIT door — top-left!");
       }
-      if(Math.hypot(player.group.position.x-exitC.x,player.group.position.z-exitC.z)<1.7){
+      if(Math.hypot(player.group.position.x-exitC.x,player.group.position.z-exitC.z)<2.0){
         if(hasKey){
           over=true;
           msg("🚪 You escaped!","Through the exit door!");
@@ -2453,7 +2742,7 @@ function gameJumpRope(){
   var jumps=0,need=10,stumbles=0,phase=0,attempted=false,over=false;
   var jumpY=0,jumpV=0,airborne=false,targetZ=9.5;
   $("timingWrap").style.display="block";
-  $("tzone").style.left="40%";$("tzone").style.width="20%";
+  $("tzone").style.left="36%";$("tzone").style.width="28%";
   $("meters").style.display="block";
   function drawSteps(){
     $("meters").innerHTML='<div class="meter-label" style="font-size:16px">Crossed: '+"✅".repeat(jumps)+"⬜".repeat(need-jumps)+
@@ -2479,7 +2768,7 @@ function gameJumpRope(){
     if(over||!G.playing||attempted)return;
     attempted=true;airborne=true;jumpV=6.4;
     beep(520,.1,"triangle",.06);
-    if(phase>=0.40&&phase<=0.60){
+    if(phase>=0.36&&phase<=0.64){
       jumps++;drawSteps();
       targetZ=9.5-jumps*2.05;
       beep(660+jumps*40,.14);
@@ -2491,20 +2780,20 @@ function gameJumpRope(){
         return;
       }
       msg("✅ Clean jump "+jumps+"/"+need+"!","Here it comes again…");
-    }else stumble(phase<0.40?"Too early!":"Too late!");
+    }else stumble(phase<0.36?"Too early!":"Too late!");
   },null,true);
   currentCleanup=function(){$("timingWrap").style.display="none";$("meters").style.display="none"};
   setCam(new THREE.Vector3(5.0,4.2,17),new THREE.Vector3(0,1.5,6));
   var lastT=performance.now();
   onTick(function(dt,t){
-    var now=performance.now(),dms=now-lastT;lastT=now;
+    var now=performance.now(),dms=Math.min(50,now-lastT);lastT=now;
     animatePerson(guard,dt,0);ropeFans.forEach(function(f){animatePerson(f,dt,0.3)});
     dollA.armL.rotation.x=Math.sin(t*2.4)*0.5;dollA.armR.rotation.x=-Math.sin(t*2.4)*0.5;
     dollB.armL.rotation.x=-Math.sin(t*2.4)*0.5;dollB.armR.rotation.x=Math.sin(t*2.4)*0.5;
     if(!over&&G.playing){
-      var period=Math.max(850,1500-jumps*65);
+      var period=Math.max(980,1650-jumps*60);
       var prev=phase;phase+=dms/period;
-      if(prev<0.68&&phase>=0.68&&!attempted)stumble("You didn't jump!");
+      if(prev<0.72&&phase>=0.72&&!attempted)stumble("You didn't jump!");
       if(phase>=1){phase-=1;attempted=false}
     }
     var needle=$("tneedle");
@@ -2516,7 +2805,7 @@ function gameJumpRope(){
     rope.material.emissiveIntensity=phase>0.35&&phase<0.65?1.6:0.5;
     // jump physics + advance
     if(airborne){
-      jumpV-=17*dt;jumpY+=jumpV*dt;
+      jumpV-=16*dt;jumpY+=jumpV*dt; // floatier jump, easier to time
       if(jumpY<=0){jumpY=0;airborne=false;jumpV=0;thud()}
     }
     player.group.position.z=lerp(player.group.position.z,targetZ,1-Math.pow(0.01,dt));
@@ -2666,7 +2955,7 @@ function gameSky(){
       msg("💨 Dodged!","Now counter-push — bigger green zone!");
       later(750,function(){pushPhase(true)});
     },null,true);
-    later(1150,function(){
+    later(1450,function(){
       if(phase!=="dodge"||over||dodged||!G.playing)return;
       btn.disabled=true;
       if(!loseFooting("They slammed into you!"))later(1100,function(){pushPhase(false)});
@@ -2807,11 +3096,17 @@ function buildStageGrid(){
   });
 }
 document.addEventListener("DOMContentLoaded",function(){
-  buildStageGrid();renderShop();updateCoinUI();updateAccountUI();initFirebase();
+  buildStageGrid();renderShop();renderAchievements();updateCoinUI();updateAccountUI();initFirebase();
+  checkAchievements();
+  document.querySelectorAll("[data-go]").forEach(function(b){
+    b.addEventListener("click",function(){
+      beep(880,.08,"triangle",.05);
+      scrollMenuTo(b.getAttribute("data-go"));
+    });
+  });
   initGL();initInput();
   if(GL.ok)buildMenuScene();
   $("startBtn").addEventListener("click",function(){beep(660,.1);startCampaign()});
-  $("shopBtn").addEventListener("click",function(){beep(988,.09,"square",.05);toShop()});
   $("howBtn").addEventListener("click",function(){
     var h=$("howBox");h.style.display=h.style.display==="none"?"grid":"none"});
   $("soundBtn").addEventListener("click",function(){
