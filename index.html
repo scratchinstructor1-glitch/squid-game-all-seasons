@@ -241,6 +241,26 @@ text-shadow:0 2px 0 #17324f,2px 0 0 #17324f,-2px 0 0 #17324f,0 -2px 0 #17324f,2p
 #friendPop{position:fixed;inset:0;background:rgba(90,60,180,.42);backdrop-filter:blur(3px);display:none;place-items:center;padding:18px;z-index:90}
 #friendPop .sheet{max-width:400px}
 .friend-big-avatar{width:92px;height:92px;border-radius:50%;margin:4px auto 10px;background:linear-gradient(145deg,#9d7bff,#7b5cff);color:#fff;display:grid;place-items:center;font-family:Fredoka,sans-serif;font-weight:700;font-size:42px;border:4px solid #e6deff;box-shadow:0 6px 0 rgba(23,50,79,.2)}
+
+/* ---------- multiplayer rooms ---------- */
+.mp-code{font-family:Fredoka,sans-serif;font-weight:700;font-size:38px;letter-spacing:.18em;text-align:center;background:#17324f;color:#fff;border-radius:18px;padding:10px 6px 12px;margin:10px 0;box-shadow:0 5px 0 rgba(23,50,79,.3)}
+.mp-code small{display:block;font-size:11px;letter-spacing:.14em;color:#9be7ff;text-transform:uppercase}
+.mp-row{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;font-weight:800}
+.mp-row:nth-child(odd){background:#eef7ff}
+.mp-row .avatar{width:40px;height:40px;font-size:17px}
+.mp-row .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mp-row .sc{color:#e08a00;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mp-row.bot{opacity:.92}.mp-row.off{opacity:.55}
+.mp-badge{display:inline-block;background:#e8f2fa;color:var(--mut);border-radius:999px;padding:2px 8px;font-size:11px;font-weight:900;vertical-align:2px}
+.mp-badge.botb{background:#e6deff;color:#4a2fb8}.mp-badge.readyb{background:#d9ffe9;color:#0a7a42}.mp-badge.hostb{background:#fff0cf;color:#a86a00}
+.mp-controls{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.mp-controls button{flex:1 1 140px}
+#mpStandings{position:absolute;top:calc(112px + env(safe-area-inset-top,0px));right:10px;width:196px;max-width:46vw;background:rgba(255,255,255,.94);border:3px solid #fff;border-radius:18px;padding:9px 11px;box-shadow:0 6px 0 rgba(23,50,79,.18);display:none;pointer-events:none;z-index:5}
+#mpStandings h4{margin:0 0 5px;font-family:Fredoka,sans-serif;font-size:14px}
+#mpStandings .st-row{display:flex;gap:6px;font-size:12.5px;font-weight:900;padding:2.5px 0;align-items:center}
+#mpStandings .st-row .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#mpStandings .st-row.me{color:#0a7a42}
+@media(max-width:560px){#mpStandings{width:158px;top:calc(150px + env(safe-area-inset-top,0px))}.mp-code{font-size:32px}}
 @media(max-width:560px){#hudCoinsChip,#hudAchChip{display:none}.ach-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}.skins{grid-template-columns:repeat(auto-fill,minmax(138px,1fr))}}
 @media(max-width:860px){.hud .chip{font-size:12px;padding:5px 10px}.iconbtn{padding:6px 12px;font-size:13px}#message{top:calc(100px + env(safe-area-inset-top,0px))}#submsg{top:calc(142px + env(safe-area-inset-top,0px));font-size:13px}#lightBadge{top:calc(188px + env(safe-area-inset-top,0px))}
 #menu{padding-top:14px}.shape{width:18px;height:18px;border-width:4px}.shape.t{border-left-width:11px;border-right-width:11px;border-bottom-width:19px}
@@ -281,6 +301,7 @@ h1{font-size:clamp(40px,12.5vw,56px);margin:8px 0 274px}
           <button class="btn gold" id="shopBtn" data-go="shop">🪙 Skin Shop · <span id="coinBalBtn">0</span></button>
           <button class="btn teal" id="lbBtn" data-go="leaderboardPanel">🏆 Leaderboard</button>
           <button class="btn purple" id="friendsBtn" data-go="friendsPanel">👥 Friends</button>
+          <button class="btn" id="mpBtn" data-go="mpPanel">🌐 Play Together</button>
           <button class="btn ghost" id="practiceBtn" data-go="gamesSection">🎮 Practice</button>
           <button class="btn ghost" id="howBtn">❓ How to play</button>
           <button class="btn ghost" id="soundBtn">🔊 Sound on</button>
@@ -291,6 +312,7 @@ h1{font-size:clamp(40px,12.5vw,56px);margin:8px 0 274px}
           <div class="panel"><h2>🎮 Practice</h2><p>Tap any game card below to practice it on its own — no lives lost, no leaderboard pressure.</p></div>
           <div class="panel"><h2>🏅 Achievements</h2><p>Unlock <b>16 badges</b> — clear games, survive the Glass Bridge, earn coins, buy skins, win the campaign. Every badge pays bonus coins! Tap <b>Achievements</b> to see them all.</p></div>
           <div class="panel"><h2>👥 Username &amp; friends</h2><p>Create a <b>username + password</b> account (same account works in all of Jamil's games), then search a friend's username — their profile pops up and you tap <b>Add Friend</b>. See your friends' scores on the friend leaderboard!</p></div>
+          <div class="panel"><h2>🌐 Play Together (multiplayer)</h2><p>Log in, tap <b>Play Together</b>, create a room and tell your friends the <b>room code</b> — or they open the game link with <b>?room=CODE</b> at the end. Up to <b>6 real players</b> race the same campaign together: you'll see each other as blocky players with name tags in the lobby and on the Red Light, Green Light field, with live standings. Empty spots fill with named <b>BOT</b> players (host can switch them off).</p></div>
           <div class="panel"><h2>📖 Story mode</h2><p>The campaign is a story: <b>456 players</b> enter, and after every game the alive counter drops… until one winner takes ₩45.6 billion. Watch for named rivals like Sae-byeok (067) and Thanos (230) in the crowd!</p></div>
           <div class="panel"><h2>🎢 Screen tilt</h2><p>The camera <b>leans and tilts</b> as Player 456 runs, turns and jumps, like a real action game. The <b>joystick still steers</b> — you don't need to tilt your phone!</p></div>
           <div class="panel"><h2>🪙 Coins &amp; skins</h2><p>Every game you clear turns prize points into coins — <b>10 points = 1 coin</b> in the campaign (practice pays half). The further you get, the more coins you earn. Spend them in the Skin Shop on tracksuits and hats for Player 456. No real money, ever.</p></div>
@@ -350,6 +372,12 @@ h1{font-size:clamp(40px,12.5vw,56px);margin:8px 0 274px}
           <h3 style="font-family:Fredoka,sans-serif;margin:16px 0 2px;font-size:17px">🏆 Friend leaderboard</h3>
           <ol class="lb" id="friendLb"><li class="empty">You + your friends, ranked by best score.</li></ol>
         </div>
+        <div class="panel" style="margin-top:14px" id="mpPanel">
+          <h2>🌐 Play Together</h2>
+          <p class="hint">Real online multiplayer! Create a room, tell your friends the code, and race the campaign together — up to 6 real players, bots fill empty spots.</p>
+          <div id="mpLobby"></div>
+          <p class="acct-msg" id="mpMsg" aria-live="polite"></p>
+        </div>
       </aside>
     </div>
     <h2 class="section" id="gamesSection">The Games</h2>
@@ -397,6 +425,7 @@ h1{font-size:clamp(40px,12.5vw,56px);margin:8px 0 274px}
   <div id="message" aria-live="polite"></div>
   <p id="submsg"></p>
   <div id="lightBadge"></div>
+  <div id="mpStandings" aria-live="polite"></div>
   <div id="meters"></div>
   <div id="timingWrap"><div class="tbar"><div class="tzone" id="tzone"></div><div class="tneedle" id="tneedle"></div></div></div>
   <div id="midPanel"></div>
@@ -757,6 +786,7 @@ function beginStage(idx){
   showBanner((G.mode==="campaign"?STORY[idx].chapter+" · ":"")+st.season+" · Game "+(idx+1)+" of 8",st.title);
   startTimer(st.time,function(){failStage("⏰ Time's up!")});
   st.setup();
+  if(typeof mpOnStageStart==="function")mpOnStageStart(idx);
 }
 function resetStageUI(){
   $("lightBadge").style.display="none";
@@ -779,6 +809,7 @@ function completeStage(note){
   var earned=awardCoins(pts);
   checkAchievements();
   updateHUD();
+  if(typeof mpPublish==="function")mpPublish({score:G.score,gameIndex:G.stage,alive:true});
   var last=G.stage===STAGES.length-1;
   if(G.mode==="practice"){
     later(650,function(){showSheet({title:"✅ Cleared!",body:(note||"")+"<br>You scored <b>"+fmt(pts)+" points</b> — practice pays half coins."+coinLine(earned),
@@ -801,6 +832,7 @@ function completeStage(note){
 }
 function failStage(reason){
   if(!G.playing)return;endStageCleanup();sndBad();flashRed();shake(0.5);
+  if(typeof mpPublish==="function")mpPublish({score:G.score,gameIndex:G.stage,alive:G.mode!=="campaign"||G.lives>1});
   later(750,function(){
     if(G.mode==="practice"){
       showSheet({title:"💨 Poof! Eliminated",body:esc(reason)+"<br>No lives lost in practice — try again!",
@@ -817,19 +849,27 @@ function failStage(reason){
 }
 function victory(lastPts,earned){
   saveScore(G.score);
+  if(typeof mpFinish==="function")mpFinish(true);
   showSheet({title:"👑 YOU WIN ₩45.6 BILLION!",confetti:true,
-    body:"📖 "+esc(STORY[7].outro)+"<br><b>"+esc(STORY[7].rival)+"</b><br>👥 456 players entered — <b>1 winner</b>: YOU!<br>Player 456, you survived every game from all three seasons!<br>Final stage: <b>+"+fmt(lastPts)+" points</b>"+coinLine(earned||0)+"<br>Total coins earned this run: <b>🪙 "+fmt(G.coinsRun||0)+"</b>",
+    body:(typeof mpResultsHTML==="function"?mpResultsHTML():"")+"📖 "+esc(STORY[7].outro)+"<br><b>"+esc(STORY[7].rival)+"</b><br>👥 456 players entered — <b>1 winner</b>: YOU!<br>Player 456, you survived every game from all three seasons!<br>Final stage: <b>+"+fmt(lastPts)+" points</b>"+coinLine(earned||0)+"<br>Total coins earned this run: <b>🪙 "+fmt(G.coinsRun||0)+"</b>",
     score:G.score,leaderboard:true,
     buttons:[{label:"▶ Play again",fn:startCampaign},{label:"🏅 Achievements",cls:"purple",fn:toAchievements},{label:"🪙 Skin Shop",cls:"gold",fn:toShop},{label:"← Menu",cls:"ghost",fn:toMenu}]});
 }
 function finishRun(won,reason){
   endStageCleanup();
   if(G.score>0)saveScore(G.score);
-  showSheet({title:"💨 Game over",body:(reason?esc(reason)+"<br>":"")+"You reached <b>"+STAGES[G.stage].title+"</b> ("+STAGES[G.stage].season+").<br><span class=\"coin-earn\">🪙 +"+fmt(G.coinsRun||0)+" coins this run</span><br>Coin balance: <b>🪙 "+fmt(WALLET.coins)+"</b> — your coins stay yours!",
+  if(typeof mpFinish==="function")mpFinish(false);
+  showSheet({title:"💨 Game over",body:(typeof mpResultsHTML==="function"?mpResultsHTML():"")+(reason?esc(reason)+"<br>":"")+"You reached <b>"+STAGES[G.stage].title+"</b> ("+STAGES[G.stage].season+").<br><span class=\"coin-earn\">🪙 +"+fmt(G.coinsRun||0)+" coins this run</span><br>Coin balance: <b>🪙 "+fmt(WALLET.coins)+"</b> — your coins stay yours!",
     score:G.score,leaderboard:true,
     buttons:[{label:"▶ Play again",fn:startCampaign},{label:"🏅 Achievements",cls:"purple",fn:toAchievements},{label:"🪙 Skin Shop",cls:"gold",fn:toShop},{label:"← Menu",cls:"ghost",fn:toMenu}]});
 }
 function startCampaign(){
+  if(typeof MP!=="undefined"&&MP.active&&!MP.allowSoloStart){
+    if(MP.host){mpHostStart();return}
+    hideOverlay();toMenu();
+    setTimeout(function(){scrollMenuTo("mpPanel");mpMsg("⏳ You're in room "+MP.roomId+" — the host starts the game for everyone!",true)},80);
+    return;
+  }
   G.mode="campaign";G.score=0;G.lives=3;G.coinsRun=0;G.alive=456;updateAliveUI();
   if(!GL.ok){$("glFallback").style.display="block";window.scrollTo(0,0);return}
   showSheet({title:"🦑 The Story Begins",confetti:true,
@@ -841,6 +881,7 @@ function startCampaign(){
 function toMenu(){
   endStageCleanup();hideOverlay();
   $("gameScreen").style.display="none";$("menu").style.display="block";
+  if(typeof mpOnMenu==="function")mpOnMenu();
   if(GL.ok)buildMenuScene();
 }
 
@@ -1823,6 +1864,7 @@ function buildMenuScene(){
       GL.camPos.y=menuCamY+Math.sin(t*0.11)*0.4;
     }
   });
+  if(typeof mpAttachAvatars==="function")mpAttachAvatars("lobby");
 }
 
 /* ================= GAME 1: RED LIGHT GREEN LIGHT 3D ================= */
@@ -1887,6 +1929,7 @@ function gameRLGL(){
     crowd.push({p:cp,speed:rand(2.0,4.4),done:false,dead:false,wobble:Math.random()});
   }
   showJoystick();
+  if(typeof mpAttachAvatars==="function")mpAttachAvatars("arena");
   var holding=false,state="green",redSince=0,caught=false,finished=false,runVel=0,jumpBufferUntil=0;
   var badge=$("lightBadge");badge.style.display="block";
   var runBtn=actionButton("🏃 HOLD TO RUN","teal",
@@ -1945,6 +1988,8 @@ function gameRLGL(){
   cycle();
   setCam(new THREE.Vector3(1.3,4.2,22.5),new THREE.Vector3(0,1.8,9));
   onTick(function(dt,t){
+    if(typeof MP!=="undefined"){MP.lightState=state;MP.localX=player.group.position.x;MP.localZ=player.group.position.z;
+      if(typeof mpMaybePublishPos==="function")mpMaybePublishPos()}
     // doll head turn
     var cur=doll.head.rotation.y;
     var diff=((dollTargetRot-cur+Math.PI*3)%(Math.PI*2))-Math.PI;
@@ -3356,6 +3401,7 @@ function updateAccountUI(){
     if(claim)claim.style.display="none";
   }
   renderLeaderboard();renderFriends();
+  if(typeof mpRender==="function")mpRender();
 }
 function saveScore(score){
   score=Math.max(0,Math.min(10000000,Math.round(score)));
@@ -3521,6 +3567,7 @@ function showFriendPop(f){
     '<div class="friend-big-avatar">'+esc(f.username.charAt(0).toUpperCase())+'</div>'+
     "<h2>@"+esc(f.username)+"</h2>"+
     '<p>🦑 Squid Game best score: <b>'+fmt(f.score)+" pts</b><br>👥 "+fmt(f.friendsCount)+" friends</p>"+
+    ((typeof MP!=="undefined"&&MP.active&&!isMe)?'<p style="color:var(--teal2);font-weight:900">🌐 Tell @'+esc(f.username)+' your room code <b>'+esc(MP.roomId)+'</b> to play together!</p>':"")+
     '<div class="row" style="justify-content:center;margin-top:14px">'+btn+
     '<button class="btn ghost" id="friendPopClose">Close</button></div>';
   $("friendPop").style.display="grid";
@@ -3577,6 +3624,7 @@ function initFirebase(){
     auth.getRedirectResult().catch(function(){});
     auth.onAuthStateChanged(function(user){
       currentUser=user;
+      if(typeof mpOnAuth==="function")mpOnAuth(user);
       if(user){loadMyProfile()}else{myProfile=null;friendRows=[];friendsLoaded=false;updateAccountUI()}
       if(user&&G.pendingScore>0){var s=G.pendingScore;G.pendingScore=0;saveScore(s)}
     });
@@ -3592,6 +3640,536 @@ function initFirebase(){
     $("authOffline").style.display="block";$("lbOffline").style.display="block";
     if(lbRows===null)lbRows=[];lbError=true;renderLeaderboard();renderFriends();
   }
+}
+
+/* ================= MULTIPLAYER: PLAY TOGETHER =================
+   Real online rooms in the shared Jamil Games Firebase project:
+     rooms/{roomId}                  {game:'squid', hostUid, hostName, status,
+                                      gameIndex, botsEnabled, runId, ...}
+     rooms/{roomId}/players/{uid}    {username, x, z, score, alive, gameIndex,
+                                      ready, finished, won, updatedAt}
+   Up to 6 real players race the same campaign. Other players appear as
+   blocky avatars with username tags in the lobby plaza and in the Red
+   Light, Green Light arena; position sync is throttled. Empty spots fill
+   with named BOT players (local, labelled BOT) so the lobby/arena is
+   always full — the host can toggle bots. Signed-in required; everything
+   degrades gracefully if offline or Firestore rules deny rooms. */
+var MP_MAX=6;
+var MP_BOTS=[
+ {name:"Bora",suit:0xff5c9e},{name:"Minjun",suit:0x3fa7ff},{name:"Yuna",suit:0x7b5cff},
+ {name:"Tae-yang",suit:0xff7a45},{name:"Ha-rin",suit:0x12c2b2},{name:"Ji-ho",suit:0xffb703}
+];
+var MP_SUITS=[0x00a86b,0x3fa7ff,0xff5c9e,0xff7a45,0x7b5cff,0x12c2b2];
+var MP={active:false,inRun:false,allowSoloStart:false,roomId:null,room:null,players:[],
+  host:false,botsEnabled:true,unsubRoom:null,unsubPlayers:null,joining:false,
+  pendingRoom:null,runStartedFor:null,finished:false,avatars:{},avatarScene:null,
+  avatarMode:null,lightState:"green",localX:0,localZ:15,lastPub:0,lastPubX:null,
+  lastPubZ:null,clock:0,prevLight:"green",pubErrShown:false,heartbeat:null};
+function mpMsg(text,ok){var el=$("mpMsg");if(el){el.textContent=text||"";el.className="acct-msg"+(ok?" ok":"")}}
+function mpErrText(err){
+  var code=err&&err.code||"";
+  if(code==="permission-denied")return "🛠️ Multiplayer rooms aren't switched on yet (Firebase rules) — solo play, accounts and friends still work!";
+  if(code==="unavailable"||code==="auth/network-request-failed")return "📶 No connection right now — check your internet, then try again. Solo play still works!";
+  return "😬 Multiplayer hit a problem — try again in a moment. Solo play still works!";
+}
+function mpRequireSignIn(action){
+  if(currentUser&&db)return true;
+  mpMsg("👤 Log in with your username + password (or Google) above first, then "+action+"!");
+  scrollMenuTo("mpPanel");
+  var u=$("acctUsername");if(u&&!currentUser)setTimeout(function(){u.focus()},350);
+  return false;
+}
+function mpRoomRef(){return db.collection("rooms").doc(MP.roomId)}
+function mpPlayersRef(){return mpRoomRef().collection("players")}
+function mpMyRef(){return mpPlayersRef().doc(currentUser.uid)}
+function mpIsStale(p){
+  if(!p||!p.updatedAt||!p.updatedAt.toMillis)return false;
+  return Date.now()-p.updatedAt.toMillis()>30000;
+}
+function mpRealCount(){return MP.players.length}
+function mpBotCount(){
+  if(!MP.active||!MP.botsEnabled)return 0;
+  return Math.max(0,MP_MAX-MP.players.length);
+}
+function mpBotList(){
+  var out=[],n=mpBotCount();
+  for(var i=0;i<n;i++)out.push(MP_BOTS[i%MP_BOTS.length]);
+  return out;
+}
+function mpSortedPlayers(){
+  return MP.players.slice().sort(function(a,b){
+    if(!!b.won!==!!a.won)return b.won?1:-1;
+    if((b.gameIndex||0)!==(a.gameIndex||0))return (b.gameIndex||0)-(a.gameIndex||0);
+    if((b.score||0)!==(a.score||0))return (b.score||0)-(a.score||0);
+    return String(a.username||"").localeCompare(String(b.username||""));
+  });
+}
+function mpInitUI(){
+  try{
+    var q=new URLSearchParams(window.location.search);
+    var code=(q.get("room")||"").trim().toUpperCase();
+    if(/^[A-Z0-9]{4,8}$/.test(code))MP.pendingRoom=code;
+  }catch(e){}
+  mpRender();
+  if(MP.pendingRoom){
+    mpMsg("🎮 Room "+MP.pendingRoom+" invite! Log in and you'll join automatically — or tap Join Room.",true);
+    setTimeout(function(){scrollMenuTo("mpPanel")},400);
+    if(currentUser)mpJoinRoom(MP.pendingRoom);
+  }
+}
+function mpOnAuth(user){
+  if(!user&&MP.active)mpLeave(true);
+  if(user&&MP.pendingRoom&&!MP.active&&!MP.joining){
+    var code=MP.pendingRoom;
+    setTimeout(function(){if(currentUser&&!MP.active)mpJoinRoom(code)},600);
+  }
+  mpRender();
+}
+function mpRender(){
+  var box=$("mpLobby");if(!box)return;
+  if(!MP.active){
+    var pending=MP.pendingRoom||"";
+    box.innerHTML=
+      '<div class="mp-controls"><button class="btn" id="mpCreateBtn" style="font-size:16px;padding:13px 18px">➕ Create Room</button></div>'+
+      '<form class="friend-search" id="mpJoinForm">'+
+      '<input id="mpJoinInput" type="text" placeholder="🔑 Room code (e.g. AB3K9P)" maxlength="8" autocomplete="off" autocapitalize="characters" aria-label="Room code" value="'+esc(pending)+'">'+
+      '<button type="submit">Join Room</button></form>'+
+      '<p class="hint" style="margin-top:10px">'+(currentUser
+        ?"You're logged in as <b>"+esc(playerDisplayName())+"</b> — create a room and tell your friends the code!"
+        :"Log in above first — multiplayer needs your username so friends can see you in the arena.")+
+      '<br>Friends can also open the game link with <b>?room=CODE</b> at the end to join straight away.</p>';
+    $("mpCreateBtn").addEventListener("click",mpCreateRoom);
+    $("mpJoinForm").addEventListener("submit",function(e){
+      e.preventDefault();
+      mpJoinRoom(($("mpJoinInput").value||"").trim().toUpperCase());
+    });
+    mpRenderStandings();
+    return;
+  }
+  var status=MP.room&&MP.room.status==="playing"?"playing":"lobby";
+  var rows=mpSortedPlayers().map(function(p){
+    var me=currentUser&&p.id===currentUser.uid;
+    var isHost=MP.room&&MP.room.hostUid===p.id;
+    var stale=!me&&mpIsStale(p);
+    var badges=(isHost?' <span class="mp-badge hostb">👑 HOST</span>':"")+
+      (p.ready&&status==="lobby"?' <span class="mp-badge readyb">✅ READY</span>':"")+
+      (stale?' <span class="mp-badge">💤 away</span>':"")+
+      (status==="playing"?(p.won?' <span class="mp-badge readyb">👑 WON</span>'
+        :p.finished?' <span class="mp-badge">💨 out</span>'
+        :p.alive===false?' <span class="mp-badge">💨</span>'
+        :' <span class="mp-badge">🎮 Game '+((p.gameIndex||0)+1)+'</span>'):"");
+    return '<div class="mp-row'+(stale?" off":"")+'"><div class="avatar">'+esc(String(p.username||"P").charAt(0).toUpperCase())+'</div>'+
+      '<span class="nm">'+esc(p.username||"Player")+(me?" (you)":"")+badges+'</span>'+
+      '<span class="sc">'+fmt(p.score||0)+' pts</span></div>';
+  }).join("");
+  var botRows=mpBotList().map(function(b){
+    return '<div class="mp-row bot"><div class="avatar" style="background:linear-gradient(145deg,#9d7bff,#7b5cff)">🤖</div>'+
+      '<span class="nm">'+esc(b.name)+' <span class="mp-badge botb">BOT</span></span><span class="sc">0 pts</span></div>';
+  }).join("");
+  var me=MP.players.filter(function(p){return currentUser&&p.id===currentUser.uid})[0];
+  var allFinished=status==="playing"&&MP.players.length>0&&MP.players.every(function(p){return p.finished||mpIsStale(p)});
+  var controls="";
+  if(status==="lobby"){
+    if(MP.host)controls+='<button class="btn" id="mpStartBtn" style="font-size:16px;padding:13px 18px">▶ Start Game for Everyone</button>';
+    else controls+='<button class="acct-btn teal" id="mpReadyBtn">'+(me&&me.ready?"✅ Ready! (tap to unready)":"🙋 I'm Ready")+'</button>';
+    if(MP.host)controls+='<button class="btn ghost" id="mpBotsBtn" style="font-size:15px;padding:13px 16px">🤖 Bots: '+(MP.botsEnabled?"ON":"OFF")+'</button>';
+  }else if(allFinished){
+    controls+='<p class="hint" style="flex:1 1 100%">🏁 Everyone finished! '+(MP.host?"Start again or bring everyone back to the lobby.":"Waiting for the host…")+'</p>';
+    if(MP.host)controls+='<button class="btn" id="mpStartBtn" style="font-size:16px;padding:13px 18px">↻ Play Again Together</button>'+
+      '<button class="btn ghost" id="mpLobbyBtn" style="font-size:15px;padding:13px 16px">🏠 Back to Lobby</button>';
+  }else{
+    controls+='<p class="hint" style="flex:1 1 100%">🎮 Game running — live standings are on screen while you play. '+(MP.host?"You can restart for everyone anytime.":"")+'</p>';
+    if(!MP.inRun)controls+='<button class="btn" id="mpJoinRaceBtn" style="font-size:16px;padding:13px 18px">▶ Join the Race</button>';
+    if(MP.host)controls+='<button class="btn ghost" id="mpLobbyBtn" style="font-size:15px;padding:13px 16px">🏠 End &amp; Back to Lobby</button>';
+  }
+  controls+='<button class="btn ghost" id="mpCopyBtn" style="font-size:15px;padding:13px 16px">📋 Copy Code</button>'+
+    '<button class="btn ghost" id="mpLeaveBtn" style="font-size:15px;padding:13px 16px">🚪 Leave Room</button>';
+  box.innerHTML=
+    '<div class="mp-code"><small>Room code — tell your friends!</small>'+esc(MP.roomId)+'</div>'+
+    '<p class="hint">'+(status==="lobby"
+      ?"👥 <b>"+MP.players.length+"/"+MP_MAX+" real players</b>"+(mpBotCount()?" + "+mpBotCount()+" bots filling empty spots":"")+". Look — everyone is standing in the plaza behind this menu! "+(MP.host?"Tap Start when your friends are in.":"Waiting for the host to start…")
+      :"🌐 Racing together in room <b>"+esc(MP.roomId)+"</b> — same 8 games, live standings, one winner!")+'</p>'+
+    '<div>'+rows+botRows+'</div>'+
+    '<div class="mp-controls">'+controls+'</div>';
+  var start=$("mpStartBtn");if(start)start.addEventListener("click",mpHostStart);
+  var ready=$("mpReadyBtn");if(ready)ready.addEventListener("click",mpToggleReady);
+  var bots=$("mpBotsBtn");if(bots)bots.addEventListener("click",mpToggleBots);
+  var lob=$("mpLobbyBtn");if(lob)lob.addEventListener("click",mpBackToLobby);
+  var jr=$("mpJoinRaceBtn");if(jr)jr.addEventListener("click",function(){mpStartRun()});
+  $("mpCopyBtn").addEventListener("click",function(){
+    var code=MP.roomId;
+    function done(){mpMsg("📋 Room code "+code+" copied — send it to your friends!",true)}
+    if(navigator.clipboard&&navigator.clipboard.writeText)
+      navigator.clipboard.writeText(code).then(done).catch(function(){mpMsg("🔑 Room code: "+code,true)});
+    else mpMsg("🔑 Room code: "+code,true);
+  });
+  $("mpLeaveBtn").addEventListener("click",function(){mpLeave(false)});
+  mpRenderStandings();
+}
+function mpRenderStandings(){
+  var el=$("mpStandings");if(!el)return;
+  if(!MP.active||!MP.inRun){el.style.display="none";el.innerHTML="";return}
+  var rows=mpSortedPlayers().map(function(p,i){
+    var me=currentUser&&p.id===currentUser.uid;
+    var icon=p.won?"👑":p.finished?"💨":p.alive===false?"💨":"🎮";
+    return '<div class="st-row'+(me?" me":"")+'"><span>'+(i+1)+'.</span><span class="nm">'+icon+" "+esc(p.username||"Player")+(me?" (you)":"")+
+      '</span><span>G'+((p.gameIndex||0)+1)+" · "+fmt(p.score||0)+"</span></div>";
+  });
+  mpBotList().forEach(function(b){
+    var key="bot:"+b.name,av=MP.avatars[key];
+    var dead=av&&av.dead,done=av&&av.done;
+    rows.push('<div class="st-row"><span>·</span><span class="nm">'+(dead?"💨":done?"🏁":"🤖")+" "+esc(b.name)+
+      ' <span class="mp-badge botb">BOT</span></span><span>'+(dead?"out":done?"safe":"G1")+"</span></div>");
+  });
+  el.innerHTML="<h4>🌐 Room "+esc(MP.roomId)+" standings</h4>"+rows.join("");
+  el.style.display="block";
+}
+function mpResultsHTML(){
+  if(!MP.active)return "";
+  var rows=mpSortedPlayers().map(function(p,i){
+    var me=currentUser&&p.id===currentUser.uid;
+    return (i+1)+". "+(p.won?"👑 ":p.finished?"💨 ":"🎮 ")+esc(p.username||"Player")+(me?" (you)":"")+
+      " — Game "+((p.gameIndex||0)+1)+" · <b>"+fmt(p.score||0)+" pts</b>";
+  }).join("<br>");
+  return '<span class="coin-earn">🌐 Room '+esc(MP.roomId)+' results</span><br>'+rows+"<br><br>";
+}
+function mpGenCode(){
+  var chars="ABCDEFGHJKMNPQRSTUVWXYZ23456789",code="";
+  for(var i=0;i<6;i++)code+=chars.charAt(Math.floor(Math.random()*chars.length));
+  return code;
+}
+function mpCreateRoom(){
+  if(MP.joining)return;
+  if(!mpRequireSignIn("create a room"))return;
+  MP.joining=true;mpMsg("🌐 Creating your room…",true);beep(660,.09);
+  var tries=0;
+  function attempt(){
+    var code=mpGenCode();
+    db.collection("rooms").doc(code).get().then(function(snap){
+      if(snap.exists&&++tries<6)return attempt();
+      if(snap.exists)throw new Error("code clash");
+      return db.collection("rooms").doc(code).set({
+        game:"squid",hostUid:currentUser.uid,hostName:playerDisplayName(),
+        status:"lobby",gameIndex:0,botsEnabled:true,runId:"",
+        createdAt:firebase.firestore.FieldValue.serverTimestamp(),
+        updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+      }).then(function(){return code});
+    }).then(function(code){
+      MP.joining=false;
+      if(code)mpJoinRoom(code,true);
+    }).catch(function(err){
+      MP.joining=false;mpMsg(mpErrText(err));
+    });
+  }
+  attempt();
+}
+function mpJoinRoom(code,created){
+  code=String(code||"").trim().toUpperCase();
+  if(!/^[A-Z0-9]{4,8}$/.test(code)){mpMsg("🔑 Type the room code your friend gave you (letters + numbers).");return}
+  if(MP.joining)return;
+  if(!mpRequireSignIn("join room "+code)){MP.pendingRoom=code;mpRender();return}
+  if(MP.active&&MP.roomId===code){mpMsg("✅ You're already in room "+code+"!",true);return}
+  MP.joining=true;mpMsg("🌐 Joining room "+code+"…",true);
+  var roomRef=db.collection("rooms").doc(code);
+  roomRef.get().then(function(snap){
+    if(!snap.exists)throw {code:"mp/not-found"};
+    var room=snap.data();
+    if(room.game&&room.game!=="squid")throw {code:"mp/wrong-game"};
+    return roomRef.collection("players").get().then(function(ps){
+      var ids=[];ps.forEach(function(d){ids.push(d.id)});
+      if(ids.length>=MP_MAX&&ids.indexOf(currentUser.uid)<0)throw {code:"mp/full"};
+      return room;
+    });
+  }).then(function(room){
+    if(MP.active)mpDetach();
+    MP.roomId=code;MP.room=room;MP.active=true;MP.inRun=false;MP.finished=false;
+    MP.host=room.hostUid===currentUser.uid;
+    MP.botsEnabled=room.botsEnabled!==false;
+    MP.runStartedFor=room.runId||null; /* don't auto-start a run already in progress on join */
+    return mpMyRef().set({
+      username:playerDisplayName(),x:0,z:15,score:0,alive:true,gameIndex:0,
+      ready:MP.host,finished:false,won:false,
+      joinedAt:firebase.firestore.FieldValue.serverTimestamp(),
+      updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+    },{merge:true});
+  }).then(function(){
+    MP.joining=false;MP.pendingRoom=null;
+    try{window.history.replaceState(null,"",window.location.pathname+"?room="+code)}catch(e){}
+    mpSubscribe();
+    if(room.status==="playing")setTimeout(function(){if(MP.active&&!MP.inRun)mpStartRun()},500);
+    mpMsg(created?"🎉 Room "+code+" created! Tell your friends the code, then tap Start.":"🎉 You're in room "+code+"! Say hi in the plaza 👋",true);
+    sndGood();mpRender();
+    if(GL.ok&&$("menu").style.display!=="none")buildMenuScene();
+    if(MP.heartbeat)clearInterval(MP.heartbeat);
+    MP.heartbeat=setInterval(function(){mpPublish({})},8000);
+  }).catch(function(err){
+    MP.joining=false;
+    if(err&&err.code==="mp/not-found")mpMsg("😬 No room with code "+code+" — check the code with your friend!");
+    else if(err&&err.code==="mp/full")mpMsg("😬 Room "+code+" is full ("+MP_MAX+" real players). Ask the host for a new room!");
+    else if(err&&err.code==="mp/wrong-game")mpMsg("😬 That code is for a different Jamil game — ask for a Squid Game room code!");
+    else mpMsg(mpErrText(err));
+    if(MP.active&&MP.roomId===code&&!MP.unsubRoom){MP.active=false;MP.roomId=null}
+    mpRender();
+  });
+}
+function mpSubscribe(){
+  if(MP.unsubRoom)MP.unsubRoom();
+  if(MP.unsubPlayers)MP.unsubPlayers();
+  MP.unsubRoom=mpRoomRef().onSnapshot(function(snap){
+    if(!snap.exists){
+      mpMsg("🚪 The host closed room "+MP.roomId+". Create a new room to play again!");
+      mpDetach();MP.active=false;MP.roomId=null;MP.inRun=false;
+      mpRender();if(GL.ok&&$("menu").style.display!=="none")buildMenuScene();
+      return;
+    }
+    MP.room=snap.data();
+    MP.host=MP.room.hostUid===currentUser.uid;
+    MP.botsEnabled=MP.room.botsEnabled!==false;
+    if(MP.room.status==="playing"&&MP.room.runId&&MP.room.runId!==MP.runStartedFor){
+      MP.runStartedFor=MP.room.runId;
+      mpStartRun();
+    }else if(MP.room.status==="lobby"&&MP.inRun){
+      MP.inRun=false;MP.finished=false;
+      mpRenderStandings();
+      if($("gameScreen").style.display!=="none")toMenu();
+      mpMsg("🏠 Back in the lobby — waiting for the host to start!",true);
+    }
+    mpRender();mpSyncAvatars();
+  },function(err){mpMsg(mpErrText(err))});
+  MP.unsubPlayers=mpPlayersRef().onSnapshot(function(snap){
+    MP.players=[];
+    snap.forEach(function(d){var v=d.data();v.id=d.id;MP.players.push(v)});
+    mpRender();mpSyncAvatars();
+  },function(err){mpMsg(mpErrText(err))});
+}
+function mpDetach(){
+  if(MP.unsubRoom){MP.unsubRoom();MP.unsubRoom=null}
+  if(MP.unsubPlayers){MP.unsubPlayers();MP.unsubPlayers=null}
+  if(MP.heartbeat){clearInterval(MP.heartbeat);MP.heartbeat=null}
+}
+function mpLeave(silent){
+  var wasHost=MP.host,code=MP.roomId;
+  var others=MP.players.filter(function(p){return !currentUser||p.id!==currentUser.uid});
+  mpDetach();
+  MP.active=false;MP.inRun=false;MP.host=false;MP.players=[];MP.room=null;MP.roomId=null;
+  MP.avatars={};
+  try{window.history.replaceState(null,"",window.location.pathname)}catch(e){}
+  if(!silent)mpMsg("🚪 You left room "+code+". Solo play and friends still work!",true);
+  mpRender();mpRenderStandings();
+  if(GL.ok&&$("menu").style.display!=="none")buildMenuScene();
+  if(currentUser&&db&&code){
+    var roomRef=db.collection("rooms").doc(code);
+    roomRef.collection("players").doc(currentUser.uid).delete().then(function(){
+      if(wasHost&&others.length)
+        return roomRef.update({hostUid:others[0].id,hostName:others[0].username||"Player",
+          updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
+      if(wasHost&&!others.length)return roomRef.delete();
+    }).catch(function(){/* rules may keep the room — harmless */});
+  }
+}
+function mpToggleReady(){
+  var me=MP.players.filter(function(p){return currentUser&&p.id===currentUser.uid})[0];
+  mpPublish({ready:!(me&&me.ready)});
+  beep(880,.09,"triangle",.05);
+}
+function mpToggleBots(){
+  if(!MP.host)return;
+  MP.botsEnabled=!MP.botsEnabled;
+  mpRoomRef().update({botsEnabled:MP.botsEnabled,
+    updatedAt:firebase.firestore.FieldValue.serverTimestamp()})
+    .catch(function(err){mpMsg(mpErrText(err))});
+  mpMsg(MP.botsEnabled?"🤖 Bots ON — they fill empty spots so the arena is always full!":"🤖 Bots OFF — just real players.",true);
+  mpRender();mpSyncAvatars();
+}
+function mpHostStart(){
+  if(!MP.active||!MP.host)return;
+  if(!GL.ok){$("glFallback").style.display="block";mpMsg("⚠️ The 3D engine couldn't load, so the game can't start on this device.");return}
+  beep(660,.1);
+  var runId=Date.now().toString(36)+Math.floor(Math.random()*1e6).toString(36);
+  mpRoomRef().update({status:"playing",gameIndex:0,runId:runId,
+    startedAt:firebase.firestore.FieldValue.serverTimestamp(),
+    updatedAt:firebase.firestore.FieldValue.serverTimestamp()})
+    .catch(function(err){mpMsg(mpErrText(err))});
+}
+function mpBackToLobby(){
+  if(!MP.active||!MP.host)return;
+  mpRoomRef().update({status:"lobby",gameIndex:0,runId:"",
+    updatedAt:firebase.firestore.FieldValue.serverTimestamp()})
+    .catch(function(err){mpMsg(mpErrText(err))});
+}
+function mpStartRun(){
+  if(!MP.active)return;
+  if(!GL.ok){mpMsg("⚠️ The host started, but the 3D engine couldn't load on this device.");return}
+  MP.inRun=true;MP.finished=false;MP.allowSoloStart=true;
+  G.mode="campaign";G.score=0;G.lives=3;G.coinsRun=0;G.alive=456;updateAliveUI();
+  mpPublish({x:0,z:15,score:0,alive:true,gameIndex:0,finished:false,won:false,ready:false});
+  hideOverlay();
+  mpMsg("🎮 The host started — good luck, everyone!",true);
+  sndWin();
+  beginStage(0);
+  MP.allowSoloStart=false;
+  mpRender();mpRenderStandings();
+}
+function mpOnStageStart(idx){
+  if(!MP.active||!MP.inRun)return;
+  mpPublish({gameIndex:idx,score:G.score,alive:true});
+  if(MP.host)mpRoomRef().update({gameIndex:idx,
+    updatedAt:firebase.firestore.FieldValue.serverTimestamp()}).catch(function(){});
+  mpRenderStandings();
+}
+function mpOnMenu(){
+  mpRenderStandings();
+}
+function mpFinish(won){
+  if(!MP.active||!MP.inRun||MP.finished)return;
+  MP.finished=true;
+  mpPublish({score:G.score,gameIndex:G.stage,alive:won,finished:true,won:!!won});
+  setTimeout(mpRender,400);
+}
+function mpPublish(extra){
+  if(!MP.active||!currentUser||!db||!MP.roomId)return;
+  if(MP.inRun&&G.mode!=="campaign"&&Object.keys(extra).length)return;
+  var data={username:playerDisplayName(),
+    updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
+  for(var k in extra)data[k]=extra[k];
+  mpMyRef().set(data,{merge:true}).catch(function(err){
+    if(!MP.pubErrShown){MP.pubErrShown=true;mpMsg(mpErrText(err))}
+  });
+}
+function mpMaybePublishPos(){
+  if(!MP.active||!MP.inRun||G.stage!==0||G.mode!=="campaign")return;
+  var now=performance.now();
+  var moved=MP.lastPubX===null||Math.abs(MP.localX-MP.lastPubX)>0.08||Math.abs(MP.localZ-MP.lastPubZ)>0.08;
+  if(now-MP.lastPub<260)return;
+  if(!moved&&now-MP.lastPub<1500)return;
+  MP.lastPub=now;MP.lastPubX=MP.localX;MP.lastPubZ=MP.localZ;
+  mpPublish({x:Math.round(MP.localX*100)/100,z:Math.round(MP.localZ*100)/100,
+    score:G.score,gameIndex:0,alive:true});
+}
+/* ----- remote + bot avatars in the 3D world ----- */
+var MP_LOBBY_SLOTS=[[-4.6,3.9],[-2.9,4.8],[3.4,4.6],[5.2,3.5],[-6.4,2.1],[7.0,1.9]];
+var MP_ARENA_SLOTS=[-6,-3.6,3.6,6,-9.5,9.5];
+function mpAttachAvatars(mode){
+  if(!GL.ok||!GL.scene)return;
+  if(MP.avatarScene!==GL.scene){
+    MP.avatars={};MP.avatarScene=GL.scene;MP.avatarMode=mode;
+    onTick(mpAvatarTick);
+  }else MP.avatarMode=mode;
+  mpSyncAvatars();
+}
+function mpDesiredAvatars(){
+  var out=[];
+  if(!MP.active)return out;
+  var remotes=MP.players.filter(function(p){
+    if(currentUser&&p.id===currentUser.uid)return false;
+    if(mpIsStale(p))return false;
+    if(MP.avatarMode==="arena"&&MP.inRun&&(p.gameIndex||0)!==0)return false;
+    return true;
+  });
+  remotes.forEach(function(p,i){out.push({key:"u:"+p.id,player:p,slot:i})});
+  mpBotList().forEach(function(b,i){out.push({key:"bot:"+b.name,bot:b,slot:remotes.length+i})});
+  return out;
+}
+function mpSyncAvatars(){
+  if(!GL.ok||!GL.scene||MP.avatarScene!==GL.scene)return;
+  var desired=mpDesiredAvatars(),seen={};
+  desired.forEach(function(d){
+    seen[d.key]=true;
+    var av=MP.avatars[d.key];
+    if(!av){
+      var label=d.bot?("🤖 "+d.bot.name+" · BOT"):(d.player.username||"Player");
+      var suit=d.bot?d.bot.suit:MP_SUITS[Math.abs(hashCode(d.key))%MP_SUITS.length];
+      var person=makePerson({name:label,suit:suit,scale:MP.avatarMode==="arena"?1.14:1.1});
+      av={p:person,bot:!!d.bot,tx:0,tz:15,dead:false,done:false,
+        speed:rand(2.6,4.6),phase:rand(0,6),deadAt:0,seed:Math.random()};
+      MP.avatars[d.key]=av;
+      GL.scene.add(person.group);
+      if(MP.avatarMode==="lobby"){
+        var s=MP_LOBBY_SLOTS[d.slot%MP_LOBBY_SLOTS.length];
+        person.group.position.set(s[0],0.14,s[1]);
+        person.group.rotation.y=rand(-0.25,0.25);
+      }else{
+        var sx=MP_ARENA_SLOTS[d.slot%MP_ARENA_SLOTS.length];
+        person.group.position.set(sx,0,15.4);
+        person.group.rotation.y=Math.PI;
+        av.tx=sx;av.tz=15.4;
+      }
+      if(d.bot&&MP.avatarMode==="arena")av.tz=15.4;
+    }
+    if(d.player&&MP.avatarMode==="arena"){
+      av.tx=clamp(typeof d.player.x==="number"?d.player.x:av.p.group.position.x,-16,16);
+      av.tz=clamp(typeof d.player.z==="number"?d.player.z:15,-18,18);
+      if(d.player.alive===false&&!av.dead){
+        av.dead=true;
+        poofAt(av.p.group.position.clone().add(new THREE.Vector3(0,1.1,0)),0xffd7ea);
+        av.p.group.visible=false;
+      }else if(d.player.alive!==false&&av.dead){
+        av.dead=false;av.p.group.visible=true;
+      }
+    }
+    if(d.player&&MP.avatarMode==="lobby"){
+      var ls=MP_LOBBY_SLOTS[d.slot%MP_LOBBY_SLOTS.length];
+      av.tx=ls[0];av.tz=ls[1];
+    }
+    if(d.bot&&MP.avatarMode==="lobby"){
+      var bs=MP_LOBBY_SLOTS[d.slot%MP_LOBBY_SLOTS.length];
+      av.tx=bs[0];av.tz=bs[1];
+    }
+  });
+  Object.keys(MP.avatars).forEach(function(key){
+    if(!seen[key]){
+      var av=MP.avatars[key];
+      if(av.p.group.parent)av.p.group.parent.remove(av.p.group);
+      delete MP.avatars[key];
+    }
+  });
+}
+function hashCode(str){var h=0;for(var i=0;i<str.length;i++)h=(h*31+str.charCodeAt(i))|0;return h}
+function mpAvatarTick(dt,t){
+  MP.clock+=dt;
+  if(MP.avatarMode==="arena"&&MP.lightState==="red"&&MP.prevLight!=="red"){
+    Object.keys(MP.avatars).forEach(function(key){
+      var av=MP.avatars[key];
+      if(av.bot&&!av.dead&&!av.done&&Math.random()<0.13)av.deadAt=MP.clock+rand(0.4,1.1);
+    });
+  }
+  MP.prevLight=MP.lightState;
+  Object.keys(MP.avatars).forEach(function(key){
+    var av=MP.avatars[key],g=av.p.group;
+    if(av.dead)return;
+    if(av.deadAt&&MP.clock>=av.deadAt){
+      av.dead=true;av.deadAt=0;
+      poofAt(g.position.clone().add(new THREE.Vector3(0,1.1,0)),0xffd7ea);
+      g.visible=false;mpRenderStandings();
+      return;
+    }
+    var moving=0;
+    if(av.bot&&MP.avatarMode==="arena"){
+      if(!av.done&&MP.lightState==="green"&&G.playing){
+        av.tz-=av.speed*dt;
+        av.tx+=Math.sin(MP.clock*1.3+av.seed*9)*dt*0.3;
+        av.tx=clamp(av.tx,-15,15);
+        moving=0.8;
+        if(av.tz<=-16.5){av.tz=-17.6;av.done=true;mpRenderStandings()}
+      }
+    }
+    var dx=av.tx-g.position.x,dz=av.tz-g.position.z;
+    var dist=Math.sqrt(dx*dx+dz*dz);
+    if(dist>0.02){
+      var k=1-Math.pow(0.0005,dt);
+      g.position.x+=dx*k;g.position.z+=dz*k;
+      if(MP.avatarMode==="arena")moving=Math.max(moving,clamp(dist*1.6,0,1));
+    }
+    animatePerson(av.p,dt,moving);
+    if(MP.avatarMode==="lobby"){
+      av.p.armR.rotation.x=-2.75+Math.sin(t*5+av.phase)*0.45;
+    }else if(av.done){
+      av.p.armL.rotation.x=-2.8+Math.sin(t*7+av.phase)*0.4;
+      av.p.armR.rotation.x=-2.8+Math.cos(t*7+av.phase)*0.4;
+    }else if(MP.lightState==="red"){
+      av.p.armL.rotation.x=-2.9;av.p.armR.rotation.x=-2.9;
+    }
+  });
 }
 
 /* ================= MENU + INIT ================= */
@@ -3631,6 +4209,7 @@ document.addEventListener("DOMContentLoaded",function(){
   $("friendSearchForm").addEventListener("submit",function(e){e.preventDefault();searchFriend()});
   $("claimForm").addEventListener("submit",function(e){e.preventDefault();claimUsername()});
   $("friendPop").addEventListener("click",function(e){if(e.target===$("friendPop"))hideFriendPop()});
+  if(typeof mpInitUI==="function")mpInitUI();
   $("quitBtn").addEventListener("click",function(){
     if(G.mode==="campaign"&&G.score>0&&G.playing){finishRun(false,"You left the games early.");}
     else toMenu();
