@@ -13,3 +13,7 @@ A fan-made Roblox-style 3D game by Jamil, inspired by all three seasons of Squid
 ## Leaderboard
 
 Sign in with Google to save your best score and climb the global Top 10 leaderboard (powered by Firebase Auth + Firestore). Playing without signing in works too.
+
+## Coins & skin shop
+
+Earn coins from your prize points after each run — higher score, more coins. Spend coins in the in-game shop on tracksuit colors and accessories for your blocky player. No real money.

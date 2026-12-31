@@ -164,6 +164,31 @@ text-shadow:0 2px 0 #17324f,2px 0 0 #17324f,-2px 0 0 #17324f,0 -2px 0 #17324f,2p
 .confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:30px}
 .confetti i{position:absolute;top:-14px;width:11px;height:11px;animation:fall 2.4s ease-in forwards}
 @keyframes fall{to{transform:translateY(560px) rotate(560deg);opacity:0}}
+/* ---------- coins + skin shop ---------- */
+.btn.gold{background:var(--gold);color:#5c3d00;box-shadow:0 6px 0 #c47f02,0 12px 22px rgba(255,183,3,.4)}
+.btn.gold:hover{box-shadow:0 8px 0 #c47f02,0 14px 24px rgba(255,183,3,.4)}
+.btn.gold:active{box-shadow:0 2px 0 #c47f02}
+.coinline{display:flex;align-items:center;gap:8px;margin-top:12px;background:#fff6d9;border:3px solid #ffe08a;border-radius:16px;padding:9px 14px;font-weight:900}
+.coinline b{color:#b97e02;font-size:19px;font-family:Fredoka,sans-serif}
+.coinline span{color:var(--mut);font-size:12.5px}
+.shop-head{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:0 0 6px}
+.shop-bal{background:#fff;border:3px solid #ffe08a;border-radius:999px;padding:10px 20px;font-family:Fredoka,sans-serif;font-weight:700;font-size:20px;color:#b97e02;box-shadow:0 5px 0 rgba(23,50,79,.16)}
+#shopMsg{min-height:24px;font-weight:900;color:var(--pink2);margin:8px 2px 0}
+.shop-sub{font-family:Fredoka,sans-serif;font-weight:700;font-size:20px;margin:22px 0 10px;color:#fff;text-shadow:0 2px 0 #17324f,2px 0 0 #17324f,-2px 0 0 #17324f,0 -2px 0 #17324f,2px 2px 0 #17324f}
+.skins{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:14px}
+.skin-card{background:#fff;border:3px solid #fff;border-radius:22px;padding:14px;text-align:center;box-shadow:0 7px 0 rgba(23,50,79,.16),0 16px 28px rgba(23,50,79,.12)}
+.skin-card.equipped{outline:4px solid var(--green);outline-offset:-4px}
+.skin-prev{height:88px;border-radius:16px;display:grid;place-items:center;font-size:44px;margin-bottom:10px;border:3px solid rgba(23,50,79,.08)}
+.skin-prev .num{font-family:Fredoka,sans-serif;font-weight:700;color:#fff;font-size:30px;text-shadow:0 2px 0 rgba(23,50,79,.45);background:rgba(0,0,0,.18);border:3px solid rgba(255,255,255,.85);border-radius:10px;padding:2px 12px}
+.skin-card h3{font-family:Fredoka,sans-serif;margin:0 0 3px;font-size:17px}
+.skin-card p{margin:0 0 10px;color:var(--mut);font-size:12.5px;font-weight:700;line-height:1.4;min-height:34px}
+.skin-btn{width:100%;font-family:Fredoka,sans-serif;font-weight:700;font-size:16px;padding:11px 10px;border-radius:999px;background:var(--gold);color:#5c3d00;box-shadow:0 4px 0 #c47f02;transition:transform .08s}
+.skin-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #c47f02}
+.skin-btn.owned{background:var(--teal);color:#fff;box-shadow:0 4px 0 #00796b}
+.skin-btn.on{background:var(--green);color:#fff;box-shadow:0 4px 0 #0a7a42}
+.skin-btn.cant{background:#eef3f8;color:var(--mut);box-shadow:0 4px 0 rgba(23,50,79,.18)}
+.coin-earn{display:inline-block;background:#fff6d9;border:3px solid #ffe08a;color:#8a5d00;border-radius:999px;padding:6px 18px;font-family:Fredoka,sans-serif;font-weight:700;font-size:19px;margin:6px 0}
+@media(max-width:560px){#hudCoinsChip{display:none}.skins{grid-template-columns:repeat(auto-fill,minmax(138px,1fr))}}
 @media(max-width:860px){.hud .chip{font-size:12px;padding:5px 10px}.iconbtn{padding:6px 12px;font-size:13px}#message{top:calc(100px + env(safe-area-inset-top,0px))}#submsg{top:calc(142px + env(safe-area-inset-top,0px));font-size:13px}#lightBadge{top:calc(188px + env(safe-area-inset-top,0px))}
 #menu{padding-top:14px}.shape{width:18px;height:18px;border-width:4px}.shape.t{border-left-width:11px;border-right-width:11px;border-bottom-width:19px}
 .kicker{font-size:11px;letter-spacing:.05em;padding:6px 11px}
@@ -190,7 +215,7 @@ h1{font-size:clamp(40px,12.5vw,56px);margin:8px 0 274px}
         <div class="shapes" aria-hidden="true"><span class="shape c"></span><span class="shape t"></span><span class="shape s"></span></div>
         <p class="kicker" style="margin-top:14px">Player 456 · All three seasons · 8 games</p>
         <h1>Squid <span class="pink">Game</span><span class="badge3d">3D</span><br><span class="teal">All Seasons</span></h1>
-        <p class="sub">Eight bright blocky 3D games from Seasons 1, 2 and 3 — run past the giant doll, hop the glass bridge, ride the carousel. Eliminations are just a friendly <em>poof!</em></p>
+        <p class="sub">Eight bright blocky 3D games from Seasons 1, 2 and 3 — run past the giant doll, hop the glass bridge, ride the carousel. Eliminations are just a friendly <em>poof!</em> Clear games to earn <b>coins</b> and buy skins in the shop!</p>
         <div id="glFallback">⚠️ The 3D engine couldn't load on this device or connection, so the arenas can't open right now. Your sign-in and the leaderboard still work — try reloading to play.</div>
         <div class="prize">
           <div class="box"><b>₩45.6B</b><span>Prize pool</span></div>
@@ -200,12 +225,14 @@ h1{font-size:clamp(40px,12.5vw,56px);margin:8px 0 274px}
         <div class="row">
           <button class="btn" id="startBtn">▶&nbsp; Play!</button>
           <button class="btn ghost" id="howBtn">How to play</button>
+          <button class="btn gold" id="shopBtn">🪙 Skin Shop · <span id="coinBalBtn">0</span></button>
           <button class="btn ghost" id="soundBtn">🔊 Sound on</button>
         </div>
         <div class="how" id="howBox" style="display:none">
           <div class="panel"><h2>🏆 Campaign</h2><p>Play all 8 games in order with 3 lives. Every win earns prize points plus a time bonus. Your total goes on the global leaderboard.</p></div>
           <div class="panel"><h2>🕹️ Controls</h2><p>Touch joystick + big action button on phones. On keyboard: <b>WASD / arrows</b> to move, <b>Space</b> to act. Drag on the scene to look around.</p></div>
           <div class="panel"><h2>🎮 Practice</h2><p>Tap any game card below to practice it on its own — no lives lost, no leaderboard pressure.</p></div>
+          <div class="panel"><h2>🪙 Coins &amp; skins</h2><p>Every game you clear turns prize points into coins — <b>10 points = 1 coin</b> in the campaign (practice pays half). The further you get, the more coins you earn. Spend them in the Skin Shop on tracksuits and hats for Player 456. No real money, ever.</p></div>
         </div>
       </div>
       <aside>
@@ -220,6 +247,7 @@ h1{font-size:clamp(40px,12.5vw,56px);margin:8px 0 274px}
           </div>
           <button class="gbtn" id="signInBtn"><span class="g">G</span> Sign in with Google</button>
           <button class="signout" id="signOutBtn" style="display:none">Sign out</button>
+          <div class="coinline">🪙 <b id="coinBalCard">0</b> coins <span>· earn more by clearing games</span></div>
           <div class="offline" id="authOffline">⚠️ Sign-in couldn't load — you can still play the full game as a guest.</div>
         </div>
         <div class="panel" style="margin-top:14px">
@@ -233,6 +261,18 @@ h1{font-size:clamp(40px,12.5vw,56px);margin:8px 0 274px}
     <h2 class="section">The Games</h2>
     <p class="section-sub">Campaign order — or tap a card to practice that game in 3D.</p>
     <div class="stages" id="stageGrid"></div>
+
+    <h2 class="section" id="shop">🪙 Skin Shop</h2>
+    <div class="shop-head">
+      <p class="section-sub" style="margin:0">Clear games → earn coins → dress up Player 456. Higher points = more coins!</p>
+      <span class="shop-bal">🪙 <span id="coinBalShop">0</span> coins</span>
+    </div>
+    <p id="shopMsg" aria-live="polite"></p>
+    <h3 class="shop-sub">👕 Tracksuits</h3>
+    <div class="skins" id="outfitGrid"></div>
+    <h3 class="shop-sub">🎩 Hats &amp; extras</h3>
+    <div class="skins" id="hatGrid"></div>
+    <p class="section-sub" style="margin-top:18px">Your coins and skins are saved on this device. Coins come only from playing — no real money.</p>
   </div>
 </main>
 
@@ -243,6 +283,7 @@ h1{font-size:clamp(40px,12.5vw,56px);margin:8px 0 274px}
     <span class="chip" id="hudStage">Game 1/8</span>
     <span class="chip">💰 <b id="hudScore">0</b></span>
     <span class="chip" id="hudLives">❤️❤️❤️</span>
+    <span class="chip" id="hudCoinsChip">🪙 <b id="hudCoins">0</b></span>
     <span class="spacer"></span>
     <span class="chip">⏱ <b id="hudTimer">--</b></span>
   </div>
@@ -294,8 +335,115 @@ function every(ms,fn){var id=setInterval(fn,ms);timers.push(id);return id}
 function later(ms,fn){var id=setTimeout(fn,ms);timers.push(id);return id}
 function clearTimers(){timers.forEach(function(id){clearInterval(id);clearTimeout(id)});timers=[]}
 
+/* ---------- coins + skin shop ---------- */
+var OUTFITS=[
+ {id:"classic",kind:"outfit",name:"Classic Green",icon:"🟢",price:0,suit:0x00a86b,trim:0xffffff,sole:0xff2e7e,patch:"#007a4d",desc:"The original Player 456 tracksuit."},
+ {id:"sky",kind:"outfit",name:"Sky Blue",icon:"🔵",price:200,suit:0x3fa7ff,trim:0xffffff,sole:0xff2e7e,patch:"#1d6fb8",desc:"Bright as the arena sky."},
+ {id:"bubblegum",kind:"outfit",name:"Bubblegum Pink",icon:"🩷",price:350,suit:0xff5c9e,trim:0xffffff,sole:0x12c2b2,patch:"#c2185b",desc:"Sweet, but still deadly serious."},
+ {id:"sunset",kind:"outfit",name:"Sunset Orange",icon:"🟠",price:450,suit:0xff7a45,trim:0xffffff,sole:0x7b5cff,patch:"#c24e1d",desc:"Glow like the evening sky."},
+ {id:"guardpink",kind:"outfit",name:"Guard Pink",icon:"🔺",price:550,suit:0xff2e88,trim:0x1c1c26,sole:0x1c1c26,patch:"#8f0046",desc:"Dress like the guards. Sneaky!"},
+ {id:"vip",kind:"outfit",name:"VIP Purple",icon:"🟣",price:700,suit:0x7b5cff,trim:0xffc53d,sole:0xffc53d,patch:"#4a2fb8",desc:"For players with expensive taste."},
+ {id:"midnight",kind:"outfit",name:"Midnight Black",icon:"⚫",price:900,suit:0x23232c,trim:0xffc53d,sole:0xff2e7e,patch:"#000000",desc:"The Front Man would approve."},
+ {id:"golden",kind:"outfit",name:"Golden Champion",icon:"👑",price:1600,suit:0xffb703,trim:0xffffff,sole:0xff2e7e,patch:"#b97e02",shiny:true,desc:"Shiny gold for the true winner."}
+];
+var HATS=[
+ {id:"none",kind:"hat",name:"No Hat",icon:"🙂",price:0,desc:"Just your classic hair."},
+ {id:"cap",kind:"hat",name:"Red Cap",icon:"🧢",price:150,desc:"Sporty player energy."},
+ {id:"party",kind:"hat",name:"Party Hat",icon:"🥳",price:200,desc:"Every clear is a party!"},
+ {id:"shades",kind:"hat",name:"Cool Shades",icon:"🕶️",price:250,desc:"Too cool to be eliminated."},
+ {id:"bow",kind:"hat",name:"Doll Bow",icon:"🎀",price:300,desc:"A giant bow, just like the doll's."},
+ {id:"phones",kind:"hat",name:"Headphones",icon:"🎧",price:400,desc:"Mingle music, all day long."},
+ {id:"mask",kind:"hat",name:"Guard Mask",icon:"🎭",price:550,desc:"Circle mask. Nobody knows it's you."},
+ {id:"trihat",kind:"hat",name:"Squid Triangle Hat",icon:"🔺",price:700,desc:"The famous triangle, on your head."},
+ {id:"crown",kind:"hat",name:"Winner's Crown",icon:"👑",price:1000,desc:"For the ₩45.6 billion champion."}
+];
+var WALLET={coins:0,owned:["classic","none"],outfit:"classic",hat:"none"};
+function loadWallet(){
+  try{
+    var raw=localStorage.getItem("squidCoinsV1");
+    if(raw){var w=JSON.parse(raw);
+      if(w&&typeof w==="object"){
+        WALLET.coins=Math.max(0,Math.floor(+w.coins||0));
+        if(Array.isArray(w.owned))WALLET.owned=w.owned.filter(function(x){return typeof x==="string"});
+        if(w.outfit)WALLET.outfit=w.outfit;
+        if(w.hat)WALLET.hat=w.hat;
+      }}
+  }catch(e){}
+  ["classic","none"].forEach(function(id){if(WALLET.owned.indexOf(id)<0)WALLET.owned.push(id)});
+  if(!OUTFITS.some(function(o){return o.id===WALLET.outfit&&WALLET.owned.indexOf(o.id)>=0}))WALLET.outfit="classic";
+  if(!HATS.some(function(o){return o.id===WALLET.hat&&WALLET.owned.indexOf(o.id)>=0}))WALLET.hat="none";
+}
+function saveWallet(){try{localStorage.setItem("squidCoinsV1",JSON.stringify(WALLET))}catch(e){}}
+loadWallet();
+function outfitById(id){return OUTFITS.filter(function(o){return o.id===id})[0]||OUTFITS[0]}
+function shopItem(id){return OUTFITS.concat(HATS).filter(function(o){return o.id===id})[0]}
+function sndCoin(){beep(988,.1,"square",.05);setTimeout(function(){beep(1319,.18,"square",.05)},90)}
+function updateCoinUI(){
+  ["coinBalBtn","coinBalCard","coinBalShop","hudCoins"].forEach(function(id){
+    var el=$(id);if(el)el.textContent=fmt(WALLET.coins);
+  });
+}
+function awardCoins(pts){
+  // 10 prize points = 1 coin in campaign; practice pays half. Higher score, more coins.
+  var c=Math.max(10,Math.round(pts/(G.mode==="practice"?20:10)));
+  WALLET.coins+=c;G.coinsRun=(G.coinsRun||0)+c;
+  saveWallet();updateCoinUI();sndCoin();
+  return c;
+}
+function coinLine(earned){
+  return '<br><span class="coin-earn">🪙 +'+fmt(earned)+' coins</span><br>Coin balance: <b>🪙 '+fmt(WALLET.coins)+'</b> — spend them in the Skin Shop!';
+}
+function renderShop(){
+  function card(it){
+    var owned=WALLET.owned.indexOf(it.id)>=0;
+    var on=it.kind==="outfit"?WALLET.outfit===it.id:WALLET.hat===it.id;
+    var hex=function(n){return "#"+n.toString(16).padStart(6,"0")};
+    var prev=it.kind==="outfit"
+      ?'<div class="skin-prev" style="background:linear-gradient(90deg,'+hex(it.suit)+' 40%,'+hex(it.trim)+' 40%,'+hex(it.trim)+' 60%,'+hex(it.suit)+' 60%)"><span class="num">456</span></div>'
+      :'<div class="skin-prev" style="background:linear-gradient(180deg,#eaf7ff,#ffe3f0)">'+it.icon+'</div>';
+    var label=on?"✅ Equipped":(owned?"Equip":(it.price===0?"Free":"🪙 "+fmt(it.price)));
+    var cls="skin-btn"+(on?" on":owned?" owned":(WALLET.coins<it.price?" cant":""));
+    return '<div class="skin-card'+(on?" equipped":"")+'">'+prev+"<h3>"+it.icon+" "+it.name+"</h3><p>"+it.desc+
+      '</p><button class="'+cls+'" data-shop="'+it.id+'" aria-label="'+(on?"Equipped: ":owned?"Equip ":"Buy ")+it.name+'">'+label+"</button></div>";
+  }
+  var og=$("outfitGrid"),hg=$("hatGrid");
+  if(og)og.innerHTML=OUTFITS.map(card).join("");
+  if(hg)hg.innerHTML=HATS.map(card).join("");
+  document.querySelectorAll("[data-shop]").forEach(function(b){
+    b.addEventListener("click",function(){shopAction(b.getAttribute("data-shop"))});
+  });
+  updateCoinUI();
+}
+function shopAction(id){
+  var it=shopItem(id);if(!it)return;
+  var owned=WALLET.owned.indexOf(id)>=0;
+  var msgEl=$("shopMsg");
+  if(!owned){
+    if(WALLET.coins<it.price){
+      beep(180,.2,"sawtooth",.05);
+      if(msgEl)msgEl.textContent="🪙 You need "+fmt(it.price-WALLET.coins)+" more coins for "+it.name+" — clear games to earn more! (10 points = 1 coin)";
+      return;
+    }
+    WALLET.coins-=it.price;WALLET.owned.push(id);
+    if(msgEl)msgEl.textContent="🎉 You bought "+it.name+"! It's on Player 456 now.";
+    sndWin();
+  }else{
+    if(msgEl)msgEl.textContent="✅ "+it.name+" equipped on Player 456!";
+    beep(760,.1);
+  }
+  if(it.kind==="outfit")WALLET.outfit=id;else WALLET.hat=id;
+  saveWallet();renderShop();
+  if(typeof GL!=="undefined"&&GL.ok&&$("menu").style.display!=="none")buildMenuScene();
+}
+function toShop(){
+  toMenu();
+  setTimeout(function(){
+    var el=$("shop");if(el)el.scrollIntoView({behavior:reducedMotion?"auto":"smooth",block:"start"});
+  },60);
+}
+
 /* ---------- game state ---------- */
-var G={mode:"campaign",stage:0,score:0,lives:3,playing:false,stageBonus:0,timeLeft:0,timeTotal:0,pendingScore:0};
+var G={mode:"campaign",stage:0,score:0,lives:3,playing:false,stageBonus:0,timeLeft:0,timeTotal:0,pendingScore:0,coinsRun:0};
 var currentCleanup=null;
 var STAGES=[
  {title:"Red Light, Green Light",season:"Season 1",cls:"",icon:"🚦",time:40,base:1000,desc:"You're on the field with the other players. Run while the giant doll sings — freeze when she turns!",setup:gameRLGL},
@@ -311,6 +459,7 @@ function msg(t,sub){$("message").textContent=t||"";$("submsg").textContent=sub||
 function updateHUD(){
   $("hudStage").textContent=(G.mode==="campaign"?"Game ":"Practice · ")+(G.stage+1)+"/"+STAGES.length+" · "+STAGES[G.stage].season;
   $("hudScore").textContent=fmt(G.score);
+  updateCoinUI();
   $("hudLives").textContent=G.mode==="campaign"?("❤️".repeat(Math.max(0,G.lives))+"🖤".repeat(Math.max(0,3-G.lives))):"🎮 Practice";
 }
 function startTimer(sec,onExpire){
@@ -357,17 +506,19 @@ function completeStage(note){
   var timeBonus=Math.max(0,Math.round(G.timeLeft))*10;
   var pts=st.base+timeBonus+G.stageBonus;
   if(G.mode==="campaign")G.score+=pts;
+  var earned=awardCoins(pts);
   updateHUD();
   var last=G.stage===STAGES.length-1;
   if(G.mode==="practice"){
-    later(650,function(){showSheet({title:"✅ Cleared!",body:(note||"")+"<br>You'd have earned <b>"+fmt(pts)+" points</b> in campaign mode.",
+    later(650,function(){showSheet({title:"✅ Cleared!",body:(note||"")+"<br>You scored <b>"+fmt(pts)+" points</b> — practice pays half coins."+coinLine(earned),
       buttons:[{label:"↻ Play again",fn:function(){beginStage(G.stage)}},
+               {label:"🪙 Skin Shop",cls:"gold",fn:toShop},
                {label:"← Back to menu",cls:"ghost",fn:toMenu}]})});
     return;
   }
-  if(last){later(650,function(){victory(pts)});return}
+  if(last){later(650,function(){victory(pts,earned)});return}
   later(650,function(){showSheet({title:"✅ "+st.title+" cleared!",confetti:true,
-    body:(note||"")+"<br>Stage points: <b>+"+fmt(pts)+"</b> (includes +"+fmt(timeBonus)+" time bonus)<br>Total prize score: <b>"+fmt(G.score)+"</b>",
+    body:(note||"")+"<br>Stage points: <b>+"+fmt(pts)+"</b> (includes +"+fmt(timeBonus)+" time bonus)<br>Total prize score: <b>"+fmt(G.score)+"</b>"+coinLine(earned),
     buttons:[{label:"▶ Next: "+STAGES[G.stage+1].title,fn:function(){beginStage(G.stage+1)}},
              {label:"Quit & save score",cls:"ghost",fn:function(){finishRun(false)}}]})});
 }
@@ -382,26 +533,26 @@ function failStage(reason){
     }
     G.lives--;updateHUD();
     if(G.lives<=0){finishRun(false,reason);return}
-    showSheet({title:"💨 Poof! Eliminated",body:esc(reason)+"<br>You have <b>"+G.lives+(G.lives===1?" life":" lives")+"</b> left. Total score so far: <b>"+fmt(G.score)+"</b>",
+    showSheet({title:"💨 Poof! Eliminated",body:esc(reason)+"<br>You have <b>"+G.lives+(G.lives===1?" life":" lives")+"</b> left. Total score so far: <b>"+fmt(G.score)+"</b><br>Coins earned this run: <b>🪙 "+fmt(G.coinsRun||0)+"</b> (kept, even if you fall!)",
       buttons:[{label:"↻ Retry "+STAGES[G.stage].title,fn:function(){beginStage(G.stage)}},
                {label:"Quit & save score",cls:"ghost",fn:function(){finishRun(false)}}]});
   });
 }
-function victory(lastPts){
+function victory(lastPts,earned){
   saveScore(G.score);
   showSheet({title:"👑 YOU WIN ₩45.6 BILLION!",confetti:true,
-    body:"Player 456, you survived every game from all three seasons!<br>Final stage: <b>+"+fmt(lastPts)+"</b>",
+    body:"Player 456, you survived every game from all three seasons!<br>Final stage: <b>+"+fmt(lastPts)+" points</b>"+coinLine(earned||0)+"<br>Total coins earned this run: <b>🪙 "+fmt(G.coinsRun||0)+"</b>",
     score:G.score,leaderboard:true,
-    buttons:[{label:"▶ Play again",fn:startCampaign},{label:"← Menu",cls:"ghost",fn:toMenu}]});
+    buttons:[{label:"▶ Play again",fn:startCampaign},{label:"🪙 Skin Shop",cls:"gold",fn:toShop},{label:"← Menu",cls:"ghost",fn:toMenu}]});
 }
 function finishRun(won,reason){
   endStageCleanup();
   if(G.score>0)saveScore(G.score);
-  showSheet({title:"💨 Game over",body:(reason?esc(reason)+"<br>":"")+"You reached <b>"+STAGES[G.stage].title+"</b> ("+STAGES[G.stage].season+").",
+  showSheet({title:"💨 Game over",body:(reason?esc(reason)+"<br>":"")+"You reached <b>"+STAGES[G.stage].title+"</b> ("+STAGES[G.stage].season+").<br><span class=\"coin-earn\">🪙 +"+fmt(G.coinsRun||0)+" coins this run</span><br>Coin balance: <b>🪙 "+fmt(WALLET.coins)+"</b> — your coins stay yours!",
     score:G.score,leaderboard:true,
-    buttons:[{label:"▶ Play again",fn:startCampaign},{label:"← Menu",cls:"ghost",fn:toMenu}]});
+    buttons:[{label:"▶ Play again",fn:startCampaign},{label:"🪙 Skin Shop",cls:"gold",fn:toShop},{label:"← Menu",cls:"ghost",fn:toMenu}]});
 }
-function startCampaign(){G.mode="campaign";G.score=0;G.lives=3;beginStage(0)}
+function startCampaign(){G.mode="campaign";G.score=0;G.lives=3;G.coinsRun=0;beginStage(0)}
 function toMenu(){
   endStageCleanup();hideOverlay();
   $("gameScreen").style.display="none";$("menu").style.display="block";
@@ -625,21 +776,26 @@ function nameTag(text,color,bg){
 function makePerson(opts){
   // Blocky Roblox-style avatar: cube head, block torso, rectangular arms/legs
   opts=opts||{};
-  var suit=opts.suit!=null?opts.suit:0x00a86b;
+  var isPlayer=opts.number==="456";
+  var outfit=isPlayer?outfitById(WALLET.outfit):null;
+  var suit=opts.suit!=null?opts.suit:(outfit?outfit.suit:0x00a86b);
+  var suitMat=(outfit&&opts.suit==null&&outfit.shiny)?mat(suit,0.3,0.55):suit;
+  var trim=outfit?outfit.trim:0xffffff;
+  var sole=outfit?outfit.sole:0xff2e7e;
   var skin=opts.skin!=null?opts.skin:SKIN[irand(0,SKIN.length-1)];
   var hair=opts.hair!=null?opts.hair:HAIR[irand(0,HAIR.length-1)];
   var g=new THREE.Group();
   var hips=new THREE.Group();hips.position.y=0.95;g.add(hips);
   // block torso (tracksuit jacket)
-  box(hips,1.06,1.0,0.56,suit,0,0.5,0);
-  box(hips,1.08,0.16,0.58,0xffffff,0,0.94,0);     // collar
-  box(hips,0.12,0.86,0.58,0xffffff,0,0.46,0);     // zip stripe
-  box(hips,1.08,0.14,0.58,0xffffff,0,0.07,0);     // hem
-  box(hips,0.14,0.8,0.58,0xffffff,-0.46,0.48,0);  // side stripes
-  box(hips,0.14,0.8,0.58,0xffffff,0.46,0.48,0);
+  box(hips,1.06,1.0,0.56,suitMat,0,0.5,0);
+  box(hips,1.08,0.16,0.58,trim,0,0.94,0);         // collar
+  box(hips,0.12,0.86,0.58,trim,0,0.46,0);         // zip stripe
+  box(hips,1.08,0.14,0.58,trim,0,0.07,0);         // hem
+  box(hips,0.14,0.8,0.58,trim,-0.46,0.48,0);      // side stripes
+  box(hips,0.14,0.8,0.58,trim,0.46,0.48,0);
   if(opts.number){
     var patch=new THREE.Mesh(new THREE.PlaneGeometry(0.68,0.68),
-      new THREE.MeshStandardMaterial({map:numberTex(opts.number,"#007a4d","#ffffff"),roughness:0.8}));
+      new THREE.MeshStandardMaterial({map:numberTex(opts.number,outfit?outfit.patch:"#007a4d","#ffffff"),roughness:0.8}));
     patch.position.set(0,0.54,-0.29);patch.rotation.y=Math.PI;hips.add(patch);
     var patch2=patch.clone();patch2.position.set(-0.27,0.68,0.29);patch2.rotation.y=0;patch2.scale.set(0.52,0.52,1);hips.add(patch2);
   }
@@ -654,21 +810,22 @@ function makePerson(opts){
   box(headG,0.82,0.24,0.74,hair,0,0.78,-0.02);
   box(headG,0.82,0.5,0.16,hair,0,0.5,-0.32);
   box(headG,0.82,0.18,0.12,hair,0,0.66,0.32);
+  if(isPlayer)addHat(headG,WALLET.hat);
   // rectangular arms (pivot at shoulder)
   function arm(side){
     var a=new THREE.Group();a.position.set(0.73*side,0.9,0);hips.add(a);
-    box(a,0.4,0.82,0.46,suit,0,-0.38,0);
-    box(a,0.42,0.12,0.48,0xffffff,0,-0.76,0);      // cuff
+    box(a,0.4,0.82,0.46,suitMat,0,-0.38,0);
+    box(a,0.42,0.12,0.48,trim,0,-0.76,0);          // cuff
     box(a,0.38,0.26,0.44,skin,0,-0.94,0);          // blocky hand
     a.rotation.z=0.06*side;
     return a;
   }
   function leg(side){
     var l=new THREE.Group();l.position.set(0.27*side,0.95,0);g.add(l);
-    box(l,0.46,0.82,0.5,suit,0,-0.41,0);
-    box(l,0.48,0.15,0.52,0xffffff,0,-0.8,0);       // stripe
+    box(l,0.46,0.82,0.5,suitMat,0,-0.41,0);
+    box(l,0.48,0.15,0.52,trim,0,-0.8,0);           // stripe
     box(l,0.48,0.17,0.66,0xffffff,0,-0.9,0.07);    // chunky shoe
-    box(l,0.5,0.07,0.68,0xff2e7e,0,-0.97,0.07);    // pink sole
+    box(l,0.5,0.07,0.68,sole,0,-0.97,0.07);        // sole
     return l;
   }
   var p={group:g,hips:hips,head:headG,armL:arm(-1),armR:arm(1),legL:leg(-1),legR:leg(1),
@@ -681,6 +838,51 @@ function makePerson(opts){
     g.add(nameTag(label,opts.number==="456"?"#007a4d":"#17324f",opts.number==="456"?"rgba(217,255,233,0.95)":undefined));
   }
   return p;
+}
+function addHat(headG,id){
+  if(!id||id==="none")return;
+  if(id==="cap"){
+    box(headG,0.86,0.24,0.78,0xff4757,0,0.94,-0.02);
+    box(headG,0.72,0.08,0.38,0xd63050,0,0.84,0.52);      // brim
+    sph(headG,0.09,0xffffff,0,1.08,-0.02);
+  }else if(id==="party"){
+    var cone=cyl(headG,0.03,0.36,0.9,0xff2e7e,0,1.32,0,20);cone.rotation.z=0.14;
+    var band=cyl(headG,0.24,0.3,0.16,0xffc53d,0.04,1.08,0,20);band.rotation.z=0.14;
+    sph(headG,0.13,0xffc53d,-0.13,1.8,0);
+  }else if(id==="shades"){
+    box(headG,0.74,0.2,0.07,0x1c1c26,0,0.5,0.36);
+    box(headG,0.26,0.13,0.08,0x12c2b2,-0.19,0.5,0.37);
+    box(headG,0.26,0.13,0.08,0x12c2b2,0.19,0.5,0.37);
+    box(headG,0.06,0.08,0.5,0x1c1c26,-0.4,0.54,0.12);
+    box(headG,0.06,0.08,0.5,0x1c1c26,0.4,0.54,0.12);
+  }else if(id==="bow"){
+    var bl=box(headG,0.52,0.34,0.16,0xff2e7e,-0.34,1.02,0);bl.rotation.z=0.5;
+    var br=box(headG,0.52,0.34,0.16,0xff2e7e,0.34,1.02,0);br.rotation.z=-0.5;
+    sph(headG,0.15,0xd6006d,0,1.02,0.04);
+  }else if(id==="phones"){
+    var arc=new THREE.Mesh(new THREE.TorusGeometry(0.47,0.075,10,26,Math.PI),mat(0x7b5cff,0.45));
+    arc.position.set(0,0.44,0);arc.castShadow=true;headG.add(arc);
+    var cupL=cyl(headG,0.21,0.21,0.16,0xff2e7e,-0.47,0.42,0,18);cupL.rotation.z=Math.PI/2;
+    var cupR=cyl(headG,0.21,0.21,0.16,0xff2e7e,0.47,0.42,0,18);cupR.rotation.z=Math.PI/2;
+    sph(headG,0.08,0xffc53d,-0.56,0.42,0);sph(headG,0.08,0xffc53d,0.56,0.42,0);
+  }else if(id==="mask"){
+    box(headG,0.88,0.3,0.82,0xff2e88,0,0.86,-0.03);      // guard hood
+    box(headG,0.8,0.74,0.1,0x1c1c26,0,0.4,0.33);         // mask
+    var ring=new THREE.Mesh(new THREE.TorusGeometry(0.13,0.032,10,28),mat(0xffffff,0.4));
+    ring.position.set(0,0.46,0.39);headG.add(ring);
+  }else if(id==="trihat"){
+    var tri=cyl(headG,0.04,0.52,0.85,0xff2e7e,0,1.28,0,3);tri.rotation.y=Math.PI;
+    var dot=new THREE.Mesh(new THREE.TorusGeometry(0.1,0.028,10,24),mat(0xffffff,0.4));
+    dot.position.set(0,1.12,0.3);headG.add(dot);
+    sph(headG,0.1,0xffc53d,0,1.74,0);
+  }else if(id==="crown"){
+    var gold=mat(0xffb703,0.28,0.6);
+    cyl(headG,0.44,0.48,0.34,gold,0,1.04,0,20);
+    for(var i=0;i<6;i++){var a=i/6*Math.PI*2;
+      var spike=cyl(headG,0.02,0.11,0.34,gold,Math.sin(a)*0.4,1.36,Math.cos(a)*0.4,8);}
+    sph(headG,0.09,0xff2e7e,0,1.04,0.47);
+    sph(headG,0.07,0x12c2b2,-0.3,1.04,0.37);sph(headG,0.07,0x12c2b2,0.3,1.04,0.37);
+  }
 }
 function animatePerson(p,dt,speed){
   // speed 0 idle .. 1 run
@@ -2600,15 +2802,16 @@ function buildStageGrid(){
   $("stageGrid").querySelectorAll("[data-stage]").forEach(function(b){
     b.addEventListener("click",function(){
       beep(660,.08);
-      G.mode="practice";G.score=0;G.lives=3;beginStage(+b.getAttribute("data-stage"));
+      G.mode="practice";G.score=0;G.lives=3;G.coinsRun=0;beginStage(+b.getAttribute("data-stage"));
     });
   });
 }
 document.addEventListener("DOMContentLoaded",function(){
-  buildStageGrid();updateAccountUI();initFirebase();
+  buildStageGrid();renderShop();updateCoinUI();updateAccountUI();initFirebase();
   initGL();initInput();
   if(GL.ok)buildMenuScene();
   $("startBtn").addEventListener("click",function(){beep(660,.1);startCampaign()});
+  $("shopBtn").addEventListener("click",function(){beep(988,.09,"square",.05);toShop()});
   $("howBtn").addEventListener("click",function(){
     var h=$("howBox");h.style.display=h.style.display==="none"?"grid":"none"});
   $("soundBtn").addEventListener("click",function(){
