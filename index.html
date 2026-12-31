@@ -218,6 +218,29 @@ text-shadow:0 2px 0 #17324f,2px 0 0 #17324f,-2px 0 0 #17324f,0 -2px 0 #17324f,2p
 #achToast .t-k{font-family:Fredoka,sans-serif;font-weight:700;letter-spacing:.1em;font-size:11.5px;color:var(--pink2);text-transform:uppercase}
 #achToast .t-n{font-family:Fredoka,sans-serif;font-weight:700;font-size:20px;line-height:1.15}
 #achToast .t-r{font-weight:900;color:#b97e02;font-size:14px}
+.acct-form{display:grid;gap:9px;margin-top:10px}
+.acct-form input,.friend-search input{width:100%;font-family:inherit;font-weight:800;font-size:16px;color:var(--ink);padding:13px 16px;border:3px solid #d9e9f5;border-radius:16px;background:#f6fbff;outline:none}
+.acct-form input:focus,.friend-search input:focus{border-color:var(--teal);background:#fff}
+.acct-row{display:flex;gap:9px}.acct-row button{flex:1}
+.acct-btn{font-family:Fredoka,sans-serif;font-weight:700;font-size:16px;padding:13px 10px;border-radius:999px;background:var(--pink);color:#fff;box-shadow:0 5px 0 #b30057;transition:transform .08s}
+.acct-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #b30057}
+.acct-btn.teal{background:#00b8a9;box-shadow:0 5px 0 #00796b}
+.acct-btn:disabled{opacity:.55}
+.acct-msg{min-height:20px;font-weight:900;font-size:13.5px;color:var(--pink2);margin:2px 2px 0;line-height:1.4}
+.acct-msg.ok{color:var(--teal2)}
+.friend-search{display:flex;gap:9px;margin-top:10px}
+.friend-search input{flex:1;min-width:0}
+.friend-search button{flex:none;font-family:Fredoka,sans-serif;font-weight:700;font-size:16px;padding:0 20px;border-radius:999px;background:#7b5cff;color:#fff;box-shadow:0 5px 0 #4a2fb8}
+.friend-search button:active{transform:translateY(3px);box-shadow:0 2px 0 #4a2fb8}
+.friend-row{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;font-weight:800}
+.friend-row:nth-child(odd){background:#f4f0ff}
+.friend-row .avatar{width:40px;height:40px;font-size:17px}
+.friend-row .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.friend-row .sc{color:#e08a00;font-weight:900;font-variant-numeric:tabular-nums}
+.friend-row .rm{background:#ffe0e4;color:#c2183f;font-weight:900;border-radius:999px;padding:7px 12px;min-height:36px;font-size:13px}
+#friendPop{position:fixed;inset:0;background:rgba(90,60,180,.42);backdrop-filter:blur(3px);display:none;place-items:center;padding:18px;z-index:90}
+#friendPop .sheet{max-width:400px}
+.friend-big-avatar{width:92px;height:92px;border-radius:50%;margin:4px auto 10px;background:linear-gradient(145deg,#9d7bff,#7b5cff);color:#fff;display:grid;place-items:center;font-family:Fredoka,sans-serif;font-weight:700;font-size:42px;border:4px solid #e6deff;box-shadow:0 6px 0 rgba(23,50,79,.2)}
 @media(max-width:560px){#hudCoinsChip,#hudAchChip{display:none}.ach-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}.skins{grid-template-columns:repeat(auto-fill,minmax(138px,1fr))}}
 @media(max-width:860px){.hud .chip{font-size:12px;padding:5px 10px}.iconbtn{padding:6px 12px;font-size:13px}#message{top:calc(100px + env(safe-area-inset-top,0px))}#submsg{top:calc(142px + env(safe-area-inset-top,0px));font-size:13px}#lightBadge{top:calc(188px + env(safe-area-inset-top,0px))}
 #menu{padding-top:14px}.shape{width:18px;height:18px;border-width:4px}.shape.t{border-left-width:11px;border-right-width:11px;border-bottom-width:19px}
@@ -257,6 +280,7 @@ h1{font-size:clamp(40px,12.5vw,56px);margin:8px 0 274px}
           <button class="btn purple" id="achBtn" data-go="achievements">🏅 Achievements · <span id="achCountBtn">0/16</span></button>
           <button class="btn gold" id="shopBtn" data-go="shop">🪙 Skin Shop · <span id="coinBalBtn">0</span></button>
           <button class="btn teal" id="lbBtn" data-go="leaderboardPanel">🏆 Leaderboard</button>
+          <button class="btn purple" id="friendsBtn" data-go="friendsPanel">👥 Friends</button>
           <button class="btn ghost" id="practiceBtn" data-go="gamesSection">🎮 Practice</button>
           <button class="btn ghost" id="howBtn">❓ How to play</button>
           <button class="btn ghost" id="soundBtn">🔊 Sound on</button>
@@ -266,6 +290,8 @@ h1{font-size:clamp(40px,12.5vw,56px);margin:8px 0 274px}
           <div class="panel"><h2>🕹️ Controls</h2><p>Touch joystick + big action button on phones. On keyboard: <b>WASD / arrows</b> to move, <b>Space</b> to act. Drag on the scene to look around. Controls are <b>smooth and forgiving</b> — gentle joystick dead-zone, eased movement and camera, and extra reaction time.</p></div>
           <div class="panel"><h2>🎮 Practice</h2><p>Tap any game card below to practice it on its own — no lives lost, no leaderboard pressure.</p></div>
           <div class="panel"><h2>🏅 Achievements</h2><p>Unlock <b>16 badges</b> — clear games, survive the Glass Bridge, earn coins, buy skins, win the campaign. Every badge pays bonus coins! Tap <b>Achievements</b> to see them all.</p></div>
+          <div class="panel"><h2>👥 Username &amp; friends</h2><p>Create a <b>username + password</b> account (same account works in all of Jamil's games), then search a friend's username — their profile pops up and you tap <b>Add Friend</b>. See your friends' scores on the friend leaderboard!</p></div>
+          <div class="panel"><h2>📖 Story mode</h2><p>The campaign is a story: <b>456 players</b> enter, and after every game the alive counter drops… until one winner takes ₩45.6 billion. Watch for named rivals like Sae-byeok (067) and Thanos (230) in the crowd!</p></div>
           <div class="panel"><h2>🎢 Screen tilt</h2><p>The camera <b>leans and tilts</b> as Player 456 runs, turns and jumps, like a real action game. The <b>joystick still steers</b> — you don't need to tilt your phone!</p></div>
           <div class="panel"><h2>🪙 Coins &amp; skins</h2><p>Every game you clear turns prize points into coins — <b>10 points = 1 coin</b> in the campaign (practice pays half). The further you get, the more coins you earn. Spend them in the Skin Shop on tracksuits and hats for Player 456. No real money, ever.</p></div>
         </div>
@@ -277,9 +303,18 @@ h1{font-size:clamp(40px,12.5vw,56px);margin:8px 0 274px}
             <div class="avatar" id="avatar">?</div>
             <div>
               <div id="playerName" style="font-weight:900">Guest player</div>
-              <div class="hint" id="playerSub">Sign in to save your score to the global leaderboard.</div>
+              <div class="hint" id="playerSub">Create a username + password, or sign in — save scores &amp; add friends!</div>
             </div>
           </div>
+          <form class="acct-form" id="acctForm" autocomplete="on">
+            <input id="acctUsername" type="text" placeholder="👤 Username" autocomplete="username" maxlength="16" aria-label="Username">
+            <input id="acctPassword" type="password" placeholder="🔒 Password (6+ characters)" autocomplete="current-password" aria-label="Password">
+            <div class="acct-row">
+              <button type="button" class="acct-btn" id="createAcctBtn">✨ Create account</button>
+              <button type="button" class="acct-btn teal" id="loginBtn">▶ Log in</button>
+            </div>
+            <p class="acct-msg" id="acctMsg" aria-live="polite"></p>
+          </form>
           <button class="gbtn" id="signInBtn"><span class="g">G</span> Sign in with Google</button>
           <button class="signout" id="signOutBtn" style="display:none">Sign out</button>
           <div class="coinline">🪙 <b id="coinBalCard">0</b> coins <span>· earn more by clearing games</span></div>
@@ -287,13 +322,33 @@ h1{font-size:clamp(40px,12.5vw,56px);margin:8px 0 274px}
             <button data-go="achievements">🏅 Badges · <span id="achCountCard">0/16</span></button>
             <button data-go="shop">🪙 Skin Shop</button>
           </div>
-          <div class="offline" id="authOffline">⚠️ Sign-in couldn't load — you can still play the full game as a guest.</div>
+          <div class="offline" id="authOffline">⚠️ Accounts couldn't load right now — you can still play the full game as a guest.</div>
         </div>
         <div class="panel" style="margin-top:14px" id="leaderboardPanel">
           <h2>🏆 Global Top 10</h2>
           <p class="hint">Best campaign totals from players everywhere.</p>
           <ol class="lb" id="leaderboard"><li class="empty">Loading leaderboard…</li></ol>
           <div class="offline" id="lbOffline">⚠️ Leaderboard is offline right now — scores will save once it reconnects.</div>
+        </div>
+        <div class="panel" style="margin-top:14px" id="friendsPanel">
+          <h2>👥 Friends</h2>
+          <p class="hint">Type a player's username — their profile pops up and you can add them as a friend!</p>
+          <form class="friend-search" id="friendSearchForm">
+            <input id="friendSearchInput" type="text" placeholder="🔎 Friend's username…" maxlength="16" autocomplete="off" aria-label="Friend's username">
+            <button type="submit" id="friendSearchBtn">Search</button>
+          </form>
+          <p class="acct-msg" id="friendMsg" aria-live="polite"></p>
+          <div id="claimBox" style="display:none">
+            <p class="hint">Pick a username so friends can find you:</p>
+            <form class="friend-search" id="claimForm">
+              <input id="claimInput" type="text" placeholder="👤 Choose your username…" maxlength="16" autocomplete="off" aria-label="Choose your username">
+              <button type="submit">Claim</button>
+            </form>
+          </div>
+          <h3 style="font-family:Fredoka,sans-serif;margin:14px 0 2px;font-size:17px">🧑‍🤝‍🧑 My friends · <span id="friendCount">0</span></h3>
+          <div id="friendList"><p class="hint">Log in, then search a username to add your first friend!</p></div>
+          <h3 style="font-family:Fredoka,sans-serif;margin:16px 0 2px;font-size:17px">🏆 Friend leaderboard</h3>
+          <ol class="lb" id="friendLb"><li class="empty">You + your friends, ranked by best score.</li></ol>
         </div>
       </aside>
     </div>
@@ -331,6 +386,7 @@ h1{font-size:clamp(40px,12.5vw,56px);margin:8px 0 274px}
     <span class="chip" id="hudStage">Game 1/8</span>
     <span class="chip">💰 <b id="hudScore">0</b></span>
     <span class="chip" id="hudLives">❤️❤️❤️</span>
+    <span class="chip" id="hudAliveChip">👥 <b id="hudAlive">456</b> alive</span>
     <span class="chip" id="hudCoinsChip">🪙 <b id="hudCoins">0</b></span>
     <span class="chip" id="hudAchChip">🏅 <b id="hudAch">0/16</b></span>
     <span class="spacer"></span>
@@ -352,6 +408,7 @@ h1{font-size:clamp(40px,12.5vw,56px);margin:8px 0 274px}
 
 <div id="achToast" aria-live="polite"></div>
 <div id="overlay"><div class="sheet" id="sheet"></div></div>
+<div id="friendPop"><div class="sheet" id="friendSheet"></div></div>
 
 <script>
 "use strict";
@@ -608,7 +665,52 @@ function scrollMenuTo(id){
 }
 
 /* ---------- game state ---------- */
-var G={mode:"campaign",stage:0,score:0,lives:3,playing:false,stageBonus:0,timeLeft:0,timeTotal:0,pendingScore:0,coinsRun:0};
+var G={mode:"campaign",stage:0,score:0,lives:3,playing:false,stageBonus:0,timeLeft:0,timeTotal:0,pendingScore:0,coinsRun:0,alive:456};
+/* Story campaign: 456 players enter, the alive counter falls after every
+   game, named rivals survive (or poof!) along the way, one winner remains. */
+var STORY=[
+ {chapter:"Chapter 1 · The Invitation",aliveStart:456,aliveEnd:201,
+  intro:"456 players wake up in green tracksuits under a giant piggy bank. The guards promise ₩45.6 billion. First, everyone must get past the giant doll…",
+  outro:"The field is quiet. More than half the players are gone — but Sae-byeok (067) made it across, and she is watching you.",
+  rival:"Sae-byeok (067): \"You froze just in time. Stay close to me.\""},
+ {chapter:"Chapter 2 · Sugar & Secrets",aliveStart:201,aliveEnd:132,
+  intro:"201 players remain. In the playground arena, everyone picks a dalgona shape. Sang-woo (218) chose the umbrella… and he knew something.",
+  outro:"Your shape pops out clean! Ali (199) cheers for you, but Sang-woo won't meet your eyes.",
+  rival:"Ali (199): \"You did it, friend! We survive together!\""},
+ {chapter:"Chapter 3 · Five Legs, One Team",aliveStart:132,aliveEnd:96,
+  intro:"132 players left. Your legs are tied to your team's — Dae-ho (388) and Hyun-ju (120) are counting on you across the rainbow track.",
+  outro:"Your team crosses together! Hyun-ju lifts the whole team in a hug. Thanos (230) dances past, rapping.",
+  rival:"Thanos (230): \"Yo! Player 456, you're kinda cool.\""},
+ {chapter:"Chapter 4 · Mingle",aliveStart:96,aliveEnd:48,
+  intro:"Only 96 players ride the carousel now. When the music stops, a number is called — find your group, or poof!",
+  outro:"Half the carousel is empty. Jun-hee (222) grabs your sleeve: \"Please… don't leave me alone in here.\"",
+  rival:"Jun-hee (222): \"Thank you. I knew you'd find a room for us.\""},
+ {chapter:"Chapter 5 · The Glass Bridge",aliveStart:48,aliveEnd:24,
+  intro:"48 players stare up at the glass bridge in the sky. Deok-su (101) pushes to the back of the line. Nobody wants to go first.",
+  outro:"You hop the last tile as the bridge sparkles behind you. Only 24 players remain — the final games are near.",
+  rival:"Deok-su (101): \"Hmph. Lucky. Luck runs out, 456.\""},
+ {chapter:"Chapter 6 · Hide & Seek",aliveStart:24,aliveEnd:12,
+  intro:"24 players in the pastel maze. Half hide, half seek. Grab the golden key and reach the exit before the guard finds you.",
+  outro:"The exit door clicks shut behind you. 12 players left. Somewhere in the maze, Myung-gi (333) is smiling.",
+  rival:"Myung-gi (333): \"See you at the top, 456.\""},
+ {chapter:"Chapter 7 · Jump Rope",aliveStart:12,aliveEnd:4,
+  intro:"12 players. Two giant dolls swing a rope over the sky bridge. Ten clean jumps — or the long fall.",
+  outro:"You land past the far doll, heart pounding. Just 4 players remain… and the guards are building something triangular.",
+  rival:"Hyun-ju (120): \"One more game. We finish this together.\""},
+ {chapter:"Final Chapter · Sky Squid Game",aliveStart:4,aliveEnd:1,
+  intro:"4 players. One triangle platform in the sky. Player 333 stands between you and ₩45.6 billion. Dodge, push, and don't fall!",
+  outro:"Player 333 poofs off the edge. The piggy bank bursts with gold confetti — YOU are the last player standing!",
+  rival:"The Front Man: \"Player 456… congratulations.\""}
+];
+function updateAliveUI(){var el=$("hudAlive");if(el)el.textContent=fmt(G.alive)}
+function crowdEliminated(name,num){
+  if(G.mode==="campaign"){
+    var floor=STORY[G.stage].aliveEnd+1;
+    if(G.alive>floor)G.alive=Math.max(floor,G.alive-irand(2,7));
+  }else if(G.alive>2)G.alive--;
+  updateAliveUI();
+  if(name){var sm=$("submsg");if(sm)sm.textContent="💨 "+name+" ("+num+") was eliminated! 👥 "+fmt(G.alive)+" alive";}
+}
 var currentCleanup=null;
 var STAGES=[
  {title:"Red Light, Green Light",season:"Season 1",cls:"",icon:"🚦",time:50,base:1000,desc:"You're on the field with the other players. Run while the giant doll sings — freeze when she turns!",setup:gameRLGL},
@@ -625,6 +727,7 @@ function updateHUD(){
   $("hudStage").textContent=(G.mode==="campaign"?"Game ":"Practice · ")+(G.stage+1)+"/"+STAGES.length+" · "+STAGES[G.stage].season;
   $("hudScore").textContent=fmt(G.score);
   updateCoinUI();
+  updateAliveUI();
   $("hudLives").textContent=G.mode==="campaign"?("❤️".repeat(Math.max(0,G.lives))+"🖤".repeat(Math.max(0,3-G.lives))):"🎮 Practice";
 }
 function startTimer(sec,onExpire){
@@ -647,10 +750,11 @@ function beginStage(idx){
   if(!GL.ok){$("glFallback").style.display="block";window.scrollTo(0,0);return}
   clearTimers();if(currentCleanup){currentCleanup();currentCleanup=null}
   G.stage=idx;G.playing=true;G.stageBonus=0;
+  G.alive=G.mode==="campaign"?STORY[idx].aliveStart:49;updateAliveUI();
   var st=STAGES[idx];
   $("menu").style.display="none";$("gameScreen").style.display="block";hideOverlay();
   resetStageUI();updateHUD();
-  showBanner(st.season+" · Game "+(idx+1)+" of 8",st.title);
+  showBanner((G.mode==="campaign"?STORY[idx].chapter+" · ":"")+st.season+" · Game "+(idx+1)+" of 8",st.title);
   startTimer(st.time,function(){failStage("⏰ Time's up!")});
   st.setup();
 }
@@ -685,8 +789,13 @@ function completeStage(note){
     return;
   }
   if(last){later(650,function(){victory(pts,earned)});return}
+  G.alive=STORY[G.stage].aliveEnd;updateAliveUI();
+  var story=STORY[G.stage],next=STORY[G.stage+1];
   later(650,function(){showSheet({title:"✅ "+st.title+" cleared!",confetti:true,
-    body:(note||"")+"<br>Stage points: <b>+"+fmt(pts)+"</b> (includes +"+fmt(timeBonus)+" time bonus)<br>Total prize score: <b>"+fmt(G.score)+"</b>"+coinLine(earned),
+    body:(note||"")+"<br>Stage points: <b>+"+fmt(pts)+"</b> (includes +"+fmt(timeBonus)+" time bonus)<br>Total prize score: <b>"+fmt(G.score)+"</b>"+coinLine(earned)+
+      "<br><br>📖 "+esc(story.outro)+"<br><b>"+esc(story.rival)+"</b>"+
+      '<br><span class="coin-earn">👥 '+fmt(story.aliveEnd)+" players alive</span>"+
+      "<br><br><b>"+esc(next.chapter)+"</b><br>"+esc(next.intro),
     buttons:[{label:"▶ Next: "+STAGES[G.stage+1].title,fn:function(){beginStage(G.stage+1)}},
              {label:"Quit & save score",cls:"ghost",fn:function(){finishRun(false)}}]})});
 }
@@ -701,7 +810,7 @@ function failStage(reason){
     }
     G.lives--;updateHUD();
     if(G.lives<=0){finishRun(false,reason);return}
-    showSheet({title:"💨 Poof! Eliminated",body:esc(reason)+"<br>You have <b>"+G.lives+(G.lives===1?" life":" lives")+"</b> left. Total score so far: <b>"+fmt(G.score)+"</b><br>Coins earned this run: <b>🪙 "+fmt(G.coinsRun||0)+"</b> (kept, even if you fall!)",
+    showSheet({title:"💨 Poof! Eliminated",body:esc(reason)+"<br>📖 "+esc(STORY[G.stage].chapter)+" — 👥 "+fmt(G.alive)+" players are still alive in there…<br>You have <b>"+G.lives+(G.lives===1?" life":" lives")+"</b> left. Total score so far: <b>"+fmt(G.score)+"</b><br>Coins earned this run: <b>🪙 "+fmt(G.coinsRun||0)+"</b> (kept, even if you fall!)",
       buttons:[{label:"↻ Retry "+STAGES[G.stage].title,fn:function(){beginStage(G.stage)}},
                {label:"Quit & save score",cls:"ghost",fn:function(){finishRun(false)}}]});
   });
@@ -709,7 +818,7 @@ function failStage(reason){
 function victory(lastPts,earned){
   saveScore(G.score);
   showSheet({title:"👑 YOU WIN ₩45.6 BILLION!",confetti:true,
-    body:"Player 456, you survived every game from all three seasons!<br>Final stage: <b>+"+fmt(lastPts)+" points</b>"+coinLine(earned||0)+"<br>Total coins earned this run: <b>🪙 "+fmt(G.coinsRun||0)+"</b>",
+    body:"📖 "+esc(STORY[7].outro)+"<br><b>"+esc(STORY[7].rival)+"</b><br>👥 456 players entered — <b>1 winner</b>: YOU!<br>Player 456, you survived every game from all three seasons!<br>Final stage: <b>+"+fmt(lastPts)+" points</b>"+coinLine(earned||0)+"<br>Total coins earned this run: <b>🪙 "+fmt(G.coinsRun||0)+"</b>",
     score:G.score,leaderboard:true,
     buttons:[{label:"▶ Play again",fn:startCampaign},{label:"🏅 Achievements",cls:"purple",fn:toAchievements},{label:"🪙 Skin Shop",cls:"gold",fn:toShop},{label:"← Menu",cls:"ghost",fn:toMenu}]});
 }
@@ -720,7 +829,15 @@ function finishRun(won,reason){
     score:G.score,leaderboard:true,
     buttons:[{label:"▶ Play again",fn:startCampaign},{label:"🏅 Achievements",cls:"purple",fn:toAchievements},{label:"🪙 Skin Shop",cls:"gold",fn:toShop},{label:"← Menu",cls:"ghost",fn:toMenu}]});
 }
-function startCampaign(){G.mode="campaign";G.score=0;G.lives=3;G.coinsRun=0;beginStage(0)}
+function startCampaign(){
+  G.mode="campaign";G.score=0;G.lives=3;G.coinsRun=0;G.alive=456;updateAliveUI();
+  if(!GL.ok){$("glFallback").style.display="block";window.scrollTo(0,0);return}
+  showSheet({title:"🦑 The Story Begins",confetti:true,
+    body:"📖 <b>"+esc(STORY[0].chapter)+"</b><br>"+esc(STORY[0].intro)+
+      '<br><span class="coin-earn">👥 456 players alive</span><br>Survive all 8 games from Seasons 1, 2 and 3. You have 3 lives — every elimination is just a friendly <em>poof!</em>',
+    buttons:[{label:"▶ Enter Game 1: Red Light, Green Light",fn:function(){beginStage(0)}},
+             {label:"← Not yet",cls:"ghost",fn:hideOverlay}]});
+}
 function toMenu(){
   endStageCleanup();hideOverlay();
   $("gameScreen").style.display="none";$("menu").style.display="block";
@@ -738,14 +855,16 @@ function showSheet(o){
   var saveNote="";
   if(o.score!=null){
     if(currentUser)saveNote='<p style="color:var(--teal);font-weight:800">✅ Score saved to the global leaderboard as '+esc(playerDisplayName())+'</p>';
-    else saveNote='<p style="color:#b26a00;font-weight:800">Sign in with Google to save this score to the global leaderboard!</p><button class="gbtn" id="sheetSignIn" style="max-width:320px;margin:6px auto"><span class="g">G</span> Sign in with Google</button>';
+    else saveNote='<p style="color:#b26a00;font-weight:800">Create a username + password account to save this score and add friends!</p><button class="acct-btn" id="sheetSignIn" style="max-width:340px;margin:6px auto;padding:13px 26px">👤 Create account / Log in</button>';
   }
   sheet.innerHTML=conf+"<h2>"+o.title+"</h2>"+(o.score!=null?'<div class="score-big">'+fmt(o.score)+' pts</div>':"")+"<p>"+o.body+"</p>"+saveNote+
     (o.leaderboard?'<h3 style="margin:16px 0 0;text-align:left">🏆 Global Top 10</h3><ol class="lb" id="sheetLb">'+leaderboardHTML()+'</ol>':"")+
     '<div class="row" style="justify-content:center;margin-top:20px">'+o.buttons.map(function(b,i){return '<button class="btn '+(b.cls||"")+'" data-sheet-btn="'+i+'">'+b.label+"</button>"}).join("")+"</div>";
   $("overlay").style.display="grid";
   o.buttons.forEach(function(b,i){sheet.querySelector('[data-sheet-btn="'+i+'"]').addEventListener("click",function(){beep(520,.08);b.fn()})});
-  var sb=$("sheetSignIn");if(sb)sb.addEventListener("click",signIn);
+  var sb=$("sheetSignIn");if(sb)sb.addEventListener("click",function(){
+    toMenu();setTimeout(function(){scrollMenuTo("friendsPanel");
+      var u=$("acctUsername");if(u)u.focus();},80);});
 }
 function flashRed(){var f=$("flash");f.style.opacity="1";setTimeout(function(){f.style.opacity="0"},260)}
 
@@ -1000,6 +1119,23 @@ function nameTag(text,color,bg){
   sp.position.y=3.18;
   return sp;
 }
+/* Named AI rivals + crowd names: every blocky player has a name & number. */
+var RIVALS=[
+ {name:"Sae-byeok",num:"067",suit:0x00a86b},{name:"Sang-woo",num:"218",suit:0x2b6cb0},
+ {name:"Ali",num:"199",suit:0x00a86b},{name:"Deok-su",num:"101",suit:0x553c9a},
+ {name:"Mi-nyeo",num:"212",suit:0xd53f8c},{name:"Jun-hee",num:"222",suit:0xdd6b20},
+ {name:"Myung-gi",num:"333",suit:0x7b5cff},{name:"Thanos",num:"230",suit:0x805ad5},
+ {name:"Dae-ho",num:"388",suit:0x2c7a7b},{name:"Hyun-ju",num:"120",suit:0xb83280},
+ {name:"Jung-bae",num:"390",suit:0x276749},{name:"Young-mi",num:"095",suit:0xc53030}
+];
+var RIVAL_BY_NUM={};RIVALS.forEach(function(r){RIVAL_BY_NUM[r.num]=r});
+var CROWD_NAMES=["Min-jun","Seo-yeon","Ji-woo","Ha-rin","Do-yun","Chae-won","Tae-yang","Yuna","Ji-ho","Soo-a","Hyun-woo","Na-rae","Kyu-hyun","Bo-ra","Sang-chul","Mi-sun","Jae-in","Eun-bi","Woo-jin","Da-eun","Seung-ho","Ye-jin","Dong-hyun","Hye-jin","Joon-seok","Ah-reum","Byung-ho","Ga-eun","Hee-chan","In-soo","Jung-min","Kyung-mi","Moon-soo","Nari","Oh-sung","Pil-soo","Rae-won","Soon-ja","Tae-min","U-jin","Won-ho","Yeon-woo","Zin","Chan-woo","Da-sol","Eui-chan","Go-eun","Han-sol","Il-sung","Ja-young","Ki-tae","Lu-na","Ma-ru","No-eul","On-yu","Pyo","Ri-an","Sa-rang","Ta-ra","U-ri"];
+function crowdIdentity(i){
+  if(i<RIVALS.length)return RIVALS[i];
+  var num=String(((i*37+13)%455)+1).padStart(3,"0");
+  if(RIVAL_BY_NUM[num])num=String(((i*53+7)%455)+1).padStart(3,"0");
+  return {name:CROWD_NAMES[i%CROWD_NAMES.length],num:num,suit:0x00a86b};
+}
 function makePerson(opts){
   // Blocky Roblox-style avatar: cube head, block torso, rectangular arms/legs
   opts=opts||{};
@@ -1059,9 +1195,10 @@ function makePerson(opts){
          phase:rand(0,6),moveAmt:0,dead:false,baseY:0};
   if(opts.scale)g.scale.setScalar(opts.scale);
   if(opts.tag!==false&&(opts.name||opts.number)){
-    var label=opts.name||(opts.number==="456"
+    var rival=RIVAL_BY_NUM[opts.number];
+    var label=opts.name||(rival?rival.name+" • "+opts.number:(opts.number==="456"
       ?((typeof currentUser!=="undefined"&&currentUser)?playerDisplayName()+" • 456":"You • 456")
-      :"Player "+opts.number);
+      :"Player "+opts.number));
     g.add(nameTag(label,opts.number==="456"?"#007a4d":"#17324f",opts.number==="456"?"rgba(217,255,233,0.95)":undefined));
   }
   return p;
@@ -1121,7 +1258,111 @@ function animatePerson(p,dt,speed){
   p.armL.rotation.x=-swing*0.9;p.armR.rotation.x=swing*0.9;
   p.hips.position.y=0.95+Math.abs(Math.sin(p.phase))*(0.02+a*0.11);
   p.hips.rotation.x=a*0.16;
-  p.head.rotation.y=Math.sin(p.phase*0.5)*0.06*(1-a);
+  p.hips.rotation.y=Math.sin(p.phase)*0.09*a;              // body twist while running
+  p.armL.rotation.z=-0.06-a*0.3-Math.max(0,Math.sin(p.phase))*0.22*a;
+  p.armR.rotation.z=0.06+a*0.3+Math.max(0,-Math.sin(p.phase))*0.22*a;
+  p.head.rotation.y=Math.sin(p.phase*0.5)*0.06*(1-a)+Math.sin(p.phase)*0.05*a;
+  p.head.rotation.x=Math.abs(Math.sin(p.phase))*0.07*a;    // head bob
+}
+/* Lightweight crowd player (~9 meshes, shared geometry, no shadows) so
+   40-60 named players can fill every arena without slowing phones down. */
+var CROWD_GEO={};
+function crowdGeo(k,w,h,d){
+  if(!CROWD_GEO[k])CROWD_GEO[k]=new THREE.BoxGeometry(w,h,d);
+  return CROWD_GEO[k];
+}
+function crowdBox(parent,geo,color,x,y,z){
+  var m=new THREE.Mesh(geo,mat(color,0.7));
+  m.position.set(x,y,z);parent.add(m);return m;
+}
+function makeCrowdPerson(i,opts){
+  opts=opts||{};
+  var id=opts.identity||crowdIdentity(i);
+  var suit=opts.suit!=null?opts.suit:(id.suit||0x00a86b);
+  var skin=SKIN[i%SKIN.length],hair=HAIR[(i*2+1)%HAIR.length];
+  var g=new THREE.Group();
+  var hips=new THREE.Group();hips.position.y=0.95;g.add(hips);
+  crowdBox(hips,crowdGeo("torso",1.06,1.0,0.56),suit,0,0.5,0);
+  crowdBox(hips,crowdGeo("zip",0.12,0.9,0.58),0xffffff,0,0.48,0);
+  crowdBox(hips,crowdGeo("patch",0.6,0.6,0.04),0x007a4d,0,0.54,-0.3);
+  var headG=new THREE.Group();headG.position.y=1.0;hips.add(headG);
+  crowdBox(headG,crowdGeo("head",0.76,0.7,0.68),skin,0,0.38,0);
+  crowdBox(headG,crowdGeo("hair",0.82,0.26,0.74),hair,0,0.78,-0.02);
+  crowdBox(headG,crowdGeo("eye",0.11,0.16,0.04),0x1c1c22,-0.18,0.44,0.35);
+  crowdBox(headG,crowdGeo("eye",0.11,0.16,0.04),0x1c1c22,0.18,0.44,0.35);
+  function arm(side){
+    var a=new THREE.Group();a.position.set(0.73*side,0.9,0);hips.add(a);
+    crowdBox(a,crowdGeo("arm",0.4,0.95,0.46),suit,0,-0.45,0);
+    crowdBox(a,crowdGeo("hand",0.38,0.24,0.44),skin,0,-1.0,0);
+    a.rotation.z=0.06*side;return a;
+  }
+  function leg(side){
+    var l=new THREE.Group();l.position.set(0.27*side,0.95,0);g.add(l);
+    crowdBox(l,crowdGeo("leg",0.46,0.85,0.5),suit,0,-0.42,0);
+    crowdBox(l,crowdGeo("shoe",0.48,0.17,0.66),0xffffff,0,-0.9,0.07);
+    return l;
+  }
+  var isRival=!!RIVAL_BY_NUM[id.num];
+  var tag=nameTag(id.name+" • "+id.num,isRival?"#8a5d00":"#17324f",
+    isRival?"rgba(255,240,190,0.96)":"rgba(255,255,255,0.88)");
+  tag.scale.set(isRival?1.9:1.45,(isRival?1.9:1.45)/2,1);
+  g.add(tag);
+  if(opts.scale)g.scale.setScalar(opts.scale);
+  return {group:g,hips:hips,head:headG,armL:arm(-1),armR:arm(1),legL:leg(-1),legR:leg(1),
+          phase:rand(0,6),moveAmt:0,dead:false,baseY:0,name:id.name,number:id.num,rival:isRival};
+}
+function animateCrowd(list,dt,t,cheer){
+  for(var i=0;i<list.length;i++){
+    var p=list[i];if(p.dead)continue;
+    animatePerson(p,dt,0);
+    var hop=cheer?Math.abs(Math.sin(t*3.4+p.phase*2.7)):0;
+    p.group.position.y=p.baseY+hop*hop*0.34;
+    if(cheer&&i%3!==2){ // most of the crowd waves both arms
+      p.armL.rotation.x=-2.7+Math.sin(t*6+p.phase*3)*0.5;
+      p.armR.rotation.x=-2.7+Math.cos(t*6.4+p.phase*3)*0.5;
+    }else if(cheer){ // the rest clap in front
+      p.armL.rotation.x=-1.5+Math.sin(t*9+p.phase*4)*0.35;
+      p.armR.rotation.x=-1.5-Math.sin(t*9+p.phase*4)*0.35;
+    }
+    p.head.rotation.y=Math.sin(t*1.6+p.phase*2)*0.3;
+  }
+}
+/* positions: array of [x,y,z,ry]. Adds a cheering crowd + its own ticker. */
+function addSpectators(scene,positions,opts){
+  opts=opts||{};
+  var list=[];
+  positions.forEach(function(pos,i){
+    var p=makeCrowdPerson(i+(opts.offset||0),{scale:opts.scale||rand(0.94,1.05)});
+    p.group.position.set(pos[0],pos[1]||0,pos[2]);
+    p.baseY=pos[1]||0;
+    p.group.rotation.y=pos[3]||0;
+    scene.add(p.group);list.push(p);
+  });
+  if(!opts.noTick)onTick(function(dt,t){animateCrowd(list,dt,t,opts.cheer!==false)});
+  return list;
+}
+function crowdRows(cx,cz,rows,perRow,dx,dz,ry,y){
+  var out=[];
+  for(var r=0;r<rows;r++)for(var i=0;i<perRow;i++)
+    out.push([cx+(i-(perRow-1)/2)*dx+(r%2?dx/2:0),y||0,cz+r*dz,ry||0]);
+  return out;
+}
+function crowdRing(radius,count,y,arc){
+  var out=[],a0=arc?arc[0]:0,a1=arc?arc[1]:Math.PI*2;
+  for(var i=0;i<count;i++){
+    var a=a0+(a1-a0)*(count===1?0:i/(count-1));
+    var x=Math.cos(a)*radius,z=Math.sin(a)*radius;
+    out.push([x,y||0,z,Math.atan2(-x,-z)]);
+  }
+  return out;
+}
+function crowdSides(x,z0,z1,count,y){
+  var out=[];
+  for(var i=0;i<count;i++){
+    var side=i%2?1:-1,row=Math.floor(i/2),rows=Math.ceil(count/2);
+    out.push([side*(x+(row%2)*1.7),y||0,z0+(z1-z0)*(rows===1?0:row/(rows-1)),side<0?Math.PI/2:-Math.PI/2]);
+  }
+  return out;
 }
 function makeGuard(shape){
   var p=makePerson({suit:0xff2e88,skin:0x1c1c26,hair:0x1c1c26});
@@ -1558,6 +1799,12 @@ function buildMenuScene(){
     op.group.rotation.y=rand(-0.45,0.45);
     scene.add(op.group);others.push(op);
   });
+  var menuCrowdPos=[];
+  for(var mci=0;mci<38;mci++){
+    var mca=-1.2+2.4*(mci%19)/18,mcr=mci<19?10.6:13.2;
+    menuCrowdPos.push([Math.sin(mca)*mcr,0.14,-2-Math.cos(mca)*(mcr-3.4),-mca*0.55]);
+  }
+  var menuCrowd=addSpectators(scene,menuCrowdPos,{noTick:true});
   var menuCamY=portrait?3.3:3.7;
   setCam(new THREE.Vector3(0,menuCamY,portrait?16.5:15.5),new THREE.Vector3(0,portrait?3.5:3.1,-5));
   onTick(function(dt,t){
@@ -1570,6 +1817,7 @@ function buildMenuScene(){
     doll.armL.rotation.x=Math.sin(t*1.8)*0.3;doll.armR.rotation.x=-Math.sin(t*1.8)*0.3;
     animatePerson(g1,dt,0);animatePerson(g2,dt,0);animatePerson(g3,dt,0);
     others.forEach(function(p,i){animatePerson(p,dt,i<2?0.35:0)});
+    animateCrowd(menuCrowd,dt,t,true);
     if(!reducedMotion){
       GL.camPos.x=Math.sin(t*0.07)*(portrait?0.7:2.0);
       GL.camPos.y=menuCamY+Math.sin(t*0.11)*0.4;
@@ -1629,14 +1877,14 @@ function gameRLGL(){
   var player=makePerson({number:"456",skin:0xf2c49b,hair:0x1c1c22,scale:1.14});
   player.group.position.set(0,0,15);player.group.rotation.y=Math.PI;scene.add(player.group);
   var crowd=[];
-  for(var i=0;i<18;i++){
-    var cp=makePerson({number:String(irand(1,455)).padStart(3,"0")});
-    var cx=rand(-15,15);if(Math.abs(cx)<2.6)cx+=cx<0?-3.4:3.4;
-    if(i===0)cx=-3.0;if(i===1)cx=3.0; // two friends right beside you, like the ad
-    cp.group.position.set(cx,0,i<2?15.3:rand(10,17));
+  for(var i=0;i<48;i++){
+    var cp=makeCrowdPerson(i);
+    var cx=rand(-15.5,15.5);if(Math.abs(cx)<2.4)cx+=cx<0?-3.2:3.2;
+    if(i===0)cx=-3.0;if(i===1)cx=3.0; // Sae-byeok & Sang-woo right beside you
+    cp.group.position.set(cx,0,i<2?15.3:rand(9.5,17.5));
     cp.group.rotation.y=Math.PI+rand(-0.15,0.15);
     scene.add(cp.group);
-    crowd.push({p:cp,speed:rand(2.2,4.3),done:false,dead:false,wobble:Math.random()});
+    crowd.push({p:cp,speed:rand(2.0,4.4),done:false,dead:false,wobble:Math.random()});
   }
   showJoystick();
   var holding=false,state="green",redSince=0,caught=false,finished=false,runVel=0,jumpBufferUntil=0;
@@ -1687,6 +1935,7 @@ function gameRLGL(){
             victim.dead=true;
             poofAt(victim.p.group.position.clone().add(new THREE.Vector3(0,1,0)),0xffd7ea);
             scene.remove(victim.p.group);
+            crowdEliminated(victim.p.name,victim.p.number);
           });
         }
         later(rand(1500,2500),cycle);
@@ -1755,6 +2004,8 @@ function gameRLGL(){
         if(c.p.group.position.z<=-16.5){c.done=true;c.p.group.position.z=-17.5}
       }
       animatePerson(c.p,dt,mv);
+      if(state==="red"&&!c.done){c.p.armL.rotation.x=-2.9;c.p.armR.rotation.x=-2.9;c.p.head.rotation.y=Math.sin(t*14+c.wobble*20)*0.22}
+      if(c.done){c.p.armL.rotation.x=-2.8+Math.sin(t*7+c.wobble*9)*0.4;c.p.armR.rotation.x=-2.8+Math.cos(t*7+c.wobble*9)*0.4}
     });
     var pp=player.group.position;
     followCam(pp,8.8,4.3,1.3,dt);
@@ -1795,6 +2046,7 @@ function gameDalgona(){
   cyl(swingSeat,0.025,0.025,3.4,0x888899,-0.5,-1.7,0,6);
   cyl(swingSeat,0.025,0.025,3.4,0x888899,0.5,-1.7,0,6);
   box(swingSeat,1.3,0.1,0.5,0xe91e63,0,-3.4,0);
+  addSpectators(scene,crowdRows(0,-9.5,3,15,2.05,-2.3,0));
   var guard=makeGuard("triangle");guard.group.position.set(3.9,0,-4.2);guard.group.rotation.y=-0.4;guard.group.scale.setScalar(1.14);scene.add(guard.group);
   var watcher=makePerson({number:"067"});watcher.group.position.set(-4.1,0,-3.6);watcher.group.rotation.y=0.5;scene.add(watcher.group);
   var hero456=makePerson({number:"456",skin:0xf2c49b,hair:0x1c1c22,scale:1.16});
@@ -1959,13 +2211,7 @@ function gamePentathlon(){
     ring.position.set(0,2.6,14-zi*9);scene.add(ring);
   }
   // crowd of players on side lanes + guards
-  var sideCrowd=[];
-  for(var i=0;i<14;i++){
-    var cp=makePerson({number:String(irand(1,455)).padStart(3,"0")});
-    cp.group.position.set(i%2?-12.6:12.6,0,14-Math.floor(i/2)*7);
-    cp.group.rotation.y=i%2?Math.PI/2:-Math.PI/2;
-    scene.add(cp.group);sideCrowd.push(cp);
-  }
+  var sideCrowd=addSpectators(scene,crowdSides(12.6,17,-31,44),{noTick:true});
   var guards=[];
   [[-15,-2,"circle"],[15,-2,"square"]].forEach(function(gd){
     var g=makeGuard(gd[2]);g.group.position.set(gd[0],0,gd[1]);
@@ -2177,7 +2423,7 @@ function gamePentathlon(){
     rope.position.z=teamZ;
     prop.position.z=teamZ-4.2;
     if(propAnim)propAnim(t,dt);
-    sideCrowd.forEach(function(p){animatePerson(p,dt,0)});
+    animateCrowd(sideCrowd,dt,t,true);
     guards.forEach(function(g){animatePerson(g,dt,0)});
     GL.camPos.lerp(new THREE.Vector3(4.3,4.1,teamZ+8.7),1-Math.pow(0.01,dt));
     GL.camLook.lerp(new THREE.Vector3(0,1.4,teamZ-3.6),1-Math.pow(0.005,dt));
@@ -2262,6 +2508,7 @@ function gameMingle(){
     var g=makeGuard(gd[2]);g.group.position.set(gd[0],0,gd[1]);g.group.rotation.y=gd[0]<0?0.8:-0.8;
     scene.add(g.group);guards.push(g);
   });
+  addSpectators(scene,crowdRing(22.5,48,0));
   var round=0,totalRounds=4,answered=false,spinning=true,spinSpeed=0.55,runningTo=null,picking=false,pickFn=null;
   currentCleanup=function(){$("midPanel").style.display="none";tapHandlers=[]};
   function setDoorCounts(counts){
@@ -2453,6 +2700,11 @@ function gameGlass(){
     wp.group.position.set(wx,0,12.3);wp.group.rotation.y=Math.PI;
     scene.add(wp.group);watchers.push(wp);
   });
+  [-7.6,7.6].forEach(function(px){
+    box(scene,3.2,0.5,32,px<0?0xf7a8c4:0x8fd8d2,px,-0.25,-3);
+    box(scene,3.4,0.16,32.2,0xffffff,px,0.06,-3).castShadow=false;
+  });
+  addSpectators(scene,crowdSides(7.6,11,-17,42,0.14));
   function setReveal(on){
     for(var rr=0;rr<steps;rr++)for(var cc=0;cc<2;cc++){
       var m=tiles[rr][cc].material;
@@ -2624,6 +2876,7 @@ function gameHideSeek(){
   var guardStart=cellCenter(3,2);
   guard.group.position.set(guardStart.x,0,guardStart.z);
   guard.group.rotation.y=Math.PI/2;scene.add(guard.group);
+  addSpectators(scene,crowdRing(17.5,44,0));
   var guardDir=1,hasKey=false,over=false;
   showJoystick();
   msg("🗝️ Find the key, then escape!","Run with the joystick / WASD. The pink guard patrols the middle — don't get caught!");
@@ -2739,6 +2992,11 @@ function gameJumpRope(){
     fan.group.position.set(fp[0],0.1,fp[1]);fan.group.rotation.y=Math.PI+(fp[0]<0?0.35:-0.35);
     scene.add(fan.group);ropeFans.push(fan);
   });
+  [-6.2,6.2].forEach(function(px){
+    box(scene,3.2,0.5,30,px<0?0xa8c8f7:0xf9d976,px,-0.25,-1);
+    box(scene,3.4,0.16,30.2,0xffffff,px,0.06,-1).castShadow=false;
+  });
+  addSpectators(scene,crowdSides(6.2,12,-14,42,0.14));
   var jumps=0,need=10,stumbles=0,phase=0,attempted=false,over=false;
   var jumpY=0,jumpV=0,airborne=false,targetZ=9.5;
   $("timingWrap").style.display="block";
@@ -2873,6 +3131,9 @@ function gameSky(){
   var opp=makePerson({number:"333",suit:0x7b5cff,scale:1.14});
   opp.group.position.set(1.7,0.24,0.6);opp.group.rotation.y=-Math.PI/2+0.5;scene.add(opp.group);
   /* Player 333 already wears a name tag from makePerson */
+  var ringPlat=new THREE.Mesh(new THREE.TorusGeometry(13.5,1.7,8,44),mat(0xffb3d1,0.7));
+  ringPlat.rotation.x=Math.PI/2;ringPlat.position.set(0,-1.7,-1);ringPlat.scale.z=0.35;scene.add(ringPlat);
+  addSpectators(scene,crowdRing(13.5,44,-1.05).map(function(pos){pos[2]-=1;return pos}));
   var pushes=0,need=5,stumbles=0,phase="push",over=false;
   var playerTarget=player.group.position.clone(),oppTarget=opp.group.position.clone();
   var oppCharge=0,playerDodgeAnim=0;
@@ -3001,9 +3262,33 @@ var firebaseConfig = {
   appId: "1:699780310589:web:f5ca9c4c43d1c574bd2c54"
 };
 var auth=null,db=null,currentUser=null,lbRows=null,fbReady=false,lbError=false;
+var myProfile=null,friendRows=[],friendsLoaded=false,acctBusy=false;
+/* Shared Jamil Games account: a username + password works in every game.
+   Firebase Auth stores it as username@players.jamilgames.local (never shown),
+   usernames/{usernameLower} -> uid, profiles/{uid} holds the friends list. */
+var ACCT_DOMAIN="@players.jamilgames.local";
+function validUsername(u){return /^[A-Za-z0-9_]{3,16}$/.test(u||"")}
+function acctEmail(u){return u.toLowerCase()+ACCT_DOMAIN}
+function isUsernameAccount(user){return !!(user&&user.email&&user.email.slice(-ACCT_DOMAIN.length)===ACCT_DOMAIN)}
 function playerDisplayName(){
+  if(myProfile&&myProfile.username)return myProfile.username;
   if(!currentUser)return "Guest";
+  if(isUsernameAccount(currentUser))return currentUser.email.split("@")[0];
   return (currentUser.displayName||(currentUser.email||"Player").split("@")[0]||"Player").slice(0,40);
+}
+function acctMsg(text,ok){var el=$("acctMsg");if(el){el.textContent=text||"";el.className="acct-msg"+(ok?" ok":"")}}
+function friendMsg(text,ok){var el=$("friendMsg");if(el){el.textContent=text||"";el.className="acct-msg"+(ok?" ok":"")}}
+function friendlyAuthError(err,mode){
+  var code=err&&err.code||"";
+  if(code==="auth/email-already-in-use")return "😬 That username is already taken — try another one, or log in!";
+  if(code==="auth/user-not-found"||code==="auth/invalid-credential"||code==="auth/wrong-password")
+    return mode==="login"?"😬 Wrong username or password — check them and try again.":"😬 That account couldn't be created — try logging in instead.";
+  if(code==="auth/weak-password")return "🔒 Password is too short — use at least 6 characters.";
+  if(code==="auth/operation-not-allowed")return "🛠️ Username accounts aren't switched on yet — Google sign-in below still works, and you can play as a guest!";
+  if(code==="auth/network-request-failed")return "📶 No connection right now — check your internet and try again. You can still play as a guest!";
+  if(code==="auth/too-many-requests")return "⏳ Too many tries — wait a little bit, then try again.";
+  if(code==="permission-denied")return "🛠️ Accounts/friends aren't switched on yet — you can still play the full game as a guest!";
+  return "😬 Something went wrong — try again in a moment. You can still play as a guest!";
 }
 function leaderboardHTML(){
   if(lbRows===null)return '<li class="empty">Loading leaderboard…</li>';
@@ -3017,19 +3302,60 @@ function renderLeaderboard(){
   $("leaderboard").innerHTML=leaderboardHTML();
   var s=$("sheetLb");if(s)s.innerHTML=leaderboardHTML();
 }
+function renderFriends(){
+  var list=$("friendList"),lb=$("friendLb"),count=$("friendCount");
+  if(count)count.textContent=friendRows.length;
+  if(!currentUser){
+    list.innerHTML='<p class="hint">Log in with your username, then search a friend\'s username to add them!</p>';
+    lb.innerHTML='<li class="empty">Log in to see you + your friends ranked here.</li>';
+    return;
+  }
+  if(!myProfile){
+    list.innerHTML='<p class="hint">Claim a username above so friends can find you, then search for them here!</p>';
+  }else if(!friendsLoaded){
+    list.innerHTML='<p class="hint">Loading your friends…</p>';
+  }else if(!friendRows.length){
+    list.innerHTML='<p class="hint">No friends yet — search a username above and tap Add Friend! 👥</p>';
+  }else{
+    list.innerHTML=friendRows.map(function(f){
+      return '<div class="friend-row"><div class="avatar">'+esc(f.username.charAt(0).toUpperCase())+'</div>'+
+        '<span class="nm">'+esc(f.username)+'</span><span class="sc">'+fmt(f.score)+' pts</span>'+
+        '<button class="rm" data-remove-friend="'+esc(f.uid)+'" aria-label="Remove '+esc(f.username)+'">Remove</button></div>';
+    }).join("");
+    list.querySelectorAll("[data-remove-friend]").forEach(function(b){
+      b.addEventListener("click",function(){removeFriend(b.getAttribute("data-remove-friend"))});
+    });
+  }
+  var meScore=0;
+  if(lbRows)lbRows.forEach(function(r){if(currentUser&&r.id===currentUser.uid)meScore=r.score});
+  if(myProfile&&myProfile.squidBest)meScore=Math.max(meScore,myProfile.squidBest);
+  var rows=friendRows.map(function(f){return {name:f.username,score:f.score,me:false}});
+  rows.push({name:playerDisplayName(),score:meScore,me:true});
+  rows.sort(function(a,b){return b.score-a.score});
+  lb.innerHTML=rows.map(function(r,i){
+    return '<li class="'+(r.me?"me":"")+'"><span class="rank">'+(i===0?"👑":i+1)+'</span><span class="nm">'+esc(r.name)+(r.me?" (you)":"")+'</span><span class="sc">'+fmt(r.score)+"</span></li>";
+  }).join("");
+}
 function updateAccountUI(){
+  var form=$("acctForm"),claim=$("claimBox");
   if(currentUser){
-    $("playerName").textContent=playerDisplayName();
-    $("playerSub").textContent="Signed in — your best campaign score saves to the global leaderboard.";
+    $("playerName").textContent=playerDisplayName()+(myProfile&&myProfile.username?" 👤":"");
+    $("playerSub").textContent=myProfile&&myProfile.username
+      ?"Logged in as @"+myProfile.username+" — scores save & friends can find you in every Jamil game!"
+      :"Signed in — claim a username in Friends so players can add you!";
     $("avatar").innerHTML=currentUser.photoURL?'<img src="'+esc(currentUser.photoURL)+'" alt="">':esc(playerDisplayName().charAt(0).toUpperCase());
     $("signInBtn").style.display="none";$("signOutBtn").style.display="inline-block";
+    if(form)form.style.display="none";
+    if(claim)claim.style.display=myProfile?"none":"block";
   }else{
     $("playerName").textContent="Guest player";
-    $("playerSub").textContent="Sign in to save your score to the global leaderboard.";
+    $("playerSub").textContent="Create a username + password, or sign in — save scores & add friends!";
     $("avatar").textContent="?";
     $("signInBtn").style.display="flex";$("signOutBtn").style.display="none";
+    if(form)form.style.display="grid";
+    if(claim)claim.style.display="none";
   }
-  renderLeaderboard();
+  renderLeaderboard();renderFriends();
 }
 function saveScore(score){
   score=Math.max(0,Math.min(10000000,Math.round(score)));
@@ -3039,10 +3365,195 @@ function saveScore(score){
   ref.get().then(function(snap){
     var best=snap.exists?(snap.data().score||0):0;
     if(score>best){
-      return ref.set({name:playerDisplayName(),score:score,
-        updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
+      if(myProfile)myProfile.squidBest=score;
+      var writes=[ref.set({name:playerDisplayName(),score:score,
+        updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true})];
+      if(myProfile)writes.push(db.collection("profiles").doc(currentUser.uid)
+        .set({squidBest:score},{merge:true}).catch(function(){}));
+      return Promise.all(writes);
     }
-  }).catch(function(){/* offline — leaderboard note already shown */});
+  }).then(function(){renderFriends()}).catch(function(){/* offline — leaderboard note already shown */});
+}
+/* ----- username + password account ----- */
+function readAcctInputs(){
+  var u=($("acctUsername").value||"").trim(),pw=$("acctPassword").value||"";
+  if(!validUsername(u)){acctMsg("👤 Username must be 3–16 characters: letters, numbers or _");return null}
+  if(pw.length<6){acctMsg("🔒 Password must be at least 6 characters.");return null}
+  return {username:u,password:pw};
+}
+function setAcctBusy(b){
+  acctBusy=b;
+  ["createAcctBtn","loginBtn"].forEach(function(id){var el=$(id);if(el)el.disabled=b});
+}
+function writeProfileDocs(uid,username){
+  var lower=username.toLowerCase();
+  var batch=db.batch();
+  batch.set(db.collection("usernames").doc(lower),
+    {uid:uid,username:username,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+  batch.set(db.collection("profiles").doc(uid),
+    {username:username,usernameLower:lower,friends:[],
+     createdAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
+  return batch.commit();
+}
+function createAccount(){
+  if(acctBusy)return;
+  if(!auth||!db){$("authOffline").style.display="block";acctMsg("📶 Accounts couldn't load — you can still play as a guest!");return}
+  var inp=readAcctInputs();if(!inp)return;
+  setAcctBusy(true);acctMsg("✨ Creating your account…",true);
+  db.collection("usernames").doc(inp.username.toLowerCase()).get().then(function(snap){
+    if(snap.exists)throw {code:"auth/email-already-in-use"};
+    return auth.createUserWithEmailAndPassword(acctEmail(inp.username),inp.password);
+  }).then(function(cred){
+    return writeProfileDocs(cred.user.uid,inp.username).then(function(){
+      myProfile={username:inp.username,usernameLower:inp.username.toLowerCase(),friends:[]};
+      acctMsg("🎉 Welcome, "+inp.username+"! Friends can now search your username.",true);
+      sndWin();updateAccountUI();loadFriends();
+    });
+  }).catch(function(err){
+    acctMsg(friendlyAuthError(err,"create"));
+  }).then(function(){
+    setAcctBusy(false);
+    var pw=$("acctPassword");if(pw)pw.value="";
+  });
+}
+function loginAccount(){
+  if(acctBusy)return;
+  if(!auth){$("authOffline").style.display="block";acctMsg("📶 Accounts couldn't load — you can still play as a guest!");return}
+  var inp=readAcctInputs();if(!inp)return;
+  setAcctBusy(true);acctMsg("▶ Logging you in…",true);
+  auth.signInWithEmailAndPassword(acctEmail(inp.username),inp.password).then(function(){
+    acctMsg("👋 Welcome back, "+inp.username+"!",true);beep(880,.12);
+  }).catch(function(err){
+    acctMsg(friendlyAuthError(err,"login"));
+  }).then(function(){
+    setAcctBusy(false);
+    var pw=$("acctPassword");if(pw)pw.value="";
+  });
+}
+function claimUsername(){
+  if(!currentUser||!db)return;
+  var u=($("claimInput").value||"").trim();
+  if(!validUsername(u)){friendMsg("👤 Username must be 3–16 characters: letters, numbers or _");return}
+  friendMsg("✨ Claiming @"+u+"…",true);
+  db.collection("usernames").doc(u.toLowerCase()).get().then(function(snap){
+    if(snap.exists)throw {code:"auth/email-already-in-use"};
+    return writeProfileDocs(currentUser.uid,u);
+  }).then(function(){
+    myProfile={username:u,usernameLower:u.toLowerCase(),friends:[]};
+    friendMsg("🎉 You're @"+u+" now — friends can search and add you!",true);
+    sndWin();updateAccountUI();loadFriends();
+  }).catch(function(err){friendMsg(friendlyAuthError(err,"create"))});
+}
+function loadMyProfile(){
+  myProfile=null;friendRows=[];friendsLoaded=false;
+  if(!currentUser||!db){updateAccountUI();return}
+  var uid=currentUser.uid;
+  db.collection("profiles").doc(uid).get().then(function(snap){
+    if(currentUser&&currentUser.uid!==uid)return;
+    if(snap.exists&&snap.data().username){
+      myProfile=snap.data();
+      if(!Array.isArray(myProfile.friends))myProfile.friends=[];
+      updateAccountUI();loadFriends();
+    }else if(isUsernameAccount(currentUser)){
+      /* account exists but profile doc missing (e.g. rules were off) — heal it */
+      var u=currentUser.email.split("@")[0];
+      writeProfileDocs(uid,u).then(function(){
+        myProfile={username:u,usernameLower:u,friends:[]};
+        updateAccountUI();loadFriends();
+      }).catch(function(){updateAccountUI()});
+    }else updateAccountUI();
+  }).catch(function(){updateAccountUI()});
+}
+function loadFriends(){
+  if(!currentUser||!db||!myProfile){renderFriends();return}
+  var uids=(myProfile.friends||[]).slice(0,100);
+  if(!uids.length){friendRows=[];friendsLoaded=true;renderFriends();return}
+  Promise.all(uids.map(function(uid){
+    return Promise.all([
+      db.collection("profiles").doc(uid).get().catch(function(){return null}),
+      db.collection("squidScores").doc(uid).get().catch(function(){return null})
+    ]).then(function(res){
+      var prof=res[0]&&res[0].exists?res[0].data():null;
+      var sc=res[1]&&res[1].exists?res[1].data():null;
+      if(!prof&&!sc)return null;
+      return {uid:uid,
+        username:(prof&&prof.username)||(sc&&sc.name)||"Player",
+        score:Math.max((sc&&sc.score)||0,(prof&&prof.squidBest)||0)};
+    });
+  })).then(function(rows){
+    friendRows=rows.filter(Boolean).sort(function(a,b){return b.score-a.score});
+    friendsLoaded=true;renderFriends();
+  }).catch(function(){friendsLoaded=true;renderFriends()});
+}
+/* ----- friend search: username -> profile pops up -> Add Friend ----- */
+function searchFriend(){
+  var u=($("friendSearchInput").value||"").trim();
+  if(!validUsername(u)){friendMsg("🔎 Type a username (3–16 letters, numbers or _) to search.");return}
+  if(!db){friendMsg("📶 Friends couldn't load right now — you can still play as a guest!");return}
+  friendMsg("🔎 Searching for @"+u+"…",true);
+  db.collection("usernames").doc(u.toLowerCase()).get().then(function(snap){
+    if(!snap.exists){friendMsg("😬 No player called @"+u+" yet — check the spelling, or ask them to create an account!");return null}
+    var uid=snap.data().uid;
+    return Promise.all([
+      db.collection("profiles").doc(uid).get().catch(function(){return null}),
+      db.collection("squidScores").doc(uid).get().catch(function(){return null})
+    ]).then(function(res){
+      var prof=res[0]&&res[0].exists?res[0].data():null;
+      var sc=res[1]&&res[1].exists?res[1].data():null;
+      friendMsg("",true);
+      showFriendPop({uid:uid,
+        username:(prof&&prof.username)||snap.data().username||u,
+        score:Math.max((sc&&sc.score)||0,(prof&&prof.squidBest)||0),
+        friendsCount:prof&&Array.isArray(prof.friends)?prof.friends.length:0});
+    });
+  }).catch(function(err){friendMsg(friendlyAuthError(err,"search"))});
+}
+function showFriendPop(f){
+  var isMe=currentUser&&f.uid===currentUser.uid;
+  var already=myProfile&&Array.isArray(myProfile.friends)&&myProfile.friends.indexOf(f.uid)>=0;
+  var btn;
+  if(isMe)btn='<p style="color:var(--teal2);font-weight:900">😄 That\'s you!</p>';
+  else if(already)btn='<p style="color:var(--teal2);font-weight:900">✅ Already your friend!</p>';
+  else if(!currentUser)btn='<p style="color:#b26a00;font-weight:800">Log in with your username account first, then add @'+esc(f.username)+'!</p>';
+  else if(!myProfile)btn='<p style="color:#b26a00;font-weight:800">Claim your own username first, then add @'+esc(f.username)+'!</p>';
+  else btn='<button class="btn" id="addFriendBtn">➕ Add Friend</button>';
+  $("friendSheet").innerHTML=
+    '<div class="friend-big-avatar">'+esc(f.username.charAt(0).toUpperCase())+'</div>'+
+    "<h2>@"+esc(f.username)+"</h2>"+
+    '<p>🦑 Squid Game best score: <b>'+fmt(f.score)+" pts</b><br>👥 "+fmt(f.friendsCount)+" friends</p>"+
+    '<div class="row" style="justify-content:center;margin-top:14px">'+btn+
+    '<button class="btn ghost" id="friendPopClose">Close</button></div>';
+  $("friendPop").style.display="grid";
+  $("friendPopClose").addEventListener("click",hideFriendPop);
+  var add=$("addFriendBtn");
+  if(add)add.addEventListener("click",function(){addFriend(f,add)});
+  beep(880,.1,"triangle",.06);
+}
+function hideFriendPop(){$("friendPop").style.display="none"}
+function addFriend(f,btn){
+  if(!currentUser||!db||!myProfile)return;
+  if(btn){btn.disabled=true;btn.textContent="Adding…"}
+  db.collection("profiles").doc(currentUser.uid).update({
+    friends:firebase.firestore.FieldValue.arrayUnion(f.uid)
+  }).then(function(){
+    if(myProfile.friends.indexOf(f.uid)<0)myProfile.friends.push(f.uid);
+    friendMsg("🎉 @"+f.username+" is now your friend!",true);
+    sndWin();hideFriendPop();loadFriends();
+  }).catch(function(err){
+    if(btn){btn.disabled=false;btn.textContent="➕ Add Friend"}
+    friendMsg(friendlyAuthError(err,"add"));
+  });
+}
+function removeFriend(uid){
+  if(!currentUser||!db||!myProfile)return;
+  db.collection("profiles").doc(currentUser.uid).update({
+    friends:firebase.firestore.FieldValue.arrayRemove(uid)
+  }).then(function(){
+    myProfile.friends=myProfile.friends.filter(function(x){return x!==uid});
+    friendRows=friendRows.filter(function(x){return x.uid!==uid});
+    friendMsg("Removed from your friends.",true);
+    renderFriends();
+  }).catch(function(err){friendMsg(friendlyAuthError(err,"remove"))});
 }
 function signIn(){
   if(!auth){$("authOffline").style.display="block";return}
@@ -3058,27 +3569,28 @@ function signIn(){
 function initFirebase(){
   if(!window.firebase||!firebase.initializeApp){
     $("authOffline").style.display="block";$("lbOffline").style.display="block";
-    lbRows=[];lbError=true;renderLeaderboard();return;
+    lbRows=[];lbError=true;renderLeaderboard();renderFriends();return;
   }
   try{
     if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
     auth=firebase.auth();db=firebase.firestore();fbReady=true;
     auth.getRedirectResult().catch(function(){});
     auth.onAuthStateChanged(function(user){
-      currentUser=user;updateAccountUI();
+      currentUser=user;
+      if(user){loadMyProfile()}else{myProfile=null;friendRows=[];friendsLoaded=false;updateAccountUI()}
       if(user&&G.pendingScore>0){var s=G.pendingScore;G.pendingScore=0;saveScore(s)}
     });
     db.collection("squidScores").orderBy("score","desc").limit(10)
       .onSnapshot(function(snap){
         lbRows=[];snap.forEach(function(d){var v=d.data();lbRows.push({id:d.id,name:v.name||"Player",score:v.score||0})});
-        $("lbOffline").style.display="none";lbError=false;renderLeaderboard();
+        $("lbOffline").style.display="none";lbError=false;renderLeaderboard();renderFriends();
       },function(){
         if(lbRows===null)lbRows=[];lbError=true;
         $("lbOffline").style.display="block";renderLeaderboard();
       });
   }catch(e){
     $("authOffline").style.display="block";$("lbOffline").style.display="block";
-    if(lbRows===null)lbRows=[];lbError=true;renderLeaderboard();
+    if(lbRows===null)lbRows=[];lbError=true;renderLeaderboard();renderFriends();
   }
 }
 
@@ -3113,6 +3625,12 @@ document.addEventListener("DOMContentLoaded",function(){
     soundOn=!soundOn;$("soundBtn").textContent=soundOn?"🔊 Sound on":"🔇 Sound off";if(soundOn)beep(660,.1)});
   $("signInBtn").addEventListener("click",signIn);
   $("signOutBtn").addEventListener("click",function(){if(auth)auth.signOut()});
+  $("createAcctBtn").addEventListener("click",createAccount);
+  $("loginBtn").addEventListener("click",loginAccount);
+  $("acctForm").addEventListener("submit",function(e){e.preventDefault();loginAccount()});
+  $("friendSearchForm").addEventListener("submit",function(e){e.preventDefault();searchFriend()});
+  $("claimForm").addEventListener("submit",function(e){e.preventDefault();claimUsername()});
+  $("friendPop").addEventListener("click",function(e){if(e.target===$("friendPop"))hideFriendPop()});
   $("quitBtn").addEventListener("click",function(){
     if(G.mode==="campaign"&&G.score>0&&G.playing){finishRun(false,"You left the games early.");}
     else toMenu();
