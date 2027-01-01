@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"><defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ee8fa"/><stop offset=".55" stop-color="#a8f0d1"/><stop offset="1" stop-color="#fef3c7"/></linearGradient><linearGradient id="pink" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5da2"/><stop offset="1" stop-color="#e91e63"/></linearGradient></defs><rect width="512" height="512" fill="url(#bg)"/><circle cx="256" cy="250" r="205" fill="url(#pink)"/><circle cx="256" cy="250" r="205" fill="none" stroke="#fff" stroke-width="14"/>
+<!-- shapes -->
+<circle cx="105" cy="105" r="34" fill="none" stroke="#fff" stroke-width="16"/>
+<path d="M256 58 L302 138 L210 138 Z" fill="none" stroke="#fff" stroke-width="16" stroke-linejoin="round"/>
+<rect x="378" y="72" width="64" height="64" fill="none" stroke="#fff" stroke-width="16"/>
+<!-- blocky player 456, arms up -->
+<rect x="118" y="238" width="52" height="118" rx="16" fill="#0f766e" transform="rotate(28 144 297)"/>
+<rect x="342" y="238" width="52" height="118" rx="16" fill="#0f766e" transform="rotate(-28 368 297)"/>
+<circle cx="112" cy="232" r="27" fill="#ffcf9e"/><circle cx="400" cy="232" r="27" fill="#ffcf9e"/>
+<rect x="188" y="300" width="62" height="150" rx="14" fill="#0b5e57"/>
+<rect x="262" y="300" width="62" height="150" rx="14" fill="#0b5e57"/>
+<rect x="178" y="428" width="82" height="34" rx="14" fill="#fff"/><rect x="252" y="428" width="82" height="34" rx="14" fill="#fff"/>
+<rect x="172" y="218" width="168" height="132" rx="26" fill="#14b8a6"/>
+<rect x="172" y="218" width="168" height="30" rx="15" fill="#0f766e"/>
+<rect x="244" y="248" width="24" height="102" fill="#fff"/>
+<rect x="196" y="272" width="88" height="52" rx="10" fill="#fff"/>
+<text x="240" y="312" font-family="Arial Black,Arial" font-size="40" font-weight="900" fill="#e91e63" text-anchor="middle">456</text>
+<rect x="182" y="96" width="148" height="132" rx="28" fill="#ffcf9e"/>
+<path d="M182 150 Q182 92 256 92 Q330 92 330 150 L330 128 Q292 104 256 126 Q220 104 182 128 Z" fill="#26221f"/>
+<circle cx="224" cy="172" r="11" fill="#26221f"/><circle cx="288" cy="172" r="11" fill="#26221f"/>
+<path d="M226 202 Q256 224 286 202" fill="none" stroke="#26221f" stroke-width="10" stroke-linecap="round"/>
+<circle cx="204" cy="196" r="13" fill="#ffb3c7"/><circle cx="308" cy="196" r="13" fill="#ffb3c7"/>
+</svg>

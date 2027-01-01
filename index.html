@@ -4,7 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<link rel="icon" href="data:,">
+<meta name="theme-color" content="#e91e63">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Squid Game">
+<link rel="manifest" href="manifest.webmanifest?v=1">
+<link rel="icon" type="image/svg+xml" href="icon-192-v1.svg">
+<link rel="apple-touch-icon" href="icon-512-v1.svg">
 <title>Squid Game: All Seasons 3D</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
@@ -285,6 +292,7 @@ h1{font-size:clamp(40px,12.5vw,56px);margin:8px 0 274px}
   <div class="wrap">
     <div class="hero">
       <div>
+        <img src="icon-512-v1.svg" alt="Squid Game logo" onerror="this.remove()" style="width:120px;height:120px;border-radius:28px;box-shadow:0 10px 30px rgba(0,0,0,.25);margin-bottom:6px">
         <div class="shapes" aria-hidden="true"><span class="shape c"></span><span class="shape t"></span><span class="shape s"></span></div>
         <p class="kicker" style="margin-top:14px">Player 456 · All three seasons · 8 games</p>
         <h1>Squid <span class="pink">Game</span><span class="badge3d">3D</span><br><span class="teal">All Seasons</span></h1>
@@ -305,6 +313,7 @@ h1{font-size:clamp(40px,12.5vw,56px);margin:8px 0 274px}
           <button class="btn ghost" id="practiceBtn" data-go="gamesSection">🎮 Practice</button>
           <button class="btn ghost" id="howBtn">❓ How to play</button>
           <button class="btn ghost" id="soundBtn">🔊 Sound on</button>
+          <button class="btn" id="menuInstallBtn" type="button">📱 INSTALL APP</button>
         </div>
         <div class="how" id="howBox" style="display:none">
           <div class="panel"><h2>🏆 Campaign</h2><p>Play all 8 games in order with 3 lives. Every win earns prize points plus a time bonus. Your total goes on the global leaderboard.</p></div>
@@ -4215,6 +4224,80 @@ document.addEventListener("DOMContentLoaded",function(){
     else toMenu();
   });
 });
+</script>
+
+<script>
+/* PWA: install button + offline service worker + auto-update (website only; harmless elsewhere). */
+(function () {
+  var deferred = null;
+  var btn = document.getElementById("menuInstallBtn");
+  function installed() {
+    return (window.matchMedia && (window.matchMedia("(display-mode: standalone)").matches || window.matchMedia("(display-mode: fullscreen)").matches)) || window.navigator.standalone === true;
+  }
+  function markInstalled(){ if(btn){ btn.textContent = "APP INSTALLED \u2713"; btn.disabled = true; } }
+  if (installed()) markInstalled();
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferred = e; });
+  window.addEventListener("appinstalled", function () { deferred = null; markInstalled(); });
+  function help() {
+    var old = document.getElementById("installHelp"); if (old) old.remove();
+    var d = document.createElement("div"); d.id = "installHelp"; d.setAttribute("role", "dialog");
+    d.style.cssText = "position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:rgba(10,10,30,.78);padding:20px";
+    var embedded = window.self !== window.top;
+    d.innerHTML = '<div style="max-width:340px;background:#fff;border-radius:18px;padding:22px;color:#17365d;font-family:inherit;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.45)">' +
+      '<div style="font-size:40px">\uD83D\uDCF1</div><h3 style="margin:6px 0 10px">INSTALL SQUID GAME</h3>' +
+      (embedded
+        ? '<p style="margin:0 0 14px;line-height:1.45">Open the game website in Chrome, then tap <b>INSTALL APP</b> there:<br><b>scratchinstructor1-glitch.github.io/squid-game-all-seasons</b></p>'
+        : '<p style="margin:0 0 14px;line-height:1.5;text-align:left">1. Tap Chrome\u2019s <b>\u22EE</b> menu (top right)<br>2. Tap <b>Install app</b> or <b>Add to Home screen</b><br>3. Tap <b>Install</b> \u2014 done!</p>') +
+      '<button type="button" style="background:#e91e63;color:#fff;border:0;border-radius:12px;padding:12px 28px;font-size:17px;font-weight:700;cursor:pointer">OK</button></div>';
+    d.querySelector("button").addEventListener("click", function () { d.remove(); });
+    d.addEventListener("click", function (e) { if (e.target === d) d.remove(); });
+    document.body.appendChild(d);
+  }
+  if (btn) btn.addEventListener("click", function () {
+    if (deferred) { deferred.prompt(); deferred.userChoice.then(function () { deferred = null; }).catch(function () {}); }
+    else help();
+  });
+  if ("serviceWorker" in navigator && location.protocol === "https:") {
+    var hadController = !!navigator.serviceWorker.controller;
+    var reloading = false;
+    function inMenu() {
+      var ids = ["menu"];
+      for (var i = 0; i < ids.length; i++) { var el = document.getElementById(ids[i]); if (el && !el.hidden && getComputedStyle(el).display !== "none" && getComputedStyle(el).visibility !== "hidden") return true; }
+      return false;
+    }
+    function applyUpdate() {
+      if (reloading) return;
+      try {
+        if (sessionStorage.getItem("pwa-auto-updated")) return;
+        sessionStorage.setItem("pwa-auto-updated", "1");
+      } catch (e) {}
+      reloading = true;
+      location.reload();
+    }
+    function showUpdateToast() {
+      if (document.getElementById("updateToast")) return;
+      var b = document.createElement("button");
+      b.id = "updateToast"; b.type = "button";
+      b.textContent = "\u2728 New version! Tap to update";
+      b.style.cssText = "position:fixed;left:50%;transform:translateX(-50%);bottom:22px;z-index:99998;background:#17365d;color:#fff;border:0;border-radius:999px;padding:12px 20px;font-size:16px;font-weight:800;box-shadow:0 10px 30px rgba(0,0,0,.4);cursor:pointer";
+      b.addEventListener("click", applyUpdate);
+      document.body.appendChild(b);
+    }
+    navigator.serviceWorker.addEventListener("controllerchange", function () {
+      if (!hadController) return;
+      if (inMenu()) applyUpdate(); else showUpdateToast();
+    });
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("sw.js").then(function (reg) {
+        function check() { reg.update().catch(function () {}); }
+        check();
+        document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") check(); });
+        window.addEventListener("focus", check);
+        setInterval(check, 60000);
+      }).catch(function () { /* not the website (e.g. itch.io): play on as normal */ });
+    });
+  }
+})();
 </script>
 </body>
 </html>
